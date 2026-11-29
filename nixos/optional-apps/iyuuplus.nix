@@ -169,7 +169,9 @@ in
 
   lantian.harden.iyuuplus = {
     enable = true;
-    enableTripwire = true;
+    # composer 在 preStart 里自行调用 shell 的 rm 清理 vendor/composer 临时目录，
+    # 该调用落在诱饵上只会静默失败并触发 exec-tripwire 告警。
+    enableTripwire = false;
     passwd = true;
     mysql = true;
   };
