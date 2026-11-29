@@ -10,6 +10,9 @@ _: {
         colorTheme.enable = true;
         profileNames = [ "lantian" ];
       };
+      # The stylix fork still ships a wayprompt target; nixpkgs dropped the
+      # package and Home Manager asserts on definitions of removed options.
+      wayprompt.enable = false;
     };
   };
 
