@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   LT,
   ...
@@ -40,6 +41,13 @@
   };
 
   lantian.hidpi = 1.5;
+
+  services.beesd.filesystems.root = {
+    spec = config.fileSystems."/nix".device;
+    hashTableSizeMB = 1024;
+    verbosity = "crit";
+    extraOptions = [ "--workaround-btrfs-send" ];
+  };
 
   hardware.bluetooth = {
     enable = true;
