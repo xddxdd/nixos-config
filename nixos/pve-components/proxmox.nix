@@ -29,4 +29,10 @@ in
     Restart = "always";
     RestartSec = 5;
   };
+
+  # proxmox-nixos' rrdcached unit sets no Restart at all
+  systemd.services.rrdcached.serviceConfig = {
+    Restart = "always";
+    RestartSec = 5;
+  };
 }
