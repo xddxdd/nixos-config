@@ -185,29 +185,29 @@
   };
   noctalia-community-plugins = {
     pname = "noctalia-community-plugins";
-    version = "e9d05419fda0bcc6a83a7f41a3b4b05f8d997e71";
+    version = "506ee45438a4169e7c8881fa61f93d7b7dcdd89d";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/community-plugins.git";
-      rev = "e9d05419fda0bcc6a83a7f41a3b4b05f8d997e71";
+      rev = "506ee45438a4169e7c8881fa61f93d7b7dcdd89d";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-qGRmzupMBve0sqgLQBdaZD0rnLjwHyCIT36UvPHEJHM=";
+      sha256 = "sha256-AdqXFtFOD2MfSAtqzj8soaqeVyb7lvvpKJw1s/mVJSI=";
     };
-    date = "2026-11-27";
+    date = "2026-11-29";
   };
   noctalia-official-plugins = {
     pname = "noctalia-official-plugins";
-    version = "42af261c552427716748faea9426769d4b9212fe";
+    version = "03ec8f1f6d9573f82205da4093833fb4cba6510e";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/official-plugins.git";
-      rev = "42af261c552427716748faea9426769d4b9212fe";
+      rev = "03ec8f1f6d9573f82205da4093833fb4cba6510e";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-P5Q0+ZM4FR/f8uBO9nW86rrkWck8gZdT7qtrGPXHNJQ=";
+      sha256 = "sha256-fM+2bDECWEDKxoVwK5iKsnCRam3RuCllZNgUMjUYa48=";
     };
     date = "2026-11-28";
   };
@@ -286,15 +286,15 @@
   };
   tar1090-db = {
     pname = "tar1090-db";
-    version = "8f870d3cf3e7802d24e70f2f6fb8f91e2a7b12f4";
+    version = "f8ae9ac90d6e1a83c550bf695e4bea231f706a87";
     src = fetchFromGitHub {
       owner = "wiedehopf";
       repo = "tar1090-db";
-      rev = "8f870d3cf3e7802d24e70f2f6fb8f91e2a7b12f4";
+      rev = "f8ae9ac90d6e1a83c550bf695e4bea231f706a87";
       fetchSubmodules = false;
-      sha256 = "sha256-HJvNbvFwmdU4kd2j5GQubUeD/GD8u1uPY6cSrFKXwPc=";
+      sha256 = "sha256-TOS32sd9rDZANDZk//8iB2wecv+FonBlo6u5FRNGIpY=";
     };
-    date = "2026-11-23";
+    date = "2026-11-30";
   };
   um-react = {
     pname = "um-react";

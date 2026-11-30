@@ -297,7 +297,7 @@
     },
     "noctalia-community-plugins": {
         "cargoLock": null,
-        "date": "2026-11-27",
+        "date": "2026-11-29",
         "extract": null,
         "name": "noctalia-community-plugins",
         "passthru": null,
@@ -307,13 +307,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "e9d05419fda0bcc6a83a7f41a3b4b05f8d997e71",
-            "sha256": "sha256-qGRmzupMBve0sqgLQBdaZD0rnLjwHyCIT36UvPHEJHM=",
+            "rev": "506ee45438a4169e7c8881fa61f93d7b7dcdd89d",
+            "sha256": "sha256-AdqXFtFOD2MfSAtqzj8soaqeVyb7lvvpKJw1s/mVJSI=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/noctalia-dev/community-plugins.git"
         },
-        "version": "e9d05419fda0bcc6a83a7f41a3b4b05f8d997e71"
+        "version": "506ee45438a4169e7c8881fa61f93d7b7dcdd89d"
     },
     "noctalia-official-plugins": {
         "cargoLock": null,
@@ -327,13 +327,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "42af261c552427716748faea9426769d4b9212fe",
-            "sha256": "sha256-P5Q0+ZM4FR/f8uBO9nW86rrkWck8gZdT7qtrGPXHNJQ=",
+            "rev": "03ec8f1f6d9573f82205da4093833fb4cba6510e",
+            "sha256": "sha256-fM+2bDECWEDKxoVwK5iKsnCRam3RuCllZNgUMjUYa48=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/noctalia-dev/official-plugins.git"
         },
-        "version": "42af261c552427716748faea9426769d4b9212fe"
+        "version": "03ec8f1f6d9573f82205da4093833fb4cba6510e"
     },
     "nvidia-patch": {
         "cargoLock": null,
@@ -462,7 +462,7 @@
     },
     "tar1090-db": {
         "cargoLock": null,
-        "date": "2026-11-23",
+        "date": "2026-11-30",
         "extract": null,
         "name": "tar1090-db",
         "passthru": null,
@@ -474,12 +474,12 @@
             "name": null,
             "owner": "wiedehopf",
             "repo": "tar1090-db",
-            "rev": "8f870d3cf3e7802d24e70f2f6fb8f91e2a7b12f4",
-            "sha256": "sha256-HJvNbvFwmdU4kd2j5GQubUeD/GD8u1uPY6cSrFKXwPc=",
+            "rev": "f8ae9ac90d6e1a83c550bf695e4bea231f706a87",
+            "sha256": "sha256-TOS32sd9rDZANDZk//8iB2wecv+FonBlo6u5FRNGIpY=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "8f870d3cf3e7802d24e70f2f6fb8f91e2a7b12f4"
+        "version": "f8ae9ac90d6e1a83c550bf695e4bea231f706a87"
     },
     "um-react": {
         "cargoLock": null,
