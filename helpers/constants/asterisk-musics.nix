@@ -32,4 +32,13 @@ _: [
   "尚雯婕 - 鹿 be free.flac"
   "HOYO-MiX - 拂晓 Proi Proi.flac"
   "Hans Zimmer - F1.flac"
+  "张靓颖 - 野心家.flac"
+  "黄霄雲 - 玫瑰星云.flac"
+  "日本群星;Aqu3ra;月見ヤチヨ(cv.早見沙織) - 星降る海.flac"
+  "谭晶 - 裂缝.flac"
+  "黄霄雲 - 万灵之上.flac"
+  "黄霄雲 - 一路荣光.flac"
+  "萨吉 - Wonderful Game.flac"
+  "HOYO-MiX - 琴弦呀，琴弦 O Strings, My Strings.flac"
+  "谭晶 - 游京 (长征版).flac"
 ]

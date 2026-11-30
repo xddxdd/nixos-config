@@ -10,6 +10,10 @@ let
   constants = callPackage ../../helpers/constants.nix { inherit inputs; };
   inherit (constants) asteriskMusics;
   files = pkgs.writeText "files.txt" (builtins.concatStringsSep "\n" asteriskMusics);
+  sources = [
+    "/home/lantian/Music/CloudMusic/常听"
+    "/home/lantian/Music/CloudMusicArchive/不常听"
+  ];
 in
 ''
   TARGET_HOST=$1
@@ -18,11 +22,12 @@ in
     exit 1
   fi
 
-  ${lib.getExe rsync} -avzrP \
-    --chmod=Du=rwx,Dg=rx,Do=rx,Fu=rw,Fg=r,Fo=r \
-    --include-from=${files} \
-    --exclude=* \
-    --delete-excluded \
-    /home/lantian/Music/CloudMusic/常听/ \
-    ''${TARGET_HOST}.lantian.pub:/var/lib/asterisk-music/
+  for src in ${lib.escapeShellArgs sources}; do
+    ${lib.getExe rsync} -avzrP \
+      --chmod=Du=rwx,Dg=rx,Do=rx,Fu=rw,Fg=r,Fo=r \
+      --files-from=${files} \
+      --ignore-missing-args \
+      "$src/" \
+      ''${TARGET_HOST}.lantian.pub:/var/lib/asterisk-music/
+  done
 ''
