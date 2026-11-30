@@ -70,15 +70,15 @@
   };
   dnscontrol-xddxdd = {
     pname = "dnscontrol-xddxdd";
-    version = "eae23ad6bff7059ef832bc77a395e69f2479840c";
+    version = "1759b12bca6fdd709918f01606e940920293c87a";
     src = fetchFromGitHub {
       owner = "xddxdd";
       repo = "dnscontrol";
-      rev = "eae23ad6bff7059ef832bc77a395e69f2479840c";
+      rev = "1759b12bca6fdd709918f01606e940920293c87a";
       fetchSubmodules = false;
-      sha256 = "sha256-EJJdJZVow8YYV7O1aq6b0JyvLLjKzfi+Z200i9tejlc=";
+      sha256 = "sha256-FgzSWa+Vn39XECcDbdazEgMQErxSt08gTVzO9cKWqJ0=";
     };
-    date = "2026-10-05";
+    date = "2026-11-29";
   };
   grafana-falconlogscale-datasource = {
     pname = "grafana-falconlogscale-datasource";

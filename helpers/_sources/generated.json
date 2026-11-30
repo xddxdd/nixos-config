@@ -101,7 +101,7 @@
     },
     "dnscontrol-xddxdd": {
         "cargoLock": null,
-        "date": "2026-10-05",
+        "date": "2026-11-29",
         "extract": null,
         "name": "dnscontrol-xddxdd",
         "passthru": null,
@@ -113,12 +113,12 @@
             "name": null,
             "owner": "xddxdd",
             "repo": "dnscontrol",
-            "rev": "eae23ad6bff7059ef832bc77a395e69f2479840c",
-            "sha256": "sha256-EJJdJZVow8YYV7O1aq6b0JyvLLjKzfi+Z200i9tejlc=",
+            "rev": "1759b12bca6fdd709918f01606e940920293c87a",
+            "sha256": "sha256-FgzSWa+Vn39XECcDbdazEgMQErxSt08gTVzO9cKWqJ0=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "eae23ad6bff7059ef832bc77a395e69f2479840c"
+        "version": "1759b12bca6fdd709918f01606e940920293c87a"
     },
     "grafana-falconlogscale-datasource": {
         "cargoLock": null,
