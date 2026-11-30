@@ -78,9 +78,12 @@ in
         asterisk
         (pkgs.asterisk-never-gonna.override { inherit asterisk; })
         (pkgs.nur-xddxdd.asterisk-g72x.override { inherit asterisk; })
+        # Digium 的 codec_opus 只有单声道编码器，MP3Player 送来的立体声帧会被
+        # 当成连续两段单声道各编一帧，客户端按 20 ms 播放 10 ms 的音频。这里换
+        # 成 traud 的开源实现，按协商到的声道数建编解码器。
+        (pkgs.nur-xddxdd.asterisk-codec-opus.override { inherit asterisk; })
       ]
       ++ (with pkgs.nur-xddxdd.asteriskDigiumCodecs."${lib.versions.major asterisk.version}"; [
-        opus
         silk
         siren7
         siren14
@@ -393,13 +396,6 @@ in
           touch "$d/.initialized"
         fi
       done
-      # 骨架只在首次启动时复制，而 thirdparty 目录里的 xmldoc 链接携带 codec_opus
-      # 的 store hash，重建后会悬空。缺少 'opus' 配置类型文档时 config_options
-      # 拒绝注册它，codec_opus 随之 decline to load，媒体无法在 opus 与 slin 之间
-      # 转换。因此每次启动都把该链接指回当前包（ln -sfn 不能直接指向目录）。
-      mkdir -p '${varlibdir}/documentation/thirdparty'
-      ln -sfn ${cfg.package}/var/lib/asterisk/documentation/thirdparty/codec_opus_config-en_US.xml \
-        '${varlibdir}/documentation/thirdparty/codec_opus_config-en_US.xml'
     '';
     serviceConfig = {
       User = "asterisk";
