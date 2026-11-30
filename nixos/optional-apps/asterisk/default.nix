@@ -78,10 +78,6 @@ in
         asterisk
         (pkgs.asterisk-never-gonna.override { inherit asterisk; })
         (pkgs.nur-xddxdd.asterisk-g72x.override { inherit asterisk; })
-        # Digium 的 codec_opus 只有单声道编码器，MP3Player 送来的立体声帧会被
-        # 当成连续两段单声道各编一帧，客户端按 20 ms 播放 10 ms 的音频。这里换
-        # 成 traud 的开源实现，按协商到的声道数建编解码器。
-        (pkgs.nur-xddxdd.asterisk-codec-opus.override { inherit asterisk; })
       ]
       ++ (with pkgs.nur-xddxdd.asteriskDigiumCodecs."${lib.versions.major asterisk.version}"; [
         silk
