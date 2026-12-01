@@ -70,13 +70,13 @@
   };
   dnscontrol-xddxdd = {
     pname = "dnscontrol-xddxdd";
-    version = "1759b12bca6fdd709918f01606e940920293c87a";
+    version = "2971963a50fa31e4e8e81fe0e15f284f2aa06018";
     src = fetchFromGitHub {
       owner = "xddxdd";
       repo = "dnscontrol";
-      rev = "1759b12bca6fdd709918f01606e940920293c87a";
+      rev = "2971963a50fa31e4e8e81fe0e15f284f2aa06018";
       fetchSubmodules = false;
-      sha256 = "sha256-FgzSWa+Vn39XECcDbdazEgMQErxSt08gTVzO9cKWqJ0=";
+      sha256 = "sha256-el68jlyPtMCaR1/n+c6pMBrr+ocyXUwdd8ifP79Qy+s=";
     };
     date = "2026-11-29";
   };
@@ -124,17 +124,17 @@
   };
   lobe-icons = {
     pname = "lobe-icons";
-    version = "05260484d9f4de68f90cc87a634ae68fa4043efd";
+    version = "5034719d101444e1e5931831bdc1a858c9111f8a";
     src = fetchgit {
       url = "https://github.com/lobehub/lobe-icons.git";
-      rev = "05260484d9f4de68f90cc87a634ae68fa4043efd";
+      rev = "5034719d101444e1e5931831bdc1a858c9111f8a";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-sN5CjGkMFdaka/kTau0qhLA66/stx9UpWVUFMmaCxtM=";
+      sha256 = "sha256-qZGh0rb3NrpK5XDuxizbeTJg9QI91XKsaJNyhN8AWqs=";
     };
-    date = "2026-11-23";
+    date = "2026-11-30";
   };
   mattpocock-skills = {
     pname = "mattpocock-skills";
@@ -185,31 +185,31 @@
   };
   noctalia-community-plugins = {
     pname = "noctalia-community-plugins";
-    version = "506ee45438a4169e7c8881fa61f93d7b7dcdd89d";
+    version = "ea139e375a760d782eba330cd8d16361cf415e2d";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/community-plugins.git";
-      rev = "506ee45438a4169e7c8881fa61f93d7b7dcdd89d";
+      rev = "ea139e375a760d782eba330cd8d16361cf415e2d";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-AdqXFtFOD2MfSAtqzj8soaqeVyb7lvvpKJw1s/mVJSI=";
+      sha256 = "sha256-u31G8Y70DnFWL0mqxFOAoGIhpdtprGDRqE5uczWw0O0=";
     };
-    date = "2026-11-29";
+    date = "2026-12-01";
   };
   noctalia-official-plugins = {
     pname = "noctalia-official-plugins";
-    version = "03ec8f1f6d9573f82205da4093833fb4cba6510e";
+    version = "e048f7048f9b3b1a255efc79942b799e375f017a";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/official-plugins.git";
-      rev = "03ec8f1f6d9573f82205da4093833fb4cba6510e";
+      rev = "e048f7048f9b3b1a255efc79942b799e375f017a";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-fM+2bDECWEDKxoVwK5iKsnCRam3RuCllZNgUMjUYa48=";
+      sha256 = "sha256-UWe2gIh7xhEjvCGRF5072GqhoBopzldcqSzSX1jf1ME=";
     };
-    date = "2026-11-28";
+    date = "2026-11-30";
   };
   nvidia-patch = {
     pname = "nvidia-patch";
