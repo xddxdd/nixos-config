@@ -8,17 +8,17 @@
 {
   anthropic-skills = {
     pname = "anthropic-skills";
-    version = "e4bb5d960d87126ff3b3a8af1a104b7db67560ba";
+    version = "6e83444ffacecd38b93d1be8381967de84a427f6";
     src = fetchgit {
       url = "https://github.com/anthropics/skills.git";
-      rev = "e4bb5d960d87126ff3b3a8af1a104b7db67560ba";
+      rev = "6e83444ffacecd38b93d1be8381967de84a427f6";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-Gr9LatjawHHK9uKpoclWoiDHZ0NTpP3/4Pmeatl8p/Q=";
+      sha256 = "sha256-px3KMfWa5pJ5FhlQPANn7wN17Fk5kKzk/SjuBwoU7iU=";
     };
-    date = "2026-11-16";
+    date = "2026-12-01";
   };
   anti-fooling-hot-line = {
     pname = "anti-fooling-hot-line";
@@ -44,10 +44,10 @@
   };
   delegacy-rpz = {
     pname = "delegacy-rpz";
-    version = "2026111400";
+    version = "2026120201";
     src = fetchurl {
-      url = "https://codeberg.org/IPv6-Monostack/delegacy-rpz/releases/download/v2026111400/rpz.delegacy.monostack.org.zone";
-      sha256 = "sha256-mNb3fIAf2Jq7vXXn9RyOvYR53yc3sdE0oiRoPc3mEX4=";
+      url = "https://codeberg.org/IPv6-Monostack/delegacy-rpz/releases/download/v2026120201/rpz.delegacy.monostack.org.zone";
+      sha256 = "sha256-j/gxMl7kPt5sNUMNhxcbUx6WpHte/DTQ5RuvL3d1xAk=";
     };
   };
   dn42-certificate-authority-client = {
@@ -82,10 +82,10 @@
   };
   grafana-falconlogscale-datasource = {
     pname = "grafana-falconlogscale-datasource";
-    version = "1.10.7";
+    version = "1.10.8";
     src = fetchurl {
-      url = "https://github.com/grafana/falconlogscale-datasource/releases/download/v1.10.7/grafana-falconlogscale-datasource-1.10.7.zip";
-      sha256 = "sha256-a6IG0tG5RH+aAalm9ABSxM9aNw25AkO6jgaMLSBngUQ=";
+      url = "https://github.com/grafana/falconlogscale-datasource/releases/download/v1.10.8/grafana-falconlogscale-datasource-1.10.8.zip";
+      sha256 = "sha256-JQg/yEp81rj9XdBkhx8fXL8T9UjlFMBNi1y4wZ4Yivg=";
     };
   };
   grafana-yesoreyeram-infinity-datasource = {
@@ -185,31 +185,31 @@
   };
   noctalia-community-plugins = {
     pname = "noctalia-community-plugins";
-    version = "ea139e375a760d782eba330cd8d16361cf415e2d";
+    version = "998851f248e4a0ed11aff1ab25517a14d5bbd0c8";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/community-plugins.git";
-      rev = "ea139e375a760d782eba330cd8d16361cf415e2d";
+      rev = "998851f248e4a0ed11aff1ab25517a14d5bbd0c8";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-u31G8Y70DnFWL0mqxFOAoGIhpdtprGDRqE5uczWw0O0=";
+      sha256 = "sha256-TsCpQ/Vi+Y6tqY8ynQRt7zK6EGQcVvXqrFCR8oRnm3E=";
     };
     date = "2026-12-01";
   };
   noctalia-official-plugins = {
     pname = "noctalia-official-plugins";
-    version = "e048f7048f9b3b1a255efc79942b799e375f017a";
+    version = "a95508f19cb0656a18f3da54f89f25cee692300e";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/official-plugins.git";
-      rev = "e048f7048f9b3b1a255efc79942b799e375f017a";
+      rev = "a95508f19cb0656a18f3da54f89f25cee692300e";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-UWe2gIh7xhEjvCGRF5072GqhoBopzldcqSzSX1jf1ME=";
+      sha256 = "sha256-5qqK77+n9yBw3kJ1s8Y+1wu2KuWB4NJ3Pk+oO+0uBzg=";
     };
-    date = "2026-11-30";
+    date = "2026-12-02";
   };
   nvidia-patch = {
     pname = "nvidia-patch";
