@@ -1,7 +1,7 @@
 {
     "anthropic-skills": {
         "cargoLock": null,
-        "date": "2026-11-16",
+        "date": "2026-12-01",
         "extract": null,
         "name": "anthropic-skills",
         "passthru": null,
@@ -11,13 +11,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
-            "sha256": "sha256-Gr9LatjawHHK9uKpoclWoiDHZ0NTpP3/4Pmeatl8p/Q=",
+            "rev": "6e83444ffacecd38b93d1be8381967de84a427f6",
+            "sha256": "sha256-px3KMfWa5pJ5FhlQPANn7wN17Fk5kKzk/SjuBwoU7iU=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/anthropics/skills.git"
         },
-        "version": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
+        "version": "6e83444ffacecd38b93d1be8381967de84a427f6"
     },
     "anti-fooling-hot-line": {
         "cargoLock": null,
@@ -63,11 +63,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-mNb3fIAf2Jq7vXXn9RyOvYR53yc3sdE0oiRoPc3mEX4=",
+            "sha256": "sha256-j/gxMl7kPt5sNUMNhxcbUx6WpHte/DTQ5RuvL3d1xAk=",
             "type": "url",
-            "url": "https://codeberg.org/IPv6-Monostack/delegacy-rpz/releases/download/v2026111400/rpz.delegacy.monostack.org.zone"
+            "url": "https://codeberg.org/IPv6-Monostack/delegacy-rpz/releases/download/v2026120201/rpz.delegacy.monostack.org.zone"
         },
-        "version": "2026111400"
+        "version": "2026120201"
     },
     "dn42-certificate-authority-client": {
         "cargoLock": null,
@@ -113,12 +113,12 @@
             "name": null,
             "owner": "xddxdd",
             "repo": "dnscontrol",
-            "rev": "1759b12bca6fdd709918f01606e940920293c87a",
-            "sha256": "sha256-FgzSWa+Vn39XECcDbdazEgMQErxSt08gTVzO9cKWqJ0=",
+            "rev": "2971963a50fa31e4e8e81fe0e15f284f2aa06018",
+            "sha256": "sha256-el68jlyPtMCaR1/n+c6pMBrr+ocyXUwdd8ifP79Qy+s=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "1759b12bca6fdd709918f01606e940920293c87a"
+        "version": "2971963a50fa31e4e8e81fe0e15f284f2aa06018"
     },
     "grafana-falconlogscale-datasource": {
         "cargoLock": null,
@@ -129,11 +129,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-a6IG0tG5RH+aAalm9ABSxM9aNw25AkO6jgaMLSBngUQ=",
+            "sha256": "sha256-JQg/yEp81rj9XdBkhx8fXL8T9UjlFMBNi1y4wZ4Yivg=",
             "type": "url",
-            "url": "https://github.com/grafana/falconlogscale-datasource/releases/download/v1.10.7/grafana-falconlogscale-datasource-1.10.7.zip"
+            "url": "https://github.com/grafana/falconlogscale-datasource/releases/download/v1.10.8/grafana-falconlogscale-datasource-1.10.8.zip"
         },
-        "version": "1.10.7"
+        "version": "1.10.8"
     },
     "grafana-yesoreyeram-infinity-datasource": {
         "cargoLock": null,
@@ -193,7 +193,7 @@
     },
     "lobe-icons": {
         "cargoLock": null,
-        "date": "2026-11-23",
+        "date": "2026-11-30",
         "extract": null,
         "name": "lobe-icons",
         "passthru": null,
@@ -203,13 +203,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "05260484d9f4de68f90cc87a634ae68fa4043efd",
-            "sha256": "sha256-sN5CjGkMFdaka/kTau0qhLA66/stx9UpWVUFMmaCxtM=",
+            "rev": "5034719d101444e1e5931831bdc1a858c9111f8a",
+            "sha256": "sha256-qZGh0rb3NrpK5XDuxizbeTJg9QI91XKsaJNyhN8AWqs=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/lobehub/lobe-icons.git"
         },
-        "version": "05260484d9f4de68f90cc87a634ae68fa4043efd"
+        "version": "5034719d101444e1e5931831bdc1a858c9111f8a"
     },
     "mattpocock-skills": {
         "cargoLock": null,
@@ -297,7 +297,7 @@
     },
     "noctalia-community-plugins": {
         "cargoLock": null,
-        "date": "2026-11-29",
+        "date": "2026-12-01",
         "extract": null,
         "name": "noctalia-community-plugins",
         "passthru": null,
@@ -307,17 +307,17 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "506ee45438a4169e7c8881fa61f93d7b7dcdd89d",
-            "sha256": "sha256-AdqXFtFOD2MfSAtqzj8soaqeVyb7lvvpKJw1s/mVJSI=",
+            "rev": "998851f248e4a0ed11aff1ab25517a14d5bbd0c8",
+            "sha256": "sha256-TsCpQ/Vi+Y6tqY8ynQRt7zK6EGQcVvXqrFCR8oRnm3E=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/noctalia-dev/community-plugins.git"
         },
-        "version": "506ee45438a4169e7c8881fa61f93d7b7dcdd89d"
+        "version": "998851f248e4a0ed11aff1ab25517a14d5bbd0c8"
     },
     "noctalia-official-plugins": {
         "cargoLock": null,
-        "date": "2026-11-28",
+        "date": "2026-12-02",
         "extract": null,
         "name": "noctalia-official-plugins",
         "passthru": null,
@@ -327,13 +327,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "03ec8f1f6d9573f82205da4093833fb4cba6510e",
-            "sha256": "sha256-fM+2bDECWEDKxoVwK5iKsnCRam3RuCllZNgUMjUYa48=",
+            "rev": "a95508f19cb0656a18f3da54f89f25cee692300e",
+            "sha256": "sha256-5qqK77+n9yBw3kJ1s8Y+1wu2KuWB4NJ3Pk+oO+0uBzg=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/noctalia-dev/official-plugins.git"
         },
-        "version": "03ec8f1f6d9573f82205da4093833fb4cba6510e"
+        "version": "a95508f19cb0656a18f3da54f89f25cee692300e"
     },
     "nvidia-patch": {
         "cargoLock": null,
