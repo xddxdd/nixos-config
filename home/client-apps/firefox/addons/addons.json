@@ -50,9 +50,9 @@
   },
   {
     "pname": "darkreader",
-    "version": "4.9.135",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5216111/darkreader-4.9.135.xpi",
-    "hash": "sha256-v+1FkdbMaYV/XtM6LTy/vFgR1bksQyPQc10vF1fi3OQ=",
+    "version": "4.9.136",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5348824/darkreader-4.9.136.xpi",
+    "hash": "sha256-VgYpEGEufbxAQgU5oLG55LhLCZfaW8TmDgV9+vDBBQw=",
     "addonId": "addon@darkreader.org"
   },
   {
@@ -155,9 +155,9 @@
   },
   {
     "pname": "read-frog-open-ai-translator",
-    "version": "1.64.1",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5337932/read_frog_open_ai_translator-1.64.1.xpi",
-    "hash": "sha256-mGWLVoBkTDyu7dOb/ttWBnJ7SirDLvy8T7MR4okiL44=",
+    "version": "1.64.2",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5346027/read_frog_open_ai_translator-1.64.2.xpi",
+    "hash": "sha256-c5tUrF3urkaCA3zJyg2FTXlFiKSS6KevNFM3vSfC2z4=",
     "addonId": "{bd311a81-4530-4fcc-9178-74006155461b}"
   },
   {

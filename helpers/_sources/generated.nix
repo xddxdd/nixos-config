@@ -185,17 +185,17 @@
   };
   noctalia-community-plugins = {
     pname = "noctalia-community-plugins";
-    version = "998851f248e4a0ed11aff1ab25517a14d5bbd0c8";
+    version = "2820fad7a6b178df0141947f24242d94459d36c5";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/community-plugins.git";
-      rev = "998851f248e4a0ed11aff1ab25517a14d5bbd0c8";
+      rev = "2820fad7a6b178df0141947f24242d94459d36c5";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-TsCpQ/Vi+Y6tqY8ynQRt7zK6EGQcVvXqrFCR8oRnm3E=";
+      sha256 = "sha256-SWNSPfFITEllUoIogmPmFfig++GuES2tehjq6KICQqk=";
     };
-    date = "2026-12-01";
+    date = "2026-12-03";
   };
   noctalia-official-plugins = {
     pname = "noctalia-official-plugins";
@@ -236,15 +236,15 @@
   };
   open5gs-freediameter = {
     pname = "open5gs-freediameter";
-    version = "539ca5f2ded19413b756544ef8538755e9792877";
+    version = "510de19f99d50bd34206481de7f26352f6ba3ebe";
     src = fetchFromGitHub {
       owner = "open5gs";
       repo = "freeDiameter";
-      rev = "539ca5f2ded19413b756544ef8538755e9792877";
+      rev = "510de19f99d50bd34206481de7f26352f6ba3ebe";
       fetchSubmodules = false;
-      sha256 = "sha256-mc6xbExljJh1QJytbomm2pqXUS5Hv++I/beTAsX7Hk0=";
+      sha256 = "sha256-CRsQEwv77tKgptfqKdlE4P5OUB2lV11HIPwRPuBoDBs=";
     };
-    date = "2026-11-02";
+    date = "2026-12-03";
   };
   openspeedtest = {
     pname = "openspeedtest";
@@ -306,13 +306,13 @@
   };
   vscode-vibrancy-continued = {
     pname = "vscode-vibrancy-continued";
-    version = "v1.6.3";
+    version = "v1.6.4";
     src = fetchFromGitHub {
       owner = "illixion";
       repo = "vscode-vibrancy-continued";
-      rev = "v1.6.3";
+      rev = "v1.6.4";
       fetchSubmodules = false;
-      sha256 = "sha256-qZBrIkkyiD8u+cvgHeOVCsSimJm0l8xPzbMhd9hDxBs=";
+      sha256 = "sha256-DxHyhGLsjEX9ob3nNqeODexqQFOA2RmuW55eI2mUGQo=";
     };
   };
   wordpress-theme-twentyeleven = {

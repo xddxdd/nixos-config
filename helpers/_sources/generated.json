@@ -297,7 +297,7 @@
     },
     "noctalia-community-plugins": {
         "cargoLock": null,
-        "date": "2026-12-01",
+        "date": "2026-12-03",
         "extract": null,
         "name": "noctalia-community-plugins",
         "passthru": null,
@@ -307,13 +307,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "998851f248e4a0ed11aff1ab25517a14d5bbd0c8",
-            "sha256": "sha256-TsCpQ/Vi+Y6tqY8ynQRt7zK6EGQcVvXqrFCR8oRnm3E=",
+            "rev": "2820fad7a6b178df0141947f24242d94459d36c5",
+            "sha256": "sha256-SWNSPfFITEllUoIogmPmFfig++GuES2tehjq6KICQqk=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/noctalia-dev/community-plugins.git"
         },
-        "version": "998851f248e4a0ed11aff1ab25517a14d5bbd0c8"
+        "version": "2820fad7a6b178df0141947f24242d94459d36c5"
     },
     "noctalia-official-plugins": {
         "cargoLock": null,
@@ -379,7 +379,7 @@
     },
     "open5gs-freediameter": {
         "cargoLock": null,
-        "date": "2026-11-02",
+        "date": "2026-12-03",
         "extract": null,
         "name": "open5gs-freediameter",
         "passthru": null,
@@ -391,12 +391,12 @@
             "name": null,
             "owner": "open5gs",
             "repo": "freeDiameter",
-            "rev": "539ca5f2ded19413b756544ef8538755e9792877",
-            "sha256": "sha256-mc6xbExljJh1QJytbomm2pqXUS5Hv++I/beTAsX7Hk0=",
+            "rev": "510de19f99d50bd34206481de7f26352f6ba3ebe",
+            "sha256": "sha256-CRsQEwv77tKgptfqKdlE4P5OUB2lV11HIPwRPuBoDBs=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "539ca5f2ded19413b756544ef8538755e9792877"
+        "version": "510de19f99d50bd34206481de7f26352f6ba3ebe"
     },
     "openspeedtest": {
         "cargoLock": null,
@@ -510,12 +510,12 @@
             "name": null,
             "owner": "illixion",
             "repo": "vscode-vibrancy-continued",
-            "rev": "v1.6.3",
-            "sha256": "sha256-qZBrIkkyiD8u+cvgHeOVCsSimJm0l8xPzbMhd9hDxBs=",
+            "rev": "v1.6.4",
+            "sha256": "sha256-DxHyhGLsjEX9ob3nNqeODexqQFOA2RmuW55eI2mUGQo=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v1.6.3"
+        "version": "v1.6.4"
     },
     "wordpress-theme-twentyeleven": {
         "cargoLock": null,
