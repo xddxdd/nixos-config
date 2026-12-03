@@ -12,7 +12,7 @@ let
 
   ltnetSSHConfig = ''
     Port ${LT.portStr.SSH}
-    HostKeyAlgorithms ssh-ed25519
+    HostKeyAlgorithms ssh-mldsa44-ed25519,ssh-ed25519
     KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
     Ciphers aes256-gcm@openssh.com
     PubkeyAcceptedAlgorithms ssh-ed25519,sk-ssh-ed25519@openssh.com
