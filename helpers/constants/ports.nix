@@ -53,7 +53,6 @@ rec {
     mDNS = 5353;
     WSDD = 5357; # WS-Discovery (samba-wsdd), Windows network discovery
     PostgreSQL = 5432;
-    Babel = 6695;
     Bazarr = 6767;
     I2P.SAM = 7656;
     OCFS2 = 7777;

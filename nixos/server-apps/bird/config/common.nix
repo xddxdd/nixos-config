@@ -1,9 +1,12 @@
 { LT, ... }:
 rec {
-  DN42_AS = "4242422547";
-  DN42_TEST_AS = "4242422557";
+  inherit (LT.constants.bgp)
+    DN42_AS
+    DN42_TEST_AS
+    NETNS_AS
+    NEO_AS
+    ;
   DN42_REGION = builtins.toString LT.this.dn42.region;
-  NEO_AS = "4201270010";
 
   blacklistedASNs = [
     4242422717 # Flapping + Uncontactable

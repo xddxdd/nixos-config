@@ -13,7 +13,6 @@ let
 
   birdPorts = {
     tcpPorts."${LT.portStr.BGP}".type = "local";
-    udpPorts."${LT.portStr.Babel}".type = "local";
   };
   ltnetBirdPorts = birdPorts // {
     tcpPorts = birdPorts.tcpPorts // {
@@ -38,7 +37,7 @@ in
         sys.static
         sys.kernel
         # sys.flowspec
-        anycast.babel
+        anycast.bgp
 
         # Used by ltnet
         dn42.communityFilters
@@ -102,11 +101,10 @@ in
     BindPaths = [ "/run/bird" ];
     BindReadOnlyPaths = [ "/etc/bird" ];
   };
-  # BGP listener (179) and Babel (6695) bind wildcard sockets; DN42 peers
-  # reach them over the DN42 zone, iBGP/Babel over the LAN zone.
+  # The BGP listener (179) binds a wildcard socket; DN42 peers reach it
+  # over the DN42 zone, iBGP over the LAN zone.
   lantian.firewall.zones = {
     DN42.tcpPorts."${LT.portStr.BGP}".type = "local";
-    DN42.udpPorts."${LT.portStr.Babel}".type = "local";
     LAN = birdPorts;
     LTNET = ltnetBirdPorts;
   };

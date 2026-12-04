@@ -14,9 +14,10 @@ let
           type = lib.types.bool;
           default = true;
         };
-        enableBird = lib.mkOption {
+        enableAnnounce = lib.mkOption {
           type = lib.types.bool;
           default = (builtins.length (config.announcedIPv4 ++ config.announcedIPv6)) > 0;
+          description = "Enable the namespace BGP announcer.";
         };
         overrideRoutingTable = lib.mkOption {
           type = lib.types.nullOr lib.types.int;
@@ -52,6 +53,7 @@ let
         birdBindTo = lib.mkOption {
           type = lib.types.listOf lib.types.str;
           default = [ ];
+          description = "Units bound to the namespace BGP announcer (legacy option name).";
         };
 
         # Helper functions
@@ -96,6 +98,7 @@ let
     };
 
   inherit (LT.this) ltnet;
+  inherit (LT.constants.bgp) DN42_AS NETNS_AS;
 in
 {
   options.lantian.netns = lib.mkOption {
@@ -105,6 +108,16 @@ in
   };
 
   config = {
+    users =
+      lib.mkIf (lib.any (v: v.enable && v.enableAnnounce) (builtins.attrValues config.lantian.netns))
+        {
+          users.netns-bgp = {
+            isSystemUser = true;
+            group = "netns-bgp";
+          };
+          groups.netns-bgp = { };
+        };
+
     boot.availableKernelModules =
       lib.mkIf (lib.any (v: v.enable) (builtins.attrValues config.lantian.netns))
         [
@@ -133,52 +146,6 @@ in
                 ) LT.constants.reserved.IPv6}
               '';
 
-            birdConfig = pkgs.writeText "bird-netns-${name}.conf" (
-              ''
-                log stderr { error, fatal };
-                router id ${value.ipv4};
-                protocol device {}
-
-                protocol babel {
-                  ipv4 {
-                    import none;
-                    export all;
-                  };
-                  ipv6 {
-                    import none;
-                    export all;
-                  };
-                  interface "eth*" {
-                    type wired;
-                    hello interval 1s;
-                    update interval 1s;
-                    port 6695;
-                  };
-                }
-
-                protocol static {
-                  ipv4;
-              ''
-              + (lib.concatStrings (
-                builtins.map (ip: ''
-                  route ${ip}/32 unreachable;
-                '') value.announcedIPv4
-              ))
-              + ''
-                }
-
-                protocol static {
-                  ipv6;
-              ''
-              + (lib.concatStrings (
-                builtins.map (ip: ''
-                  route ${ip}/128 unreachable;
-                '') value.announcedIPv6
-              ))
-              + ''
-                }
-              ''
-            );
           in
           [
             (lib.nameValuePair "netns-instance-${name}" {
@@ -216,7 +183,7 @@ in
                 ${ipns} route add default via ${ltnet.IPv4} dev eth0
                 ${ipns} -6 route add default via fe80::1 dev eth0
               ''
-              + (lib.optionalString value.enableBird ''
+              + (lib.optionalString value.enableAnnounce ''
                 # Announced addresses
                 ${ipns} link add dummy0 type dummy
                 ${ipns} link set dummy0 up
@@ -253,19 +220,29 @@ in
             })
             (lib.nameValuePair "netns-bird-${name}" (
               value.bind {
-                enable = value.enable && value.enableBird;
-                description = "BIRD (in netns ${name})";
+                enable = value.enable && value.enableAnnounce;
+                description = "BGP host-route announcer (in netns ${name})";
                 wantedBy = [ "multi-user.target" ];
                 bindsTo = value.birdBindTo;
                 serviceConfig = {
                   Restart = "on-failure";
                   RestartSec = "5s";
-                  ExecStart = "${lib.getExe' pkgs.bird2 "bird"} -f -c ${birdConfig} -s /run/bird-${name}/bird-${name}.ctl";
-                  CPUQuota = "10%";
-
-                  User = "bird";
-                  Group = "bird";
-                  RuntimeDirectory = "bird-${name}";
+                  ExecStart = lib.escapeShellArgs (
+                    [
+                      (lib.getExe pkgs.bgp-speaker)
+                      "${ltnet.IPv4}:${LT.portStr.BGP}"
+                      NETNS_AS
+                      DN42_AS
+                      value.ipv4
+                      value.ipv6
+                      "fe80::${value.ipSuffix}"
+                    ]
+                    ++ value.announcedIPv4
+                    ++ value.announcedIPv6
+                  );
+                  DynamicUser = false;
+                  User = "netns-bgp";
+                  Group = "netns-bgp";
                   # Joins host-owned network namespace via NetworkNamespacePath
                   PrivateUsers = false;
                   BindReadOnlyPaths = [ "/run/netns" ];
@@ -279,7 +256,7 @@ in
     lantian.harden = lib.mapAttrs' (
       n: v:
       lib.nameValuePair "netns-bird-${n}" {
-        enable = "network";
+        enable = true;
         enableTripwire = true;
       }
     ) config.lantian.netns;
@@ -296,7 +273,9 @@ in
         sourceIPv4 = lib.mkDefault [ value.ipv4 ];
         sourceIPv6 = lib.mkDefault [ value.ipv6 ];
         forwardTo = lib.mkDefault [ "WAN" ];
-        udpPorts."${LT.portStr.Babel}" = lib.mkIf value.enableBird { type = "local"; };
+        tcpPorts = lib.optionalAttrs value.enableAnnounce {
+          "${LT.portStr.BGP}".type = "local";
+        };
       }
     ) (lib.filterAttrs (_: v: v.enable) config.lantian.netns);
   };

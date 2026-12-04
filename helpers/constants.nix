@@ -17,6 +17,7 @@ let
 
   asteriskMusics = call ./constants/asterisk-musics.nix;
   bindfsOptions = call ./constants/bindfs-options.nix;
+  bgp = call ./constants/bgp.nix;
   networks = call ./constants/networks.nix;
   ports = call ./constants/ports.nix;
   replacedHostsAttrs = call ./constants/replaced-hosts.nix;
@@ -29,7 +30,7 @@ let
   publicSites = call ./constants/public-sites.nix;
 
   result = {
-    inherit asteriskMusics;
+    inherit asteriskMusics bgp;
     inherit (bindfsOptions) bindfsMountOptions bindfsMountOptions';
     inherit (networks)
       china-mainland
