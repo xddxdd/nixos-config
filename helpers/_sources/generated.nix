@@ -149,15 +149,15 @@
   };
   mihoyo-bbs-tools = {
     pname = "mihoyo-bbs-tools";
-    version = "c401f21bf7f2816ad3b799b3cb1ce9eda8fc7c48";
+    version = "2b5b719a378d63b5327fd68735e285e769042d76";
     src = fetchFromGitHub {
       owner = "Womsxd";
       repo = "MihoyoBBSTools";
-      rev = "c401f21bf7f2816ad3b799b3cb1ce9eda8fc7c48";
+      rev = "2b5b719a378d63b5327fd68735e285e769042d76";
       fetchSubmodules = false;
-      sha256 = "sha256-ROfz67VmmZaDeLEndx2jQkbI9Uw6mEXRG8vACSKEe4Q=";
+      sha256 = "sha256-e8pDYZuh21v7pnaL1P76SAA1TwVNQMJDfb8Dee872+8=";
     };
-    date = "2026-11-25";
+    date = "2026-12-04";
   };
   mpv-sockets = {
     pname = "mpv-sockets";
@@ -185,31 +185,31 @@
   };
   noctalia-community-plugins = {
     pname = "noctalia-community-plugins";
-    version = "2820fad7a6b178df0141947f24242d94459d36c5";
+    version = "864aca42e1e38f8b6041f0139455d168049b3ae6";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/community-plugins.git";
-      rev = "2820fad7a6b178df0141947f24242d94459d36c5";
+      rev = "864aca42e1e38f8b6041f0139455d168049b3ae6";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-SWNSPfFITEllUoIogmPmFfig++GuES2tehjq6KICQqk=";
+      sha256 = "sha256-oF0kdGaqUhd2q4draUFm1BCXARBZWNNba5F6sqTqHio=";
     };
-    date = "2026-12-03";
+    date = "2026-12-04";
   };
   noctalia-official-plugins = {
     pname = "noctalia-official-plugins";
-    version = "a95508f19cb0656a18f3da54f89f25cee692300e";
+    version = "b5d3e2d73b66e70e13474284592aa88bbc2a51d7";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/official-plugins.git";
-      rev = "a95508f19cb0656a18f3da54f89f25cee692300e";
+      rev = "b5d3e2d73b66e70e13474284592aa88bbc2a51d7";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-5qqK77+n9yBw3kJ1s8Y+1wu2KuWB4NJ3Pk+oO+0uBzg=";
+      sha256 = "sha256-W8zVMxjtiAtZa7gPaQN6G02Fa13WGvVIZAEV3OTlXCE=";
     };
-    date = "2026-12-02";
+    date = "2026-12-04";
   };
   nvidia-patch = {
     pname = "nvidia-patch";
