@@ -78,6 +78,13 @@ in
                 publicKey = LT.hosts."${n}".ssh.ed25519;
               };
             }
+            ++ lib.optional (LT.hosts."${n}".ssh.mldsa44 != null) {
+              name = "${n}-mldsa44";
+              value = {
+                inherit hostNames;
+                publicKey = LT.hosts."${n}".ssh.mldsa44;
+              };
+            }
           ) LT.hosts
         )
       ))
