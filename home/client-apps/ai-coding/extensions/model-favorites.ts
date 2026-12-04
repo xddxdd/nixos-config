@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import type { Api, Model } from '@earendil-works/pi-ai';
 import type { ExtensionAPI } from '@earendil-works/pi-coding-agent';
 import { getAgentDir } from '@earendil-works/pi-coding-agent';
-import { Key, matchesKey } from '@earendil-works/pi-tui';
+import { Key, matchesKey, truncateToWidth } from '@earendil-works/pi-tui';
 
 type FavoritesConfig = {
   favorites: string[];
@@ -355,8 +355,11 @@ export default function modelFavorites(pi: ExtensionAPI): void {
                 ),
               );
             }
-            cached = { version, width, favScroll, modelScroll, lines };
-            return lines;
+            // Model ids and the help line can exceed the popup width; the TUI aborts the
+            // whole render on any over-wide line, so clip every line here.
+            const clipped = lines.map((line) => truncateToWidth(line, width));
+            cached = { version, width, favScroll, modelScroll, lines: clipped };
+            return clipped;
           };
 
           const handleInput = (data: string): void => {
