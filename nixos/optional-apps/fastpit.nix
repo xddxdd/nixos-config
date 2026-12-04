@@ -4,7 +4,7 @@
   ...
 }:
 let
-  fastpit = pkgs.callPackage ../../pkgs/fastpit { };
+  inherit (pkgs) fastpit;
 in
 {
   systemd.services.fastpit = {

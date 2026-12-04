@@ -11,3 +11,9 @@ name = "dn42-peerfinder"
 version = "1.2.0"
 edition = "2024"
 publish = false
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

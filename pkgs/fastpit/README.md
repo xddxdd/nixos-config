@@ -23,18 +23,13 @@ server.
 ### Build and run
 
 `fastpit` is a package inside the `nixos-config` repository, built by
-[`pkgs/fastpit/default.nix`](default.nix) with
-`rustPlatform.buildRustPackage`. Build and evaluate it from the repo root:
-
-```
-nix-build -E 'with (import <nixpkgs> {}); callPackage ./pkgs/fastpit {}' -o /tmp/fastpit-build
-```
-
-Inside a NixOS module, use this repo's convention
-(`nixos/optional-apps/pipewire-volume-control.nix` is an example):
+[`pkgs/fastpit/default.nix`](default.nix) with `rustPlatform.buildRustPackage`.
+`overlays/60-non-flake-packages.nix` registers the static musl package through
+`pkgsStatic`. Inside a NixOS module, reference the overlay package directly
+(see `nixos/optional-apps/fastpit.nix`), without another `callPackage`:
 
 ```nix
-pkgs.callPackage ./pkgs/fastpit { }
+pkgs.fastpit
 ```
 
 `build.rs` compiles `data/corpus.capnp` with `capnpc`, so the Cap'n Proto

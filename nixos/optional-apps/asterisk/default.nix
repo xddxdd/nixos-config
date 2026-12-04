@@ -365,9 +365,8 @@ in
   systemd.services.asterisk = {
     path =
       let
-        skip-silence = pkgs.callPackage ../../../pkgs/skip-silence { };
         ffmpeg-wrapped = pkgs.writeShellScriptBin "ffmpeg" ''
-          ${lib.getExe pkgs.ffmpeg} "$@" | ${lib.getExe skip-silence}
+          ${lib.getExe pkgs.ffmpeg} "$@" | ${lib.getExe pkgs.skip-silence}
         '';
       in
       [

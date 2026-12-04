@@ -3,9 +3,6 @@
   pkgs,
   ...
 }:
-let
-  hp-keyboard-backlight = pkgs.callPackage ../../pkgs/hp-keyboard-backlight { };
-in
 {
   systemd.services.hp-keyboard-backlight = {
     description = "HP Omen Keyboard Backlight";
@@ -14,7 +11,7 @@ in
       Type = "simple";
       Restart = "always";
       RestartSec = "3";
-      ExecStart = lib.getExe hp-keyboard-backlight;
+      ExecStart = lib.getExe pkgs.hp-keyboard-backlight;
 
       ProcSubset = "all";
       ProtectKernelTunables = false;

@@ -3,6 +3,7 @@ rustPlatform.buildRustPackage {
   pname = "hp-keyboard-backlight";
   version = "0.1.0";
   src = ./.;
+  stripAllList = [ "bin" ];
 
   cargoLock = {
     lockFile = ./Cargo.lock;

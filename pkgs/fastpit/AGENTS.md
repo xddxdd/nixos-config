@@ -58,16 +58,10 @@ assets/
 
 ## 构建、测试与运行
 
-本包由 `pkgs/fastpit/default.nix`（`rustPlatform.buildRustPackage`）构建，是 `nixos-config` 仓库内的一个普通包。从仓库根目录构建/求值：
-
-```
-nix-build -E 'with (import <nixpkgs> {}); callPackage ./pkgs/fastpit {}' -o /tmp/fastpit-build
-```
-
-在 NixOS 模块里按本仓库惯例调用（示例见 `nixos/optional-apps/pipewire-volume-control.nix`）：
+本包由 `pkgs/fastpit/default.nix`（`rustPlatform.buildRustPackage`）构建，在 `overlays/60-non-flake-packages.nix` 中通过 `pkgsStatic` 注册为静态 musl 包。NixOS 模块直接引用 overlay 提供的包（见 `nixos/optional-apps/fastpit.nix`），不要重复 `callPackage`：
 
 ```nix
-pkgs.callPackage ./pkgs/fastpit { }
+pkgs.fastpit
 ```
 
 `build.rs` 会用 capnpc 编译 `data/corpus.capnp`，因此**构建时 `PATH` 上必须有 Cap'n Proto 编译器**（`default.nix` 的 `nativeBuildInputs` 已加入 `capnproto`）。
@@ -167,7 +161,7 @@ data/corpus.bin  (Cap'n Proto：编译期内嵌，或经 --data-file mmap)
 - 语料用 `memmap2` 映射文件或直接内嵌；词串/模板仍是底层缓冲的零拷贝 `&str` 切片（`Corpus::string` 以 `from_utf8_unchecked` 取出，正确性由加载时逐词片段的 UTF-8 校验保证），词池不被复制。
 - **渲染为两遍式且复用缓冲区。** 第一遍按文档顺序完成全部 RNG 抽样并保存结果，第二遍一次性组装页面；`SentenceScratch` 在页内所有句子间复用，`get_header_into`/`get_para_into`/`add_links_into` 追加进调用方缓冲，`add_links_into` 对无链接边界的连续词段批量拷贝。
 - 响应缓存分 32 个分片：`fnv1a64(path) % 32`，每片一个 `Mutex<HashMap<String, Bytes>>`，锁仅覆盖一次 get/insert。每片容量 `max(1, cache_size / 32)`；写满时先清空该分片（热路径在两次清空之间保留，内存有界）。命中时克隆 `Bytes`（仅原子引用计数增减，无拷贝），O(1)。
-- release 使用 LTO + `codegen-units = 1`。
+- release 使用 LTO + `codegen-units = 1`，保留默认性能优化，不使用体积优先的 `opt-level`；保留 panic unwind 供语料校验捕获异常。Nix 包通过 `pkgsStatic` 静态链接 musl，并在 fixup 阶段剥离符号。
 
 性能基线可复现：`wrk -s /tmp/rand.lua`（随机路径）配合 `--cache-size 0`，单页 CPU 取 `/proc/PID/stat` 的 `utime + stime` 再除以请求数。16 vCPU i7-11800H、回环、release、`--seed 7`、`wrk -c 64` 跑 6 秒的实测（改前 -> 改后）：
 

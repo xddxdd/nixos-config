@@ -145,6 +145,14 @@ flake.lock 的标准格式：顶层 `"root"` 键是一个字符串，指向 `"no
 
 新增自定义包统一在 `overlays/60-non-flake-packages.nix` 中通过 `final.callPackage ../pkgs/<名> { }` 注册，使用处引用 `pkgs.<名>`。对 Nixpkgs 已有包的修改放在对应 overlay 中。若包带有运行时才读取的资产，约定在 `postInstall` 中安装到 `$out/share/<pname>/`，由服务单元以参数指向该路径。
 
+### Rust 包优化
+
+所有 Rust 包统一使用性能优先的 release 配置：`lto = true`、`codegen-units = 1`；不依赖 panic 展开时使用 `panic = "abort"`，依赖 `catch_unwind` 或展开清理的包必须保留 unwind。符号剥离使用 `strip = "symbols"`（已有的 `strip = true` 也可保留），并在 `buildRustPackage` 中设置 `stripAllList = [ "bin" ];`，不能只依赖 Cargo 的 strip 配置。
+
+逐包检查原生依赖、动态库加载、NSS 和 DNS/TLS 行为，兼容的包必须通过 `final.pkgsStatic.callPackage` 构建静态 musl 包；存在兼容性限制的包保留原工具链，并在对应包的代码或专属文档中记录原因。包统一在 `overlays/60-non-flake-packages.nix` 注册，调用方直接引用 `pkgs.<包名>`，不要在模块中重新 `callPackage`。
+
+**禁止使用 size profile**：release 保留默认的 `opt-level = 3`，不得设置 `opt-level = "s"` 或 `"z"`，也不得通过环境变量或 rustflags 绕过。即使用户要求体积优先，也必须先明确警告可能导致吞吐下降或延迟增加，在对应包的代码注释或专属文档中记录请求理由、性能取舍和验证依据，再取得用户明确确认；确认前不得启用。体积或内存收益必须实测，不能从配置推断。
+
 ## 覆盖层说明
 
 `overlays/` 目录包含 Nixpkgs 覆盖层，按数字前缀排序执行。文件命名格式为 `数字前缀-描述.nix`，数字越小越先执行。
