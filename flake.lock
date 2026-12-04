@@ -746,18 +746,20 @@
     "nixfmt-rs": {
       "inputs": {
         "nixpkgs": [
+          "nur-xddxdd",
           "nixpkgs"
         ],
         "treefmt-nix": [
+          "nur-xddxdd",
           "treefmt-nix"
         ]
       },
       "locked": {
-        "lastModified": 1795889916,
-        "narHash": "sha256-dDueXUq1BOd1XfgeJPlWmtrkj4iKt1RA+/pkqqdG7lk=",
+        "lastModified": 1796265805,
+        "narHash": "sha256-EOyj2AbnjpjnAtnWPW39+czMkfhiC76ieh9+5IHe6a0=",
         "owner": "Mic92",
         "repo": "nixfmt-rs",
-        "rev": "9c1823105263445e0e9efbf3ae6492a114ec4733",
+        "rev": "81216f854389e3965db9debe3acece6d08611b57",
         "type": "github"
       },
       "original": {
@@ -927,9 +929,7 @@
         "nix-index-database": [
           "nix-index-database"
         ],
-        "nixfmt-rs": [
-          "nixfmt-rs"
-        ],
+        "nixfmt-rs": "nixfmt-rs",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -1047,7 +1047,6 @@
         "nix-tarmac": "nix-tarmac",
         "nix-tree-rs": "nix-tree-rs",
         "nixcord": "nixcord",
-        "nixfmt-rs": "nixfmt-rs",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-multiverse": "nixpkgs-multiverse",
