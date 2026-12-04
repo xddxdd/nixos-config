@@ -356,48 +356,6 @@
         },
         "version": "7cff7e2aace504f46fa088cd5ee02889350494fb"
     },
-    "open5gs": {
-        "cargoLock": null,
-        "date": null,
-        "extract": null,
-        "name": "open5gs",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "deepClone": false,
-            "fetchSubmodules": false,
-            "leaveDotGit": false,
-            "name": null,
-            "owner": "open5gs",
-            "repo": "open5gs",
-            "rev": "v2.8.0",
-            "sha256": "sha256-e8iCcgJRJFEdVN3TeNwFFbBkShZebxKqvsCpBv/WLVk=",
-            "sparseCheckout": [],
-            "type": "github"
-        },
-        "version": "v2.8.0"
-    },
-    "open5gs-freediameter": {
-        "cargoLock": null,
-        "date": "2026-12-03",
-        "extract": null,
-        "name": "open5gs-freediameter",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "deepClone": false,
-            "fetchSubmodules": false,
-            "leaveDotGit": false,
-            "name": null,
-            "owner": "open5gs",
-            "repo": "freeDiameter",
-            "rev": "510de19f99d50bd34206481de7f26352f6ba3ebe",
-            "sha256": "sha256-CRsQEwv77tKgptfqKdlE4P5OUB2lV11HIPwRPuBoDBs=",
-            "sparseCheckout": [],
-            "type": "github"
-        },
-        "version": "510de19f99d50bd34206481de7f26352f6ba3ebe"
-    },
     "openspeedtest": {
         "cargoLock": null,
         "date": "2026-04-22",

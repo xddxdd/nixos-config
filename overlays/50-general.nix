@@ -1,7 +1,6 @@
 { inputs, ... }:
 final: prev:
 let
-  sources = final.callPackage ../helpers/_sources/generated.nix { };
   # nur-xddxdd wraps the Strata engine in a symlinkJoin, so the patch lands on the
   # derivation it links and the wrapper is rebuilt around it.
   strataUnwrapped = prev.nur-xddxdd.strata.unwrapped.overrideAttrs (old: {
@@ -105,9 +104,6 @@ rec {
       NIX_CFLAGS_COMPILE = (old.NIX_CFLAGS_COMPILE or "") + " -Wno-error=discarded-qualifiers";
     });
   };
-  open5gs = prev.open5gs.overrideAttrs (_old: {
-    diameter = sources.open5gs-freediameter.src;
-  });
   # 2026.11-RC1 (nixpkgs PR #593792, merged 2026-11-26) segfaults in every test that
   # renders offscreen, both here and on Hydra (build 355689507, same version). The
   # previous 2021.01 revision passed its suite. Drop the suite until upstream fixes it.

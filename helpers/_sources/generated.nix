@@ -223,29 +223,6 @@
     };
     date = "2026-11-27";
   };
-  open5gs = {
-    pname = "open5gs";
-    version = "v2.8.0";
-    src = fetchFromGitHub {
-      owner = "open5gs";
-      repo = "open5gs";
-      rev = "v2.8.0";
-      fetchSubmodules = false;
-      sha256 = "sha256-e8iCcgJRJFEdVN3TeNwFFbBkShZebxKqvsCpBv/WLVk=";
-    };
-  };
-  open5gs-freediameter = {
-    pname = "open5gs-freediameter";
-    version = "510de19f99d50bd34206481de7f26352f6ba3ebe";
-    src = fetchFromGitHub {
-      owner = "open5gs";
-      repo = "freeDiameter";
-      rev = "510de19f99d50bd34206481de7f26352f6ba3ebe";
-      fetchSubmodules = false;
-      sha256 = "sha256-CRsQEwv77tKgptfqKdlE4P5OUB2lV11HIPwRPuBoDBs=";
-    };
-    date = "2026-12-03";
-  };
   openspeedtest = {
     pname = "openspeedtest";
     version = "f4263546f50694a154fdd27a03000390949068df";
