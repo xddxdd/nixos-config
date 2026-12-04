@@ -106,7 +106,6 @@ rec {
     });
   };
   open5gs = prev.open5gs.overrideAttrs (_old: {
-    inherit (sources.open5gs) version src;
     diameter = sources.open5gs-freediameter.src;
   });
   # 2026.11-RC1 (nixpkgs PR #593792, merged 2026-11-26) segfaults in every test that

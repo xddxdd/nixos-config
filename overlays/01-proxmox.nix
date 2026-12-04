@@ -9,11 +9,9 @@ let
   # multiverse qemu (glibc 2.42), so build it against the 26.05 nixpkgs as
   # well; a libxcrypt built with the current glibc references symbols that
   # stdenv does not provide.
-  libxcrypt = (mv.at "26.05").libxcrypt.overrideAttrs (old: {
-    configureFlags = map (
-      flag: if prev.lib.hasPrefix "--enable-hashes=" flag then "${flag},sha256crypt" else flag
-    ) old.configureFlags;
-  });
+  libxcrypt = (mv.at "26.05").libxcrypt.override {
+    enableHashes = "strong,sha256crypt";
+  };
 in
 import (inputs.proxmox-nixos + "/pkgs") {
   pkgs = prev // {
