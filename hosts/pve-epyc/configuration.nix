@@ -118,6 +118,13 @@
   lantian.syncthing.storage = "/mnt/storage/syncthing";
   lantian.archivebox.storage = "/mnt/storage/archivebox";
 
+  # The single 3090 is 24 GB, so GLM-5.3-Flash runs its Maya-S24 tier; the
+  # config is the file the setup writes under data/project-maya
+  lantian.maya = {
+    model = "glm-maya-s24";
+    config = "maya-maya-s24";
+  };
+
   systemd.services = {
     backup-nix-persistent.unitConfig.RequiresMountsFor = [
       "/mnt/storage"

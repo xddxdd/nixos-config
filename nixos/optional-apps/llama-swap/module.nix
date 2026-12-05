@@ -281,7 +281,9 @@ let
       maxTokens = 8192;
       thinking = true;
       vision = true;
-      minVramGB = 48;
+      # The S24 tier is the one that fits a 24 GB card; the 48 GB S tier is a
+      # per-host lantian.maya.model choice of the same model id, not another entry
+      minVramGB = 24;
     };
     "nomic-embed-code" = {
       name = "Nomic Embed Code";
