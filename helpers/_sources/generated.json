@@ -1,7 +1,7 @@
 {
     "anthropic-skills": {
         "cargoLock": null,
-        "date": "2026-12-01",
+        "date": "2026-12-04",
         "extract": null,
         "name": "anthropic-skills",
         "passthru": null,
@@ -11,13 +11,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "6e83444ffacecd38b93d1be8381967de84a427f6",
-            "sha256": "sha256-px3KMfWa5pJ5FhlQPANn7wN17Fk5kKzk/SjuBwoU7iU=",
+            "rev": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+            "sha256": "sha256-nRGOpLtU+chTbXIm5j9nKTLWFhGz4I16NF3f0GAZibU=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/anthropics/skills.git"
         },
-        "version": "6e83444ffacecd38b93d1be8381967de84a427f6"
+        "version": "c82f95bc9d46711013adb11f692bcd915f559ce0"
     },
     "anti-fooling-hot-line": {
         "cargoLock": null,
@@ -246,12 +246,12 @@
             "name": null,
             "owner": "Womsxd",
             "repo": "MihoyoBBSTools",
-            "rev": "2b5b719a378d63b5327fd68735e285e769042d76",
-            "sha256": "sha256-e8pDYZuh21v7pnaL1P76SAA1TwVNQMJDfb8Dee872+8=",
+            "rev": "33a012d8f654b6392d55450d274fff44a0e4b4ee",
+            "sha256": "sha256-Fgho6hwQcMDHnV60nlFPmeMYbrg4s+67zCLCVGBb4Vw=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "2b5b719a378d63b5327fd68735e285e769042d76"
+        "version": "33a012d8f654b6392d55450d274fff44a0e4b4ee"
     },
     "mpv-sockets": {
         "cargoLock": null,
@@ -297,7 +297,7 @@
     },
     "noctalia-community-plugins": {
         "cargoLock": null,
-        "date": "2026-12-04",
+        "date": "2026-12-05",
         "extract": null,
         "name": "noctalia-community-plugins",
         "passthru": null,
@@ -307,13 +307,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "864aca42e1e38f8b6041f0139455d168049b3ae6",
-            "sha256": "sha256-oF0kdGaqUhd2q4draUFm1BCXARBZWNNba5F6sqTqHio=",
+            "rev": "875b56073155f2c858d394210228cffca855f744",
+            "sha256": "sha256-DVmwaWXecrkwGdfDLpTPko/fnYC/xvYrOz4XRkcFVF4=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/noctalia-dev/community-plugins.git"
         },
-        "version": "864aca42e1e38f8b6041f0139455d168049b3ae6"
+        "version": "875b56073155f2c858d394210228cffca855f744"
     },
     "noctalia-official-plugins": {
         "cargoLock": null,

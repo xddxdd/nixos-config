@@ -8,17 +8,17 @@
 {
   anthropic-skills = {
     pname = "anthropic-skills";
-    version = "6e83444ffacecd38b93d1be8381967de84a427f6";
+    version = "c82f95bc9d46711013adb11f692bcd915f559ce0";
     src = fetchgit {
       url = "https://github.com/anthropics/skills.git";
-      rev = "6e83444ffacecd38b93d1be8381967de84a427f6";
+      rev = "c82f95bc9d46711013adb11f692bcd915f559ce0";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-px3KMfWa5pJ5FhlQPANn7wN17Fk5kKzk/SjuBwoU7iU=";
+      sha256 = "sha256-nRGOpLtU+chTbXIm5j9nKTLWFhGz4I16NF3f0GAZibU=";
     };
-    date = "2026-12-01";
+    date = "2026-12-04";
   };
   anti-fooling-hot-line = {
     pname = "anti-fooling-hot-line";
@@ -149,13 +149,13 @@
   };
   mihoyo-bbs-tools = {
     pname = "mihoyo-bbs-tools";
-    version = "2b5b719a378d63b5327fd68735e285e769042d76";
+    version = "33a012d8f654b6392d55450d274fff44a0e4b4ee";
     src = fetchFromGitHub {
       owner = "Womsxd";
       repo = "MihoyoBBSTools";
-      rev = "2b5b719a378d63b5327fd68735e285e769042d76";
+      rev = "33a012d8f654b6392d55450d274fff44a0e4b4ee";
       fetchSubmodules = false;
-      sha256 = "sha256-e8pDYZuh21v7pnaL1P76SAA1TwVNQMJDfb8Dee872+8=";
+      sha256 = "sha256-Fgho6hwQcMDHnV60nlFPmeMYbrg4s+67zCLCVGBb4Vw=";
     };
     date = "2026-12-04";
   };
@@ -185,17 +185,17 @@
   };
   noctalia-community-plugins = {
     pname = "noctalia-community-plugins";
-    version = "864aca42e1e38f8b6041f0139455d168049b3ae6";
+    version = "875b56073155f2c858d394210228cffca855f744";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/community-plugins.git";
-      rev = "864aca42e1e38f8b6041f0139455d168049b3ae6";
+      rev = "875b56073155f2c858d394210228cffca855f744";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-oF0kdGaqUhd2q4draUFm1BCXARBZWNNba5F6sqTqHio=";
+      sha256 = "sha256-DVmwaWXecrkwGdfDLpTPko/fnYC/xvYrOz4XRkcFVF4=";
     };
-    date = "2026-12-04";
+    date = "2026-12-05";
   };
   noctalia-official-plugins = {
     pname = "noctalia-official-plugins";
