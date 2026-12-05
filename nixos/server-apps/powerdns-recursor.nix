@@ -15,8 +15,11 @@ let
         "fdbc:f9dc:67ad:2547::54"
       ];
 
+      # RD=1 so coredns can fall over to the recursive anycast resolvers when
+      # knot's slaved dn42 zone is unloaded; those refuse RD=0 queries.
       dn42 = builtins.map (k: {
         zone = k;
+        recurse = true;
         forwarders = localAuthoritative ++ [
           "172.20.0.53"
           "172.23.0.53"
