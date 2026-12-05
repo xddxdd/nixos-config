@@ -7,6 +7,8 @@ _: {
   home.file.".pi/agent/extensions/no-update-check.ts".source = ./extensions/no-update-check.ts;
   home.file.".pi/agent/extensions/nixos-command-guard.ts".source =
     ./extensions/nixos-command-guard.ts;
+  home.file.".pi/agent/extensions/no-output-truncation.ts".source =
+    ./extensions/no-output-truncation.ts;
   home.file.".pi/agent/extensions/model-favorites.ts".source = ./extensions/model-favorites.ts;
   home.file.".pi/agent/extensions/deepseek-loop-guard.ts".source =
     ./extensions/deepseek-loop-guard.ts;
