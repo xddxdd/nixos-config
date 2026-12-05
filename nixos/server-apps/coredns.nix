@@ -40,6 +40,23 @@ let
           ${dnssec dnssecKey}
         }
       '';
+      # knot unloads the slaved dn42 zone once every configured transfer source
+      # is unreachable, and then answers SERVFAIL. Fall back to the dn42 anycast
+      # recursive resolvers instead of propagating the failure. The fallback
+      # answers are not written to the zone files, so AXFR is unaffected.
+      forwardZoneDn42 = zone: ''
+        ${zone} {
+          any
+          bufsize 1232
+          loadbalance round_robin
+          prometheus ${config.lantian.netns.coredns-authoritative.ipv4}:${LT.portStr.Prometheus.CoreDNS}
+          forward . 127.0.0.1:${LT.portStr.DNSLocal} 172.20.0.53 172.23.0.53 {
+            policy sequential
+            failover SERVFAIL
+          }
+          ${dnssec null}
+        }
+      '';
     in
     pkgs.writeText "Corefile" ''
       # Selfhosted Root Zone
@@ -66,13 +83,13 @@ let
       ${forwardZone "7.4.5.2.4.2.4.0.tel.dn42" "K7.4.5.2.4.2.4.0.tel.dn42.+013+12192"}
 
       # DN42 Authoritative
-      ${forwardZone "dn42" null}
-      ${forwardZone "20.172.in-addr.arpa" null}
-      ${forwardZone "21.172.in-addr.arpa" null}
-      ${forwardZone "22.172.in-addr.arpa" null}
-      ${forwardZone "23.172.in-addr.arpa" null}
-      ${forwardZone "d.f.ip6.arpa" null}
-      ${forwardZone "tel.dn42" null}
+      ${forwardZoneDn42 "dn42"}
+      ${forwardZoneDn42 "20.172.in-addr.arpa"}
+      ${forwardZoneDn42 "21.172.in-addr.arpa"}
+      ${forwardZoneDn42 "22.172.in-addr.arpa"}
+      ${forwardZoneDn42 "23.172.in-addr.arpa"}
+      ${forwardZoneDn42 "d.f.ip6.arpa"}
+      ${forwardZoneDn42 "tel.dn42"}
 
       # NeoNetwork Authoritative
       ${forwardZone "neo" null}
