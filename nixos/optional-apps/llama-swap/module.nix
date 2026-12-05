@@ -104,6 +104,11 @@ let
         default = null;
         description = "KV cache type of both caches (llama kind).";
       };
+      ot = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        description = "Tensor buffer overrides, as -ot takes them (llama kind).";
+      };
       mtp = lib.mkOption {
         type = lib.types.bool;
         default = false;
@@ -187,6 +192,7 @@ let
       quant = m.quant or null;
       hfFile = m.hfFile or null;
       kv = m.kv or null;
+      ot = m.ot or null;
       mode = m.mode or "chat";
       mtp = m.mtp or false;
       batchSize = m.batchSize or null;
@@ -204,6 +210,7 @@ let
         ++ lib.optional (mode == "embeddings") "--embeddings --pooling last"
         ++ lib.optional (mode == "rerank") "--rerank"
         ++ lib.optional (kv != null) "--cache-type-k ${kv} --cache-type-v ${kv}"
+        ++ lib.optional (ot != null) "--override-tensor ${ot}"
         ++ lib.optional mtp "--spec-type draft-mtp --spec-draft-n-max 2"
         ++ [
           (
@@ -335,20 +342,6 @@ let
       ctxSize = 32768;
       minVramGB = 24;
     };
-    "qwen3.6-35b-a3b" = {
-      name = "Qwen3.6 35B A3B";
-      hfRepo = "huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF";
-      hfFile = "Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q4_K.gguf";
-      kv = "q8_0";
-      mtp = true;
-      ctxSize = 256000;
-      batchSize = 1024;
-      ubatchSize = 512;
-      maxTokens = 8192;
-      thinking = true;
-      vision = true;
-      minVramGB = 24;
-    };
     "qwen3.8-27b" = {
       name = "Qwen3.8 27B";
       hfRepo = "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF";
@@ -367,6 +360,26 @@ let
       name = "Qwen3.8 Flash Next";
       kind = "strata";
       ctxSize = 262144;
+      maxTokens = 8192;
+      thinking = true;
+      vision = true;
+      minVramGB = 24;
+    };
+    "qwen4-35b-a3b" = {
+      name = "Qwen4 35B A3B";
+      hfRepo = "unsloth/Qwen4-35B-A3B-GGUF";
+      quant = if LT.this.vramGB <= 24 then "UD-IQ2_S" else "UD-Q4_K_XL";
+      # the 20B n-gram table is a second 11.5 GB split file read by a single layer:
+      # keeping it in system RAM leaves the transformer on the card
+      ot = "per_layer_token_embd=CPU";
+      kv = "q8_0";
+      # the MTP head is a 2 GB model file of its own here, so only where it fits
+      mtp = LT.this.vramGB > 24;
+      # 512k of q8_0 cache alone is 6.4 GB, which leaves the 24 GB card about
+      # 15.5 GB for the 35B transformer, so that host drops to a 2-bit quant
+      ctxSize = 524288;
+      batchSize = 1024;
+      ubatchSize = 512;
       maxTokens = 8192;
       thinking = true;
       vision = true;
