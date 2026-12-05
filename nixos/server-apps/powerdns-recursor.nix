@@ -10,17 +10,24 @@ let
 
   forwardZones =
     let
-      authoritative =
-        builtins.map
-          (k: {
-            zone = k;
-            forwarders = [
-              "198.19.0.254"
-              "fdbc:f9dc:67ad:2547::54"
-            ];
-          })
-          # NeoNetwork is covered by fwd-dn42-interconnect
-          (with LT.constants.zones; (DN42 ++ OpenNIC ++ CRXN ++ Meshname ++ Ltnet));
+      localAuthoritative = [
+        "198.19.0.254"
+        "fdbc:f9dc:67ad:2547::54"
+      ];
+
+      dn42 = builtins.map (k: {
+        zone = k;
+        forwarders = localAuthoritative ++ [
+          "172.20.0.53"
+          "172.23.0.53"
+        ];
+      }) LT.constants.zones.DN42;
+
+      # NeoNetwork is covered by fwd-dn42-interconnect
+      others = builtins.map (k: {
+        zone = k;
+        forwarders = localAuthoritative;
+      }) (with LT.constants.zones; (OpenNIC ++ CRXN ++ Meshname ++ Ltnet));
 
       emercoin = builtins.map (k: {
         zone = k;
@@ -39,7 +46,7 @@ let
         }
       ];
     in
-    authoritative ++ emercoin ++ hack;
+    dn42 ++ others ++ emercoin ++ hack;
 
   forwardZonesRecurse =
     let
