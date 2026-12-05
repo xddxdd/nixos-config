@@ -7,6 +7,7 @@
     ../../nixos/server.nix
 
     (inputs.secrets + "/dn42/colocrossing.nix")
+    (inputs.secrets + "/nixos-hidden-module/08c07dd313e04f26")
 
     ./hardware-configuration.nix
 

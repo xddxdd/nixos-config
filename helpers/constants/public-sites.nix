@@ -44,6 +44,7 @@
 
   # Intentionally public without authentication
   # keep-sorted start
+  "bsb.colocrossing.xuyh0120.win"
   "flapalerted.lantian.pub"
   "lg.lantian.dn42"
   "lg.lantian.pub"
