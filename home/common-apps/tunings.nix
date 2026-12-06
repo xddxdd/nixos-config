@@ -25,7 +25,7 @@
       };
       user = {
         name = "Lan Tian";
-        email = "xuyh0120@outlook.com";
+        email = "lantian@lantian.pub";
       };
 
       # https://forums.whonix.org/t/git-users-enable-fsck-by-default-for-better-security/2066
