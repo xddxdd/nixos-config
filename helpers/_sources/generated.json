@@ -101,7 +101,7 @@
     },
     "dnscontrol-xddxdd": {
         "cargoLock": null,
-        "date": "2026-11-29",
+        "date": "2026-12-05",
         "extract": null,
         "name": "dnscontrol-xddxdd",
         "passthru": null,
@@ -113,12 +113,12 @@
             "name": null,
             "owner": "xddxdd",
             "repo": "dnscontrol",
-            "rev": "2971963a50fa31e4e8e81fe0e15f284f2aa06018",
-            "sha256": "sha256-el68jlyPtMCaR1/n+c6pMBrr+ocyXUwdd8ifP79Qy+s=",
+            "rev": "f0fb3676603d0bdd70a394ee249637e41d185bb2",
+            "sha256": "sha256-NSRJxBO6UEacJ93ALS8jbY3oxV7mKXokA1HLedl5SD8=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "2971963a50fa31e4e8e81fe0e15f284f2aa06018"
+        "version": "f0fb3676603d0bdd70a394ee249637e41d185bb2"
     },
     "grafana-falconlogscale-datasource": {
         "cargoLock": null,
@@ -307,13 +307,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "875b56073155f2c858d394210228cffca855f744",
-            "sha256": "sha256-DVmwaWXecrkwGdfDLpTPko/fnYC/xvYrOz4XRkcFVF4=",
+            "rev": "5c7badee5b01756dc05205b12187e3e990e9fc48",
+            "sha256": "sha256-BWTjuFyV0GgxaswkKsAxTrnkerdas3CwYzfgKM7MupM=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/noctalia-dev/community-plugins.git"
         },
-        "version": "875b56073155f2c858d394210228cffca855f744"
+        "version": "5c7badee5b01756dc05205b12187e3e990e9fc48"
     },
     "noctalia-official-plugins": {
         "cargoLock": null,
@@ -468,12 +468,12 @@
             "name": null,
             "owner": "illixion",
             "repo": "vscode-vibrancy-continued",
-            "rev": "v1.6.4",
-            "sha256": "sha256-DxHyhGLsjEX9ob3nNqeODexqQFOA2RmuW55eI2mUGQo=",
+            "rev": "v1.6.6",
+            "sha256": "sha256-mj58Vdr9O8u7FfWQxK9rdyZCSfiLGhvdvE9p0hSWrKM=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v1.6.4"
+        "version": "v1.6.6"
     },
     "wordpress-theme-twentyeleven": {
         "cargoLock": null,
