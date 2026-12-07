@@ -182,6 +182,10 @@ in
               lib.optional cfg.mysql "mysql.service"
               ++ lib.optional cfg.postgresql "postgresql.service"
               ++ lib.optional (cfg.redis != null) "${redisName}.service";
+            # redis 的 /run/<sock 目录> 是 RuntimeDirectory，redis 每次重启都会重建目录，
+            # 已经 bind 进单元的路径会指向被删除的 inode，socket 从此不可见（bind 本身不会跟随新目录）。
+            # 让消费方随 redis 一起重启，在单元里重建挂载命名空间中的绑定。
+            partOf = lib.optional (cfg.redis != null) "${redisName}.service";
             serviceConfig = lib.mkMerge [
               (lib.mkIf (cfg.enable != false) (
                 lib.mapAttrs (_: lib.mkOptionDefault) (
