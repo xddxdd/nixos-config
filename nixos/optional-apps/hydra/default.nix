@@ -170,7 +170,12 @@ in
     (lib.genAttrs hydraServices (name: {
       enable = true;
       # check-space 每五分钟调用两次 stat 检查磁盘空间，会正常命中诱饵。
-      enableTripwire = name != "hydra-check-space";
+      # compress-logs 的脚本直接调用裸 sed 解析 hydra.conf，同样会命中诱饵并以 set -e 退出。
+      enableTripwire =
+        !(builtins.elem name [
+          "hydra-check-space"
+          "hydra-compress-logs"
+        ]);
       passwd = true;
     }))
     {
