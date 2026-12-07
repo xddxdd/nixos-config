@@ -94,6 +94,8 @@ in
     enable = true;
     port = LT.port.Prometheus.BlackboxExporter;
     listenAddress = "127.0.0.1";
+    # 探针日志默认 INFO 级，https_2xx 的 OAuth 重定向每轮都要打两条；exporter 自身日志不受影响。
+    extraFlags = [ "--log.prober=error" ];
     configFile = pkgs.writeText "config.yaml" (
       builtins.toJSON {
         modules = {
