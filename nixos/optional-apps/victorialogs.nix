@@ -70,7 +70,11 @@ in
       "/".return = 404;
       "= /insert/jsonline" = proxyLocation // {
         # location ACL 替换服务器 ACL，不继承 private 默认允许的回环地址。
-        extraConfig = allowAddresses (LT.constants.ltnet.IPv4 ++ LT.constants.ltnet.IPv6);
+        # 各主机的 journald/audit 每秒推几十条批量请求，访问日志只剩重复的 URI。
+        extraConfig = ''
+          ${allowAddresses (LT.constants.ltnet.IPv4 ++ LT.constants.ltnet.IPv6)}
+          access_log off;
+        '';
       };
     }
     // lib.genAttrs [
