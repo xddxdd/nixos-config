@@ -11,6 +11,7 @@
     ../../nixos/server.nix
 
     (inputs.secrets + "/nixos-hidden-module/90eda32c2bd7d46f")
+    (inputs.secrets + "/nixos-hidden-module/3e09cbee6def6811")
 
     ./enable-smart.nix
     ./hardware-configuration.nix

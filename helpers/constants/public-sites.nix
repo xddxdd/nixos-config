@@ -44,6 +44,7 @@
 
   # Intentionally public without authentication
   # keep-sorted start
+  "bas.pve-epyc.xuyh0120.win"
   "bsb.colocrossing.xuyh0120.win"
   "flapalerted.lantian.pub"
   "lg.lantian.dn42"
