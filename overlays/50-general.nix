@@ -58,6 +58,13 @@ rec {
       ../patches/hydra-disable-build-output-downloads.patch
       ../patches/hydra-lazy-influxdb-hostname.patch
     ];
+    # The Rust evaluator sits outside the Perl source root the patches apply to. It
+    # kills helper processes (declarative jobset preparation, `nix flake metadata`)
+    # after 10 minutes; locking a large flake regularly outlasts that.
+    postPatch = (old.postPatch or "") + ''
+      substituteInPlace ../hydra-evaluator/src/main.rs \
+        --replace-fail 'Duration::from_mins(10)' 'Duration::from_hours(1)'
+    '';
   });
   # Systemd socket activation support, from https://github.com/esnet/iperf/pull/1171
   iperf3 = prev.iperf3.overrideAttrs (old: {

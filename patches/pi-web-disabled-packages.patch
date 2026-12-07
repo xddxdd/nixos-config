@@ -54,18 +54,18 @@ index 0000000..f6a97da
 +  });
 +}
 diff --git a/lib/rpc-manager.ts b/lib/rpc-manager.ts
-index 6056897..71b8075 100644
+index d430005..5b19fb2 100644
 --- a/lib/rpc-manager.ts
 +++ b/lib/rpc-manager.ts
-@@ -26,6 +26,7 @@ import { notifySessionComplete } from "./web-push";
- import { hasActiveSessionLivenessProvider } from "./session-liveness";
- import type { SlashCommandInfo } from "@earendil-works/pi-coding-agent";
- import type { AgentSessionLike, ExtensionUiContextLike, ToolInfo } from "./pi-types";
+@@ -3,6 +3,7 @@ import { createAgentSessionFromServices, createAgentSessionServices, createEvent
+ import { randomUUID } from "crypto";
+ import { existsSync } from "fs";
+ import { llamaCppExtension } from "./pi-sdk-internals";
 +import { withPiWebPackageFilter } from "./pi-web-packages";
- import type {
-   ExtensionUiRequest,
-   ExtensionUiResponse,
-@@ -3418,9 +3419,12 @@ export async function startRpcSession(
+ import { resolveVisibleModels, selectInitialModelScope } from "./model-scope";
+ import { findDeferredModel, findDeferredStartupModel, rememberProviderModels } from "./deferred-provider-models";
+ import {
+@@ -798,9 +799,12 @@ export async function startRpcSession(
      // Trusted only by the folder's decision, as `syncProjectTrust()` reads it: created trusted
      // by default, a session that resolves no trust on load (a subagent that loads no
      // resources, Chat only) read the project settings of a folder never trusted.
@@ -78,22 +78,22 @@ index 6056897..71b8075 100644
 +      }),
 +      agentDir,
 +    );
-     // Here the allow-list is the point: extensions stay loaded, their tools and what
-     // the parent did not have stay out of the registry.
-     if (sideChatTools) toolsOption = resolveShellTools(selectedToolNames ?? [], settingsManager.getDefaultTools());
+     // A side chat's allow-list is its parent's full tool list, so its request
+     // matches the parent's and reuses the parent's prompt cache; what it may
+     // run is cut to SIDE_TOOLS by the side tool policy extension below. Left
 diff --git a/lib/subagent-runtime.ts b/lib/subagent-runtime.ts
-index df67421..972f6cf 100644
+index 40bb214..8a8a0ff 100644
 --- a/lib/subagent-runtime.ts
 +++ b/lib/subagent-runtime.ts
-@@ -38,6 +38,7 @@ import { buildSubagentPromptPlan } from "./subagent-prompt";
+@@ -38,6 +38,7 @@ import { buildSubagentPromptPlan, subagentPromptLoaderOptions } from "./subagent
  import { createSubagentSkillsBinding } from "./subagent-skills";
  import { appendSubagentInputFiles, loadSubagentInputFiles, subagentInputLimits } from "./subagent-input";
  import { getProjectTrustStatus } from "./project-trust";
 +import { withPiWebPackageFilter } from "./pi-web-packages";
  import { createSubagentCodemodeExtension, createSubagentMcpExtensions } from "./builtin-extensions";
  import type { McpHost } from "./mcp-host";
- import { createSubagentMcpPolicyExtension } from "./mcp-read-only-policy";
-@@ -467,7 +468,10 @@ export function createSubagentController(
+ import { createSubagentMcpPolicyExtension, isReadOnlySelection, isWriteCapableTool } from "./mcp-read-only-policy";
+@@ -787,7 +788,10 @@ export function createSubagentController(
        // that loads no resources read the project settings of a folder never trusted; and
        // an isolated run's throwaway worktree has no decision of its own to find.
        const projectTrusted = getProjectTrustStatus(parent.cwd, agentDir).trusted;

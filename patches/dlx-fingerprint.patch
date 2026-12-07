@@ -1,14 +1,15 @@
 diff --git a/translate/translate.go b/translate/translate.go
-index c3b9304..7baf26c 100644
+index 737e85b..53e65f3 100644
 --- a/translate/translate.go
 +++ b/translate/translate.go
-@@ -48,11 +48,14 @@ import (
+@@ -48,12 +48,14 @@ import (
  // iosAppVersion below is only the fallback.
  //
  //   Transport
 -//     ItaClient oneshot uses Ktor Darwin engine
 -//     (io.ktor.client.engine.darwin.KtorNSURLSessionDelegate) → real
--//     URLSession TLS. We approximate that ClientHello with utls HelloIOS.
+-//     URLSession TLS. We use utls HelloSafari since HelloIOS_Auto (iOS 14)
+-//     gets 429s from DeepL.
 +//     utls HelloChrome_133 (a real Chrome ClientHello) with the matching
 +//     Chrome User-Agent. DeepL answers HTTP 429 to requests whose hello
 +//     claims the iOS app — utls HelloIOS and a byte-exact capture of the
@@ -21,7 +22,7 @@ index c3b9304..7baf26c 100644
  //   Pro URL    → https://oneshot. + <cell> + .pro.deepl.com/v1/translate
  //                (we keep oneshot-pro.www as the free-tier Pro fallback)
  //
-@@ -68,12 +71,15 @@ import (
+@@ -69,12 +71,15 @@ import (
  //     text[], target_lang, source_lang?, usage_type, app_information
  //     usage_type ∈ {translate, ocr, voiceforconversations}
  //
@@ -42,7 +43,7 @@ index c3b9304..7baf26c 100644
  
  	// Fallback DeepL iOS version, used only when the runtime App Store
  	// lookup fails (appversion.go). Keep it tracking DeepL's current App Store
-@@ -85,16 +91,9 @@ const (
+@@ -86,16 +91,9 @@ const (
  	iosAppBuild   = "5443737"
  
  	// Reported OS version for app_information.os_version + x-app-os-version.
@@ -62,7 +63,7 @@ index c3b9304..7baf26c 100644
  
  	// oneshot enforces a 1500-character hard cap on the total length of
  	// the `text` array for anonymous traffic (same limit the Chrome
-@@ -146,7 +145,7 @@ func sharedCookieJar() http.CookieJar {
+@@ -147,7 +145,7 @@ func sharedCookieJar() http.CookieJar {
  }
  
  // warmCookies primes the shared jar by GETting www.deepl.com once.
@@ -71,12 +72,12 @@ index c3b9304..7baf26c 100644
  // so subsequent POSTs carry those cookies automatically.
  func warmCookies(client *req.Client) {
  	cookieWarmer.Do(func() {
-@@ -318,17 +317,16 @@ func getOneshotClient(proxyURL string) (*req.Client, error) {
+@@ -319,17 +317,16 @@ func getOneshotClient(proxyURL string) (*req.Client, error) {
  }
  
  func newOneshotClient(proxyURL string) (*req.Client, error) {
 -	// Match ItaClient's Ktor Darwin / URLSession profile:
--	//   - TLS ClientHello ≈ real iOS (utls HelloIOS_Auto)
+-	//   - TLS ClientHello ≈ Safari (utls HelloSafari_Auto)
 +	// Browser transport under an iOS-shaped request:
 +	//   - TLS ClientHello = utls HelloChrome_133, UA = chromeUserAgent
  	//   - Cookie jar shared like URLSession's HTTPCookieStorage
@@ -86,7 +87,7 @@ index c3b9304..7baf26c 100644
 +	//   - Common headers = what a browser attaches by default
 +	// Per-request headers (Authorization, x-app-*) are set in callOneshot.
  	client := req.C().
--		SetTLSFingerprintIOS().
+-		SetTLSFingerprintSafari().
 +		SetTLSFingerprintChrome().
  		SetCookieJar(sharedCookieJar()).
  		SetTimeout(oneshotTimeout).
@@ -95,7 +96,7 @@ index c3b9304..7baf26c 100644
  		// URLSession default Accept-Encoding for data tasks.
  		SetCommonHeader("Accept-Encoding", "gzip, deflate, br").
  		SetCommonHeader("Accept", "*/*").
-@@ -346,24 +344,18 @@ func newOneshotClient(proxyURL string) (*req.Client, error) {
+@@ -347,24 +344,18 @@ func newOneshotClient(proxyURL string) (*req.Client, error) {
  	return client, nil
  }
  
@@ -127,7 +128,7 @@ index c3b9304..7baf26c 100644
  	client, err := getOneshotClient(proxyURL)
  	if err != nil {
  		return gjson.Result{}, 0, err
-@@ -379,7 +371,6 @@ func callOneshot(endpoint string, body []byte, bearerToken, proxyURL, appVersion
+@@ -380,7 +371,6 @@ func callOneshot(endpoint string, body []byte, bearerToken, proxyURL, appVersion
  		DisableAutoReadResponse().
  		SetHeader("Content-Type", "application/json").
  		SetHeader("Authorization", authValue).
@@ -135,7 +136,7 @@ index c3b9304..7baf26c 100644
  		// ClientInfos.appHeaders (Util/ClientInfos.swift) — only these three
  		// x-app-* keys exist in the iOS binary.
  		SetHeader("x-app-os-version", iosOSVersion).
-@@ -522,8 +513,8 @@ func TranslateByDLX(sourceLang, targetLang string, texts []string, tagHandling s
+@@ -544,8 +534,8 @@ func TranslateByDLX(sourceLang, targetLang string, texts []string, tagHandling s
  	// official v2 API does — ignored upstream.
  	_ = tagHandling
  
@@ -145,8 +146,8 @@ index c3b9304..7baf26c 100644
 +	// (appversion.go).
  	appVersion := currentIOSAppVersion()
  
- 	reqStruct := oneshotRequest{
-@@ -542,13 +533,13 @@ func TranslateByDLX(sourceLang, targetLang string, texts []string, tagHandling s
+ 	// Blank texts stay here: oneshot echoes an empty input, and the positional
+@@ -572,13 +562,13 @@ func TranslateByDLX(sourceLang, targetLang string, texts []string, tagHandling s
  	}
  	bodyBytes, _ := json.Marshal(reqStruct)
  

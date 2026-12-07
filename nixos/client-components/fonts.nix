@@ -20,7 +20,7 @@
         fira-code
         fira-code-symbols
         font-awesome
-        hanazono
+        jigmo
         liberation_ttf
         noto-fonts
         noto-fonts-cjk-sans
@@ -28,7 +28,7 @@
         noto-fonts-emoji-blob-bin
         nur-xddxdd.hoyo-glyphs
         nur-xddxdd.kaixinsong-fonts
-        nur-xddxdd.plangothic-fonts
+        plangothic
         source-code-pro
         source-han-code-jp
         source-han-mono
@@ -105,15 +105,17 @@
         # Cover large amounts of characters
         "Plangothic P1"
         "Plangothic P2"
-        "HanaMinA"
-        "HanaMinB"
+        "Jigmo"
+        "Jigmo2"
+        "Jigmo3"
       ];
       serif = builtins.map lib.mkAfter [
         # Fix font aliasing with fallback fonts
         "Source Han Serif SC"
         # Cover large amounts of characters
-        "HanaMinA"
-        "HanaMinB"
+        "Jigmo"
+        "Jigmo2"
+        "Jigmo3"
         "Plangothic P1"
         "Plangothic P2"
       ];
@@ -123,8 +125,9 @@
         # Cover large amounts of characters
         "Plangothic P1"
         "Plangothic P2"
-        "HanaMinA"
-        "HanaMinB"
+        "Jigmo"
+        "Jigmo2"
+        "Jigmo3"
       ];
     };
   };
