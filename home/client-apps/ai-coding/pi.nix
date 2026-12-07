@@ -104,8 +104,11 @@ in
     ln -sfn "$HOME/.cache/jiti" /tmp/jiti
   '';
 
+  # Deferred exposure keeps every MCP tool out of the initial tool list; the
+  # model reaches them through tool_search. Declaring all of them directly put
+  # ~200 tool schemas in the first request and dominated the initial context.
   home.file.".pi/agent/mcp.json".text = builtins.toJSON {
-    mcpServers = lib.mapAttrs (_: server: server // { exposure = "direct"; }) (
+    mcpServers = lib.mapAttrs (_: server: server // { exposure = "deferred"; }) (
       osConfig.lantian.mcp.mcpServers or { }
     );
   };
