@@ -297,7 +297,7 @@
     },
     "noctalia-community-plugins": {
         "cargoLock": null,
-        "date": "2026-12-05",
+        "date": "2026-12-06",
         "extract": null,
         "name": "noctalia-community-plugins",
         "passthru": null,
@@ -307,13 +307,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "5c7badee5b01756dc05205b12187e3e990e9fc48",
-            "sha256": "sha256-BWTjuFyV0GgxaswkKsAxTrnkerdas3CwYzfgKM7MupM=",
+            "rev": "16d91b4c868ba687752946364198f4bceb164277",
+            "sha256": "sha256-hYYoAIaG9Q8Utwxn4meHDHW4ihblZ98PQ+kMMzIltug=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/noctalia-dev/community-plugins.git"
         },
-        "version": "5c7badee5b01756dc05205b12187e3e990e9fc48"
+        "version": "16d91b4c868ba687752946364198f4bceb164277"
     },
     "noctalia-official-plugins": {
         "cargoLock": null,
@@ -420,7 +420,7 @@
     },
     "tar1090-db": {
         "cargoLock": null,
-        "date": "2026-11-30",
+        "date": "2026-12-07",
         "extract": null,
         "name": "tar1090-db",
         "passthru": null,
@@ -432,12 +432,12 @@
             "name": null,
             "owner": "wiedehopf",
             "repo": "tar1090-db",
-            "rev": "f8ae9ac90d6e1a83c550bf695e4bea231f706a87",
-            "sha256": "sha256-TOS32sd9rDZANDZk//8iB2wecv+FonBlo6u5FRNGIpY=",
+            "rev": "33dd01d8a3a460ef249e8733366093f006bac46f",
+            "sha256": "sha256-y+3Dl7bFe92QMSbQ5R7evmtuP0U+zZ6C/xuqaGOoDWs=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "f8ae9ac90d6e1a83c550bf695e4bea231f706a87"
+        "version": "33dd01d8a3a460ef249e8733366093f006bac46f"
     },
     "um-react": {
         "cargoLock": null,
