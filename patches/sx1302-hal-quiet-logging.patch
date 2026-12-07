@@ -1,0 +1,281 @@
+Drop the packet forwarder's textual status report and per-packet logging.
+
+lora_pkt_fwd logs one INFO line per received packet and per uplink/downlink ACK,
+and prints a 33-line status block every stat_interval. On the lt-rpi4 gateway
+that is ~45000 lines per 6 hours, nearly the whole journal.
+
+Remove the whole report: the printfs, the counters only it printed (INST/PPS
+timestamps, beacon and TX rejection counters, the RX/downstream ratios) and the
+FHDR parsing that only fed the mote line. What stays is the "stat" JSON report
+sent upstream: the measurement snapshot it reads, up_ack_ratio, the GPS
+coordinates and the concentrator temperature. DEBUG_LOG is turned off as well,
+which silences the jit queue dump; startup configuration, warnings, errors and
+the JSON payload dumps are untouched.
+
+diff --git a/packet_forwarder/inc/trace.h b/packet_forwarder/inc/trace.h
+index c2099bf..68c1091 100644
+--- a/packet_forwarder/inc/trace.h
++++ b/packet_forwarder/inc/trace.h
+@@ -21,7 +21,7 @@
+ #define DEBUG_JIT_ERROR 1
+ #define DEBUG_TIMERSYNC 0
+ #define DEBUG_BEACON    0
+-#define DEBUG_LOG       1
++#define DEBUG_LOG       0
+ 
+ #define MSG(args...) printf(args) /* message that is destined to the user */
+ #define MSG_DEBUG(FLAG, fmt, ...)                                                                         \
+diff --git a/packet_forwarder/src/lora_pkt_fwd.c b/packet_forwarder/src/lora_pkt_fwd.c
+index 5d9ef6f..b63ad02 100644
+--- a/packet_forwarder/src/lora_pkt_fwd.c
++++ b/packet_forwarder/src/lora_pkt_fwd.c
+@@ -1454,36 +1454,17 @@
+     /* variables to get local copies of measurements */
+     uint32_t cp_nb_rx_rcv;
+     uint32_t cp_nb_rx_ok;
+-    uint32_t cp_nb_rx_bad;
+-    uint32_t cp_nb_rx_nocrc;
+     uint32_t cp_up_pkt_fwd;
+-    uint32_t cp_up_network_byte;
+-    uint32_t cp_up_payload_byte;
+     uint32_t cp_up_dgram_sent;
+     uint32_t cp_up_ack_rcv;
+-    uint32_t cp_dw_pull_sent;
+-    uint32_t cp_dw_ack_rcv;
+     uint32_t cp_dw_dgram_rcv;
+-    uint32_t cp_dw_network_byte;
+-    uint32_t cp_dw_payload_byte;
+     uint32_t cp_nb_tx_ok;
+-    uint32_t cp_nb_tx_fail;
+-    uint32_t cp_nb_tx_requested = 0;
+-    uint32_t cp_nb_tx_rejected_collision_packet = 0;
+-    uint32_t cp_nb_tx_rejected_collision_beacon = 0;
+-    uint32_t cp_nb_tx_rejected_too_late = 0;
+-    uint32_t cp_nb_tx_rejected_too_early = 0;
+-    uint32_t cp_nb_beacon_queued = 0;
+-    uint32_t cp_nb_beacon_sent = 0;
+-    uint32_t cp_nb_beacon_rejected = 0;
+ 
+     /* GPS coordinates variables */
+     bool coord_ok = false;
+     struct coord_s cp_gps_coord = {0.0, 0.0, 0};
+ 
+     /* SX1302 data variables */
+-    uint32_t trig_tstamp;
+-    uint32_t inst_tstamp;
+     uint64_t eui;
+     float temperature;
+     sx1302_model_id_t model_id;
+@@ -1491,11 +1472,7 @@
+     /* statistics variable */
+     time_t t;
+     char stat_timestamp[24];
+-    float rx_ok_ratio;
+-    float rx_bad_ratio;
+-    float rx_nocrc_ratio;
+     float up_ack_ratio;
+-    float dw_ack_ratio;
+ 
+     /* Parse command line options */
+     while( (i = getopt( argc, argv, "hc:" )) != -1 )
+@@ -1755,11 +1732,7 @@
+         pthread_mutex_lock(&mx_meas_up);
+         cp_nb_rx_rcv       = meas_nb_rx_rcv;
+         cp_nb_rx_ok        = meas_nb_rx_ok;
+-        cp_nb_rx_bad       = meas_nb_rx_bad;
+-        cp_nb_rx_nocrc     = meas_nb_rx_nocrc;
+         cp_up_pkt_fwd      = meas_up_pkt_fwd;
+-        cp_up_network_byte = meas_up_network_byte;
+-        cp_up_payload_byte = meas_up_payload_byte;
+         cp_up_dgram_sent   = meas_up_dgram_sent;
+         cp_up_ack_rcv      = meas_up_ack_rcv;
+         meas_nb_rx_rcv = 0;
+@@ -1772,15 +1745,6 @@
+         meas_up_dgram_sent = 0;
+         meas_up_ack_rcv = 0;
+         pthread_mutex_unlock(&mx_meas_up);
+-        if (cp_nb_rx_rcv > 0) {
+-            rx_ok_ratio = (float)cp_nb_rx_ok / (float)cp_nb_rx_rcv;
+-            rx_bad_ratio = (float)cp_nb_rx_bad / (float)cp_nb_rx_rcv;
+-            rx_nocrc_ratio = (float)cp_nb_rx_nocrc / (float)cp_nb_rx_rcv;
+-        } else {
+-            rx_ok_ratio = 0.0;
+-            rx_bad_ratio = 0.0;
+-            rx_nocrc_ratio = 0.0;
+-        }
+         if (cp_up_dgram_sent > 0) {
+             up_ack_ratio = (float)cp_up_ack_rcv / (float)cp_up_dgram_sent;
+         } else {
+@@ -1789,21 +1753,8 @@
+ 
+         /* access downstream statistics, copy and reset them */
+         pthread_mutex_lock(&mx_meas_dw);
+-        cp_dw_pull_sent    =  meas_dw_pull_sent;
+-        cp_dw_ack_rcv      =  meas_dw_ack_rcv;
+         cp_dw_dgram_rcv    =  meas_dw_dgram_rcv;
+-        cp_dw_network_byte =  meas_dw_network_byte;
+-        cp_dw_payload_byte =  meas_dw_payload_byte;
+         cp_nb_tx_ok        =  meas_nb_tx_ok;
+-        cp_nb_tx_fail      =  meas_nb_tx_fail;
+-        cp_nb_tx_requested                 +=  meas_nb_tx_requested;
+-        cp_nb_tx_rejected_collision_packet +=  meas_nb_tx_rejected_collision_packet;
+-        cp_nb_tx_rejected_collision_beacon +=  meas_nb_tx_rejected_collision_beacon;
+-        cp_nb_tx_rejected_too_late         +=  meas_nb_tx_rejected_too_late;
+-        cp_nb_tx_rejected_too_early        +=  meas_nb_tx_rejected_too_early;
+-        cp_nb_beacon_queued   +=  meas_nb_beacon_queued;
+-        cp_nb_beacon_sent     +=  meas_nb_beacon_sent;
+-        cp_nb_beacon_rejected +=  meas_nb_beacon_rejected;
+         meas_dw_pull_sent = 0;
+         meas_dw_ack_rcv = 0;
+         meas_dw_dgram_rcv = 0;
+@@ -1820,11 +1771,6 @@
+         meas_nb_beacon_sent = 0;
+         meas_nb_beacon_rejected = 0;
+         pthread_mutex_unlock(&mx_meas_dw);
+-        if (cp_dw_pull_sent > 0) {
+-            dw_ack_ratio = (float)cp_dw_ack_rcv / (float)cp_dw_pull_sent;
+-        } else {
+-            dw_ack_ratio = 0.0;
+-        }
+ 
+         /* access GPS statistics, copy them */
+         if (gps_enabled == true) {
+@@ -1839,71 +1785,9 @@
+             cp_gps_coord = reference_coord;
+         }
+ 
+-        /* display a report */
+-        printf("\n##### %s #####\n", stat_timestamp);
+-        printf("### [UPSTREAM] ###\n");
+-        printf("# RF packets received by concentrator: %u\n", cp_nb_rx_rcv);
+-        printf("# CRC_OK: %.2f%%, CRC_FAIL: %.2f%%, NO_CRC: %.2f%%\n", 100.0 * rx_ok_ratio, 100.0 * rx_bad_ratio, 100.0 * rx_nocrc_ratio);
+-        printf("# RF packets forwarded: %u (%u bytes)\n", cp_up_pkt_fwd, cp_up_payload_byte);
+-        printf("# PUSH_DATA datagrams sent: %u (%u bytes)\n", cp_up_dgram_sent, cp_up_network_byte);
+-        printf("# PUSH_DATA acknowledged: %.2f%%\n", 100.0 * up_ack_ratio);
+-        printf("### [DOWNSTREAM] ###\n");
+-        printf("# PULL_DATA sent: %u (%.2f%% acknowledged)\n", cp_dw_pull_sent, 100.0 * dw_ack_ratio);
+-        printf("# PULL_RESP(onse) datagrams received: %u (%u bytes)\n", cp_dw_dgram_rcv, cp_dw_network_byte);
+-        printf("# RF packets sent to concentrator: %u (%u bytes)\n", (cp_nb_tx_ok+cp_nb_tx_fail), cp_dw_payload_byte);
+-        printf("# TX errors: %u\n", cp_nb_tx_fail);
+-        if (cp_nb_tx_requested != 0 ) {
+-            printf("# TX rejected (collision packet): %.2f%% (req:%u, rej:%u)\n", 100.0 * cp_nb_tx_rejected_collision_packet / cp_nb_tx_requested, cp_nb_tx_requested, cp_nb_tx_rejected_collision_packet);
+-            printf("# TX rejected (collision beacon): %.2f%% (req:%u, rej:%u)\n", 100.0 * cp_nb_tx_rejected_collision_beacon / cp_nb_tx_requested, cp_nb_tx_requested, cp_nb_tx_rejected_collision_beacon);
+-            printf("# TX rejected (too late): %.2f%% (req:%u, rej:%u)\n", 100.0 * cp_nb_tx_rejected_too_late / cp_nb_tx_requested, cp_nb_tx_requested, cp_nb_tx_rejected_too_late);
+-            printf("# TX rejected (too early): %.2f%% (req:%u, rej:%u)\n", 100.0 * cp_nb_tx_rejected_too_early / cp_nb_tx_requested, cp_nb_tx_requested, cp_nb_tx_rejected_too_early);
+-        }
+-        printf("### SX1302 Status ###\n");
+-        pthread_mutex_lock(&mx_concent);
+-        i  = lgw_get_instcnt(&inst_tstamp);
+-        i |= lgw_get_trigcnt(&trig_tstamp);
+-        pthread_mutex_unlock(&mx_concent);
+-        if (i != LGW_HAL_SUCCESS) {
+-            printf("# SX1302 counter unknown\n");
+-        } else {
+-            printf("# SX1302 counter (INST): %u\n", inst_tstamp);
+-            printf("# SX1302 counter (PPS):  %u\n", trig_tstamp);
+-        }
+-        printf("# BEACON queued: %u\n", cp_nb_beacon_queued);
+-        printf("# BEACON sent so far: %u\n", cp_nb_beacon_sent);
+-        printf("# BEACON rejected: %u\n", cp_nb_beacon_rejected);
+-        printf("### [JIT] ###\n");
+-        /* get timestamp captured on PPM pulse  */
+-        jit_print_queue (&jit_queue[0], false, DEBUG_LOG);
+-        printf("#--------\n");
+-        jit_print_queue (&jit_queue[1], false, DEBUG_LOG);
+-        printf("### [GPS] ###\n");
+-        if (gps_enabled == true) {
+-            /* no need for mutex, display is not critical */
+-            if (gps_ref_valid == true) {
+-                printf("# Valid time reference (age: %li sec)\n", (long)difftime(time(NULL), time_reference_gps.systime));
+-            } else {
+-                printf("# Invalid time reference (age: %li sec)\n", (long)difftime(time(NULL), time_reference_gps.systime));
+-            }
+-            if (coord_ok == true) {
+-                printf("# GPS coordinates: latitude %.5f, longitude %.5f, altitude %i m\n", cp_gps_coord.lat, cp_gps_coord.lon, cp_gps_coord.alt);
+-            } else {
+-                printf("# no valid GPS coordinates available yet\n");
+-            }
+-        } else if (gps_fake_enable == true) {
+-            printf("# GPS *FAKE* coordinates: latitude %.5f, longitude %.5f, altitude %i m\n", cp_gps_coord.lat, cp_gps_coord.lon, cp_gps_coord.alt);
+-        } else {
+-            printf("# GPS sync is disabled\n");
+-        }
+         pthread_mutex_lock(&mx_concent);
+         i = lgw_get_temperature(&temperature);
+         pthread_mutex_unlock(&mx_concent);
+-        if (i != LGW_HAL_SUCCESS) {
+-        //    printf("### Concentrator temperature unknown ###\n");
+-        } else {
+-        //    printf("### Concentrator temperature: %.0f C ###\n", temperature);
+-        }
+-        printf("##### END #####\n");
+ 
+         /* generate a JSON report (will be sent to server by upstream thread) */
+         pthread_mutex_lock(&mx_stat_rep);
+@@ -2014,8 +1898,6 @@
+     bool send_report = false;
+ 
+     /* mote info variables */
+-    uint32_t mote_addr = 0;
+-    uint16_t mote_fcnt = 0;
+ 
+     /* set upstream socket RX timeout */
+     i = setsockopt(sock_up, SOL_SOCKET, SO_RCVTIMEO, (void *)&push_timeout_half, sizeof push_timeout_half);
+@@ -2082,21 +1964,6 @@
+         for (i = 0; i < nb_pkt; ++i) {
+             p = &rxpkt[i];
+ 
+-            /* Get mote information from current packet (addr, fcnt) */
+-            /* FHDR - DevAddr */
+-            if (p->size >= 8) {
+-                mote_addr  = p->payload[1];
+-                mote_addr |= p->payload[2] << 8;
+-                mote_addr |= p->payload[3] << 16;
+-                mote_addr |= p->payload[4] << 24;
+-                /* FHDR - FCnt */
+-                mote_fcnt  = p->payload[6];
+-                mote_fcnt |= p->payload[7] << 8;
+-            } else {
+-                mote_addr = 0;
+-                mote_fcnt = 0;
+-            }
+-
+             /* basic packet filtering */
+             pthread_mutex_lock(&mx_meas_up);
+             meas_nb_rx_rcv += 1;
+@@ -2131,7 +1998,7 @@
+             meas_up_pkt_fwd += 1;
+             meas_up_payload_byte += p->size;
+             pthread_mutex_unlock(&mx_meas_up);
+-            printf( "\nINFO: Received pkt from mote: %08X (fcnt=%u)\n", mote_addr, mote_fcnt );
++            
+ 
+             /* Start of packet, add inter-packet separator if necessary */
+             if (pkt_in_dgram == 0) {
+@@ -2501,7 +2368,7 @@
+                 //MSG("WARNING: [up] ignored out-of sync ACK packet\n");
+                 continue;
+             } else {
+-                MSG("INFO: [up] PUSH_ACK received in %i ms\n", (int)(1000 * difftimespec(recv_time, send_time)));
++                
+                 meas_up_ack_rcv += 1;
+                 break;
+             }
+@@ -2889,7 +2756,7 @@
+                         pthread_mutex_lock(&mx_meas_dw);
+                         meas_dw_ack_rcv += 1;
+                         pthread_mutex_unlock(&mx_meas_dw);
+-                        MSG("INFO: [down] PULL_ACK received in %i ms\n", (int)(1000 * difftimespec(recv_time, send_time)));
++                        
+                     }
+                 } else { /* out-of-sync token */
+                     MSG("INFO: [down] received out-of-sync ACK\n");
+@@ -2899,7 +2766,7 @@
+ 
+             /* the datagram is a PULL_RESP */
+             buff_down[msg_len] = 0; /* add string terminator, just to be safe */
+-            MSG("INFO: [down] PULL_RESP received  - token[%d:%d] :)\n", buff_down[1], buff_down[2]); /* very verbose */
++             /* very verbose */
+             printf("\nJSON down: %s\n", (char *)(buff_down + 4)); /* DEBUG: display JSON payload */
+ 
+             /* initialize TX struct and try to parse JSON */

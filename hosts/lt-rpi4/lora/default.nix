@@ -15,6 +15,7 @@ let
   });
 
   sx1302Hal = pkgs.nur-xddxdd.sx1302-hal.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [ ../../../patches/sx1302-hal-quiet-logging.patch ];
     postPatch = (old.postPatch or "") + ''
       find . -type f -exec sed -i 's#system("./reset_lgw.sh#system("reset_lgw.sh#g' {} \;
     '';
@@ -72,7 +73,10 @@ in
       set -euo pipefail
       TTN_IP=$(${lib.getExe' pkgs.dnsutils "dig"} +short nam1.cloud.thethings.network | ${lib.getExe' pkgs.coreutils "head"} -n1)
 
+      # log-level 是位置参数，必须放在 --client 前：--client 可变长，会吞掉后面的位置参数。
+      # 默认 info 会把每个 uplink/downlink/stat 都打一行。
       ${lib.getExe' pkgs.coreutils "sleep"} infinity | ${lib.getExe' gwmp-mux "gwmp-mux"} \
+        warning \
         --host 1681 \
         --client $TTN_IP:1700
     '';
