@@ -16,4 +16,6 @@ _: {
   home.file.".pi/agent/extensions/sanitize-user-agent.ts".source =
     ./extensions/sanitize-user-agent.ts;
   home.file.".pi/agent/extensions/no-docs.ts".source = ./extensions/no-docs.ts;
+  home.file.".pi/agent/extensions/no-context-window-limit.ts".source =
+    ./extensions/no-context-window-limit.ts;
 }
