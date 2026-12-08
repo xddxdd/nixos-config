@@ -916,11 +916,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796640399,
-        "narHash": "sha256-yeXBPS62rF0Ze/HP9O5WK1zl4EsRw4ZyMWcR/5Ne2aE=",
+        "lastModified": 1796701255,
+        "narHash": "sha256-fo8/B5SYthFdqNjFaS05TVsLzVk4y1OBSnwkRQYY3tU=",
         "owner": "xddxdd",
         "repo": "nur-packages",
-        "rev": "51848f4dd4acbe0d035041d6657aa0736a133cea",
+        "rev": "229b0d1a2c48247d30f026ec7b129233268788ac",
         "type": "github"
       },
       "original": {
