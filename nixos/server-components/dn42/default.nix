@@ -176,31 +176,31 @@ in
   };
 
   config = {
-    # DN42/NeoNetwork WireGuard tunnels terminate on this host's public IP;
-    # each tunnel binds UDP localPort = DN42.LocalPort.Start + local ASN
-    # abbreviation (services.dn42 tunnel.localPort), inside the range that
-    # the cn-blocked zone already rejects for China-mainland sources.
-    # The fixed DN42 range plus any per-tunnel pinned localPort (e.g.
-    # lutoma's 64719) so every tunnel is reachable from its public IP;
-    # ports inside the fixed range are already covered and must not be
-    # repeated (nftables interval sets reject overlapping elements).
-    lantian.firewall.zones = {
-      WAN.udpPorts = {
-        "${LT.portStr.DN42.LocalPort.Start}-${LT.portStr.DN42.LocalPort.End}".type = "local";
-      }
-      //
-        lib.genAttrs
-          (map builtins.toString (
-            lib.unique (
-              lib.filter (v: v > 0 && (v < LT.port.DN42.LocalPort.Start || v > LT.port.DN42.LocalPort.End)) (
-                lib.mapAttrsToList (_: v: v.tunnel.localPort) config.services.dn42
+    # DN42/NeoNetwork tunnels terminate on this host's public IP; every
+    # WireGuard/OpenVPN tunnel binds its own UDP localPort (services.dn42
+    # tunnel.localPort), so open exactly those ports instead of the whole
+    # DN42 range. Port 0 means the kernel picks an ephemeral port, which no
+    # firewall rule could match, so it is skipped.
+    lantian.firewall.zones.WAN.udpPorts =
+      lib.genAttrs
+        (map builtins.toString (
+          lib.unique (
+            lib.filter (p: p > 0) (
+              lib.mapAttrsToList (_: v: v.tunnel.localPort) (
+                lib.filterAttrs (
+                  _: v:
+                  builtins.elem v.tunnel.type [
+                    "openvpn"
+                    "wireguard"
+                  ]
+                ) config.services.dn42
               )
             )
-          ))
-          (_: {
-            type = "local";
-          });
-    };
+          )
+        ))
+        (_: {
+          type = "local";
+        });
     boot.availableKernelModules = lib.unique (
       lib.concatMap (
         v:

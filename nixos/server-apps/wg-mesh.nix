@@ -116,11 +116,17 @@ in
     ];
   };
 
-  # WireGuard mesh tunnels terminate on this host's public IP at
-  # ListenPort = WGMesh.Start + per-tunnel index.
+  # WireGuard mesh tunnels terminate on this host's public IP. Every peer dials
+  # the port of its own index (WGMesh.Start + peer index), so only those ports
+  # are needed, not the whole reserved block.
   lantian.firewall.zones = {
     LTNET.tcpPorts."${LT.portStr.Prometheus.WireGuardExporter}".type = "local";
-    WAN.udpPorts."${LT.portStr.WGMesh.Start}-${LT.portStr.WGMesh.End}".type = "local";
+    WAN.udpPorts =
+      lib.genAttrs
+        (map (v: builtins.toString (LT.port.WGMesh.Start + v.index)) (builtins.attrValues targetHosts))
+        (_: {
+          type = "local";
+        });
   };
 
   lantian.harden.prometheus-wireguard-exporter = {
