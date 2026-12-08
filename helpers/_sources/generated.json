@@ -78,11 +78,11 @@
         "pinned": false,
         "src": {
             "name": "client.sh",
-            "sha256": "sha256-1/QOigfUcc6LUGM9/Ud7CRo9odYSBtfEjDUfOYDxBT0=",
+            "sha256": "sha256-Gbg5nCeqVlCIBzZGeiCZ2uJFMupq2eO0hzliSm9aF4k=",
             "type": "url",
-            "url": "https://dn42.g-load.eu/about/certificate-authority/client.sh?ver=1.1.2"
+            "url": "https://dn42.g-load.eu/about/certificate-authority/client.sh?ver=2.0.0"
         },
-        "version": "1.1.2"
+        "version": "2.0.0"
     },
     "dn42-peerfinder-client": {
         "cargoLock": null,
@@ -101,7 +101,7 @@
     },
     "dnscontrol-xddxdd": {
         "cargoLock": null,
-        "date": "2026-12-05",
+        "date": "2026-12-06",
         "extract": null,
         "name": "dnscontrol-xddxdd",
         "passthru": null,
@@ -113,12 +113,12 @@
             "name": null,
             "owner": "xddxdd",
             "repo": "dnscontrol",
-            "rev": "f0fb3676603d0bdd70a394ee249637e41d185bb2",
-            "sha256": "sha256-NSRJxBO6UEacJ93ALS8jbY3oxV7mKXokA1HLedl5SD8=",
+            "rev": "e6593f9308f4bc1d56298055ad43f7585ff7e78b",
+            "sha256": "sha256-dVkXRoqOySIBuL0Jq7AuY3eFTP5bbmib1Vwgw5VxOHg=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "f0fb3676603d0bdd70a394ee249637e41d185bb2"
+        "version": "e6593f9308f4bc1d56298055ad43f7585ff7e78b"
     },
     "grafana-falconlogscale-datasource": {
         "cargoLock": null,
@@ -297,7 +297,7 @@
     },
     "noctalia-community-plugins": {
         "cargoLock": null,
-        "date": "2026-12-06",
+        "date": "2026-12-07",
         "extract": null,
         "name": "noctalia-community-plugins",
         "passthru": null,
@@ -307,13 +307,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "16d91b4c868ba687752946364198f4bceb164277",
-            "sha256": "sha256-hYYoAIaG9Q8Utwxn4meHDHW4ihblZ98PQ+kMMzIltug=",
+            "rev": "679907dd265772148fbbfce54fe46a1052b8b185",
+            "sha256": "sha256-6D5cKLJrwd8oAPSRdk3IULjGvxu/mQCwmSxmKH3fNB8=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/noctalia-dev/community-plugins.git"
         },
-        "version": "16d91b4c868ba687752946364198f4bceb164277"
+        "version": "679907dd265772148fbbfce54fe46a1052b8b185"
     },
     "noctalia-official-plugins": {
         "cargoLock": null,
@@ -468,12 +468,12 @@
             "name": null,
             "owner": "illixion",
             "repo": "vscode-vibrancy-continued",
-            "rev": "v1.6.6",
-            "sha256": "sha256-mj58Vdr9O8u7FfWQxK9rdyZCSfiLGhvdvE9p0hSWrKM=",
+            "rev": "v1.7.0",
+            "sha256": "sha256-0Qq1x+UcF1bWP2GcenMgPk4ptoB35fdQe9qC9c6hAQI=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v1.6.6"
+        "version": "v1.7.0"
     },
     "wordpress-theme-twentyeleven": {
         "cargoLock": null,

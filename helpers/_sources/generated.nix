@@ -52,11 +52,11 @@
   };
   dn42-certificate-authority-client = {
     pname = "dn42-certificate-authority-client";
-    version = "1.1.2";
+    version = "2.0.0";
     src = fetchurl {
-      url = "https://dn42.g-load.eu/about/certificate-authority/client.sh?ver=1.1.2";
+      url = "https://dn42.g-load.eu/about/certificate-authority/client.sh?ver=2.0.0";
       name = "client.sh";
-      sha256 = "sha256-1/QOigfUcc6LUGM9/Ud7CRo9odYSBtfEjDUfOYDxBT0=";
+      sha256 = "sha256-Gbg5nCeqVlCIBzZGeiCZ2uJFMupq2eO0hzliSm9aF4k=";
     };
   };
   dn42-peerfinder-client = {
@@ -70,15 +70,15 @@
   };
   dnscontrol-xddxdd = {
     pname = "dnscontrol-xddxdd";
-    version = "f0fb3676603d0bdd70a394ee249637e41d185bb2";
+    version = "e6593f9308f4bc1d56298055ad43f7585ff7e78b";
     src = fetchFromGitHub {
       owner = "xddxdd";
       repo = "dnscontrol";
-      rev = "f0fb3676603d0bdd70a394ee249637e41d185bb2";
+      rev = "e6593f9308f4bc1d56298055ad43f7585ff7e78b";
       fetchSubmodules = false;
-      sha256 = "sha256-NSRJxBO6UEacJ93ALS8jbY3oxV7mKXokA1HLedl5SD8=";
+      sha256 = "sha256-dVkXRoqOySIBuL0Jq7AuY3eFTP5bbmib1Vwgw5VxOHg=";
     };
-    date = "2026-12-05";
+    date = "2026-12-06";
   };
   grafana-falconlogscale-datasource = {
     pname = "grafana-falconlogscale-datasource";
@@ -185,17 +185,17 @@
   };
   noctalia-community-plugins = {
     pname = "noctalia-community-plugins";
-    version = "16d91b4c868ba687752946364198f4bceb164277";
+    version = "679907dd265772148fbbfce54fe46a1052b8b185";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/community-plugins.git";
-      rev = "16d91b4c868ba687752946364198f4bceb164277";
+      rev = "679907dd265772148fbbfce54fe46a1052b8b185";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-hYYoAIaG9Q8Utwxn4meHDHW4ihblZ98PQ+kMMzIltug=";
+      sha256 = "sha256-6D5cKLJrwd8oAPSRdk3IULjGvxu/mQCwmSxmKH3fNB8=";
     };
-    date = "2026-12-06";
+    date = "2026-12-07";
   };
   noctalia-official-plugins = {
     pname = "noctalia-official-plugins";
@@ -283,13 +283,13 @@
   };
   vscode-vibrancy-continued = {
     pname = "vscode-vibrancy-continued";
-    version = "v1.6.6";
+    version = "v1.7.0";
     src = fetchFromGitHub {
       owner = "illixion";
       repo = "vscode-vibrancy-continued";
-      rev = "v1.6.6";
+      rev = "v1.7.0";
       fetchSubmodules = false;
-      sha256 = "sha256-mj58Vdr9O8u7FfWQxK9rdyZCSfiLGhvdvE9p0hSWrKM=";
+      sha256 = "sha256-0Qq1x+UcF1bWP2GcenMgPk4ptoB35fdQe9qC9c6hAQI=";
     };
   };
   wordpress-theme-twentyeleven = {
