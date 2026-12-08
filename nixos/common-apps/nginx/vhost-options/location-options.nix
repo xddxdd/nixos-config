@@ -4,8 +4,7 @@
   ...
 }:
 let
-
-  inherit (import ./auth-fragments.nix { inherit lib; }) oauth basicAuth;
+  inherit (import ./auth-fragments.nix { inherit lib; }) oauth basicAuth identity;
 in
 { config, ... }:
 let
@@ -14,6 +13,7 @@ let
     extraConfig =
       oauth config
       + basicAuth config
+      + identity config
       + (lib.optionalString (config.proxyPass != null) ''
         proxy_pass ${config.proxyPass};
 
