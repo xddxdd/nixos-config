@@ -399,13 +399,14 @@ let
       # family read no pictures on an NVIDIA card yet.
       strataFamily = "qwen4-35b-a3b";
       # 512k of int8 cache leaves the 24 GB card the 3-bit quant, the 48 GB one
-      # the 4-bit
+      # the 4-bit; below 24 GB the part that does not fit streams from RAM, so an
+      # 8 GB card runs the 3-bit too
       strataModel = if LT.this.vramGB <= 24 then "UD-IQ3_XXS" else "UD-Q4_K_XL";
       ctxSize = 524288;
       maxTokens = 8192;
       thinking = true;
       vision = true;
-      minVramGB = 24;
+      minVramGB = 8;
     };
     "sakura-14b-qwen2.5-v1.0" = {
       name = "Sakura 14B Qwen2.5 v1.0";
