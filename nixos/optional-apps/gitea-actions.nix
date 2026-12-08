@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   LT,
   ...
 }:
@@ -39,6 +40,12 @@
       };
     };
   };
+
+  # act_runner 6.0 clones action repositories by exec'ing git, but the upstream
+  # NixOS module only puts coreutils (plus hostPackages, which needs a :host
+  # label) on PATH, so every job died at "Prepare all required actions" with
+  # exec: "git": executable file not found in $PATH.
+  systemd.services.gitea-runner-default.path = [ pkgs.gitMinimal ];
 
   systemd.services.gitea-runner-default.serviceConfig = {
     DynamicUser = lib.mkForce false;
