@@ -124,6 +124,22 @@ let
         default = null;
         description = "Physical batch size (llama kind).";
       };
+      strataFamily = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        description = ''
+          Family Strata runs the model with (strata kind). Null takes
+          lantian.strata.family.
+        '';
+      };
+      strataModel = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        description = ''
+          Size or build Strata takes from that family's setup (strata kind).
+          Null takes lantian.strata.model.
+        '';
+      };
       modelPath = lib.mkOption {
         type = lib.types.nullOr lib.types.str;
         default = null;
@@ -132,36 +148,43 @@ let
     };
   };
 
-  strataFamily = config.lantian.strata.family;
-  strataModel = config.lantian.strata.model;
   strataDataDir = "/var/cache/strata/data";
   strataGpus = config.lantian.strata.gpus;
   # only when asked for: "all" fails on a host with a single card to use
   strataGpuFlags = lib.optionalString (strataGpus != null) "--gpus ${strataGpus} ";
 
-  # upstream ships the speed projection's control vector for qwen and coder only
-  strataSpeedProjection =
-    {
-      qwen = "on";
-      coder = "on";
-      swift = "off";
-      unsloth = "off";
-    }
-    .${strataFamily};
+  # A model's own family and size win over the host-wide ones. The fallback sits
+  # here rather than in the options because the registry literals are rendered
+  # before their submodule defaults apply.
+  strataFamilyOf =
+    m: if (m.strataFamily or null) == null then config.lantian.strata.family else m.strataFamily;
+  strataModelOf =
+    m: if (m.strataModel or null) == null then config.lantian.strata.model else m.strataModel;
 
-  # setup.py names its cache entries <family tag><size>: swift-IQ3_S, iq3_s for qwen
-  strataConfig = lib.toLower "${
-    lib.optionalString (strataFamily != "qwen") "${strataFamily}-"
-  }${strataModel}";
+  # upstream ships the speed projection's control vector for qwen and coder only
+  strataProjectionFlag =
+    family:
+    {
+      qwen = "--experimental-speed-projection on ";
+      coder = "--experimental-speed-projection on ";
+      swift = "--experimental-speed-projection off ";
+      unsloth = "--experimental-speed-projection off ";
+    }
+    .${family} or "";
+
+  # setup.py names its cache entries <family tag><size>: swift-iq3_s, iq3_s for qwen
+  strataConfigOf =
+    m:
+    lib.toLower "${
+      lib.optionalString (strataFamilyOf m != "qwen") "${strataFamilyOf m}-"
+    }${strataModelOf m}";
 
   # flags both the start and the setup take: setup is the same invocation
   # without a server to listen
   strataFlags = m: ''
-    --yes --family ${strataFamily} --model ${strataModel} --backend cuda \
+    --yes --family ${strataFamilyOf m} --model ${strataModelOf m} --backend cuda \
     --source huggingface --context ${toString m.ctxSize} --kv int8 --mtp on --parallel 1 \
-    --vision ${
-      if m.vision or false then "yes" else "no"
-    } --experimental-speed-projection ${strataSpeedProjection} \
+    --vision ${if m.vision or false then "yes" else "no"} ${strataProjectionFlag (strataFamilyOf m)}\
     --no-browser ${strataGpuFlags}--data-dir ${strataDataDir}'';
 
   provisioningOf =
@@ -170,7 +193,7 @@ let
       {
         # setup.py writes strata-<family tag><size>.json under its runtime
         # terminal directory once the model, its pack and its config are ready
-        guard = "!/var/cache/strata/runtime/strata/terminal/strata-${strataConfig}.json";
+        guard = "!/var/cache/strata/runtime/strata/terminal/strata-${strataConfigOf m}.json";
         command = "${lib.getExe pkgs.nur-xddxdd.strata} ${strataFlags m} --no-start";
       }
     else if (m.kind or "llama") == "maya" then
@@ -369,19 +392,16 @@ let
     };
     "qwen4-35b-a3b" = {
       name = "Qwen4 35B A3B";
-      hfRepo = "unsloth/Qwen4-35B-A3B-GGUF";
-      quant = if LT.this.vramGB <= 24 then "UD-IQ2_S" else "UD-Q4_K_XL";
-      # the 20B n-gram table is a second 11.5 GB split file read by a single layer:
-      # keeping it in system RAM leaves the transformer on the card
-      ot = "per_layer_token_embd=CPU";
-      kv = "q8_0";
-      # the MTP head is a 2 GB model file of its own here, so only where it fits
-      mtp = LT.this.vramGB > 24;
-      # 512k of q8_0 cache alone is 6.4 GB, which leaves the 24 GB card about
-      # 15.5 GB for the 35B transformer, so that host drops to a 2-bit quant
+      kind = "strata";
+      # Strata runs Qwen4-35B-A3B on an engine compiled for its own shape (the
+      # q4_lite geometry), which the strata package ships as a component; that
+      # engine reads the Unsloth GGUF build, and the .strata builds of this
+      # family read no pictures on an NVIDIA card yet.
+      strataFamily = "qwen4-35b-a3b";
+      # 512k of int8 cache leaves the 24 GB card the 3-bit quant, the 48 GB one
+      # the 4-bit
+      strataModel = if LT.this.vramGB <= 24 then "UD-IQ3_XXS" else "UD-Q4_K_XL";
       ctxSize = 524288;
-      batchSize = 1024;
-      ubatchSize = 512;
       maxTokens = 8192;
       thinking = true;
       vision = true;
