@@ -121,9 +121,9 @@
 
   # The single 3090 is 24 GB, so GLM-5.3-Flash runs its Maya-S24 tier; the
   # config is the file the setup writes under data/project-maya
-  lantian.maya = {
-    model = "glm-maya-s24";
-    config = "maya-maya-s24";
+  lantian.llama-swap.models."glm-5.3-flash" = {
+    mayaModel = "glm-maya-s24";
+    mayaConfig = "maya-maya-s24";
   };
 
   systemd.services = {

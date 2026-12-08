@@ -15,7 +15,7 @@
 
   # P4 left out of Maya: 8 GB, 65 W, and the decode is bound by expert
   # transfers rather than by the third card
-  lantian.maya.gpus = "0,2";
+  lantian.llama-swap.models."glm-5.3-flash".mayaGpus = "0,2";
 
   systemd.network.networks.br0 = {
     address = [
