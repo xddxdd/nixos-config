@@ -1,13 +1,10 @@
 {
   lib,
   LT,
-  config,
   ...
-}@args:
+}:
 let
-  osConfig = config;
 
-  inherit (import ./helpers.nix args) fastcgiParams;
   inherit (import ./auth-fragments.nix { inherit lib; }) oauth basicAuth;
 in
 { config, ... }:
@@ -15,7 +12,6 @@ let
   generatedLocationOptions = {
     inherit (config) priority;
     extraConfig =
-      assert config.enableFcgiwrap -> config.disableLiveCompression;
       oauth config
       + basicAuth config
       + (lib.optionalString (config.proxyPass != null) ''
@@ -139,12 +135,6 @@ let
           return 418;
         }
       '')
-      + (lib.optionalString config.enableFcgiwrap ''
-        try_files $fastcgi_script_name =404;
-        fastcgi_pass unix:${osConfig.services.fcgiwrap.instances.nginx.socket.address};
-        fastcgi_index index.sh;
-        ${fastcgiParams}
-      '')
       + (lib.optionalString config.disableLiveCompression ''
         gzip off;
         gzip_static on;
@@ -227,7 +217,6 @@ in
     blockBadTLSSignatures = lib.mkEnableOption "Block bad TLS signatures";
     enableAutoIndex = lib.mkEnableOption "Auto show index for content";
     enableBasicAuth = lib.mkEnableOption "Require basic auth for access";
-    enableFcgiwrap = lib.mkEnableOption "Fcgiwrap";
     enableOAuth = lib.mkEnableOption "Require OAuth for access";
     disableLiveCompression = lib.mkEnableOption "Disable on-the-fly compression and only use precompressed assets";
 

@@ -18,11 +18,6 @@ in
         tryFiles = "$uri $uri/ =404";
       };
       "= /".enableAutoIndex = true;
-      "/cgi-bin/" = {
-        index = "index.sh";
-        enableFcgiwrap = true;
-        disableLiveCompression = true;
-      };
       "/hobby-net".enableAutoIndex = true;
       "/public".enableAutoIndex = true;
       "/zjui-ece385-scoreboard" = {
@@ -57,36 +52,6 @@ in
       "ping.response" = "pong";
       "request_terminate_timeout" = "300";
     };
-  };
-
-  services.fcgiwrap.instances.nginx = {
-    socket = {
-      inherit (config.services.nginx) user group;
-      mode = "0660";
-    };
-    process = {
-      inherit (config.services.nginx) user group;
-    };
-  };
-
-  systemd.services.fcgiwrap-nginx = {
-    path = with pkgs; [
-      bash
-      config.programs.ssh.package
-      curl
-      gitMinimal
-      jq
-    ];
-
-    serviceConfig = {
-      ReadWritePaths = [ "/var/www/lab.lantian.pub" ];
-    };
-  };
-
-  lantian.harden.fcgiwrap-nginx = {
-    enable = true;
-    enableTripwire = true;
-    enableConfinement = false;
   };
 
   systemd.tmpfiles.settings = {
