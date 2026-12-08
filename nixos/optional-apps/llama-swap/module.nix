@@ -414,13 +414,17 @@ let
     "qwen3.8-flash-next" = {
       name = "Qwen3.8 Flash Next";
       kind = "strata";
+      # the swift family is the Flash-Next fine-tune, and the strata patch in
+      # patches/ downloads its files from huihui-ai's abliterated repack
       strataFamily = "swift";
-      strataModel = "IQ3_S";
+      # 68 GB of weights: the 3-bit build is what a 24 GB card holds, and a
+      # laptop below it reads the 2-bit one's experts from the SSD
+      strataModel = if LT.this.vramGB <= 8 then "IQ2_XS" else "IQ3_S";
       ctxSize = 262144;
       maxTokens = 8192;
       thinking = true;
       vision = true;
-      minVramGB = 24;
+      minVramGB = 8;
     };
     "qwen4-35b-a3b" = {
       name = "Qwen4 35B A3B";

@@ -98,6 +98,11 @@ let
     // lib.optionalAttrs (builtins.hasAttr m.kind kindEnv) {
       env = lib.mapAttrsToList (name: value: "${name}=${value}") kindEnv.${m.kind};
     }
+    // lib.optionalAttrs (m.kind == "strata") {
+      # Strata lists the model under its own family name (swift-1.5-iq2_xs) and
+      # answers only names that prefix it, so the request carries the family
+      useModelName = m.strataFamily;
+    }
   ) served;
 in
 {
