@@ -59,6 +59,7 @@ in
       font-size = 10;
 
       background = "#000000";
+      background-blur = true;
     };
   };
 }

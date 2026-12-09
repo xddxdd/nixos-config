@@ -228,7 +228,7 @@ in
           title_bar = "off";
         }
         {
-          match.app_id = "^code$|^ghostty$|^com[.]mitchellh[.]ghostty$";
+          match.app_id = "^code$";
           blur = true;
         }
         # BambuStudio 不请求服务端装饰，全局 "on" 下没有标题栏；"forced" 强制补上
