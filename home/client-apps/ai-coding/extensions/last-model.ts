@@ -46,6 +46,11 @@ export default function lastModel(pi: ExtensionAPI): void {
     // Tradeoff: manual `pi -p` (also print mode) no longer restores the
     // last-used model and falls back to the settings default.
     if (ctx.mode !== 'tui') return;
+    // pi-web also binds extensions in "tui" mode, and when we switch the model
+    // under it, its own startup-model apply step sees the session no longer
+    // built on the model the web UI requested and skips it, so the web-chosen
+    // model is lost. The service unit marks the process with these env vars.
+    if (process.env.PI_WEB_ALLOWED_HOSTS) return;
     if (event.reason !== 'startup' && event.reason !== 'new') return;
     // Resumed sessions restore their own recorded model; only fresh sessions
     // (no messages yet) get the last-used model applied over the settings default.
