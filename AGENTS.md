@@ -406,6 +406,12 @@ portStr.MyService  # 返回 "13xxx" 而非 13xxx
 - 提交前查看近期 `git log`，沿用相关范围的命名；不同目的的改动保持独立提交。
 - 只有用户明确授权时才改写已有提交；提交、推送和部署分别取得授权。
 
+涉及 `inputs.secrets`（[`flake.nix`](flake.nix)）时另有三条约束：
+
+- 提交内容只有 secrets 仓库的新 revision（`flake.lock` 中 `secrets` 节点变化）时，标题固定为 `general: update secrets`，不加正文，也不换用 `secrets:`、`flake:` 等其它 scope。
+- 提交标题不得描述 secrets 仓库内部的改动，包括新增了哪个 secret、文件名和用途；需要说明时只写 config 仓库这一侧的改动。
+- secrets 改动与 config 改动落在同一个提交时按目的判断：以 secrets 更新为主就保持固定标题，包含实际行为改动就照常命名；新增 secret 与引用它的模块一起提交时按 config 侧的行为改动正常命名。
+
 示例：`home: replace the launcher`、`hosts(example): enable the serial console`、`docs: document commit message conventions`。
 
 ### 常用命令
