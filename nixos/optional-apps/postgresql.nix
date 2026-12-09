@@ -10,6 +10,7 @@ let
     "btrfs"
     "virtiofs"
   ];
+  isBtrfsRoot = (config.fileSystems."/nix".fsType or "") == "btrfs";
 in
 {
   services.postgresql = {
@@ -42,6 +43,11 @@ in
     // (lib.optionalAttrs isBtrfsOrVirtiofsRoot {
       wal_init_zero = "off";
       wal_recycle = "off";
+    })
+    // (lib.optionalAttrs isBtrfsRoot {
+      # CoW filesystems never overwrite a page in place, so a crash cannot leave
+      # a torn page on disk and the WAL does not need full-page images.
+      full_page_writes = "off";
     });
   };
 
@@ -62,6 +68,24 @@ in
       "/run/postgresql"
     ];
   };
+  # full_page_writes = off holds only while the data directory keeps CoW:
+  # nodatacow (chattr +C) turns writes back into in-place overwrites, which
+  # brings torn pages back.
+  systemd.services.postgresql.preStart = lib.mkIf isBtrfsRoot (
+    lib.mkAfter ''
+      pgDataFsType="$(${pkgs.coreutils}/bin/stat -f -c %T -- "$PGDATA")"
+      if [[ "$pgDataFsType" != btrfs ]]; then
+        echo "postgresql: $PGDATA is on $pgDataFsType, but full_page_writes = off requires btrfs" >&2
+        exit 1
+      fi
+      pgDataAttrs="$(${pkgs.e2fsprogs}/bin/lsattr -d -- "$PGDATA")"
+      if [[ "''${pgDataAttrs%%[[:space:]]*}" == *C* ]]; then
+        echo "postgresql: nodatacow is set on $PGDATA, but full_page_writes = off requires CoW" >&2
+        exit 1
+      fi
+    ''
+  );
+
   systemd.services.postgresql-setup.postStart = ''
     if [[ -f "${config.services.postgresql.dataDir}/standby.signal" ]]; then
       exit 0
