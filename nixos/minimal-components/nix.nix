@@ -17,9 +17,7 @@ let
 in
 {
   nix = {
-    # Client hosts run niets: Nix with the iets evaluator embedded behind the
-    # same CLI, so evaluation is parallel. Same upstream Nix release otherwise.
-    package = if LT.this.hasTag LT.tags.client then pkgs.niets else pkgs.nixVersions.latest;
+    package = pkgs.nixVersions.latest;
 
     sshServe = {
       enable = LT.this.hasTag LT.tags.nix-builder;
