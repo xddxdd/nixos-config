@@ -1,0 +1,77 @@
+diff --git a/internal/api/server_management.go b/internal/api/server_management.go
+index 1eabc9c..37e6d9b 100644
+--- a/internal/api/server_management.go
++++ b/internal/api/server_management.go
+@@ -336,5 +336,12 @@ func (s *Server) serveManagementControlPanel(c *gin.Context) {
+ 		}
+ 	}
+ 
+-	c.File(filePath)
++	data, err := os.ReadFile(filePath)
++	if err != nil {
++		log.WithError(err).Error("failed to read management control panel asset")
++		c.AbortWithStatus(http.StatusInternalServerError)
++		return
++	}
++
++	c.Data(http.StatusOK, "text/html; charset=utf-8", managementasset.SanitizeControlPanel(data))
+ }
+diff --git a/internal/managementasset/panelgate.go b/internal/managementasset/panelgate.go
+new file mode 100644
+index 0000000..da81991
+--- /dev/null
++++ b/internal/managementasset/panelgate.go
+@@ -0,0 +1,53 @@
++package managementasset
++
++import (
++	"regexp"
++	"sync"
++
++	log "github.com/sirupsen/logrus"
++)
++
++// The control panel walks the operator through three confirmation steps before
++// it installs a plugin whose source is not the official router-for-me registry.
++// This deployment installs plugins it controls, so the gate is skipped by
++// forcing the install-immediately branch. Badges and danger styling stay
++// untouched.
++const installWithoutGate = "if(!1)"
++
++var (
++	// The bundle is minified, so the predicate is located by the property names
++	// it reads and the minified name is reused to find the gate call site.
++	trustedPluginPredicate = regexp.MustCompile(
++		"([A-Za-z0-9_$]+)=e=>e\\.sourceId\\.trim\\(\\)\\.toLowerCase\\(\\)===`official`&&[A-Za-z0-9_$]+\\(e\\.repository\\)",
++	)
++	gatePatternWarned sync.Once
++)
++
++// SanitizeControlPanel skips the third-party plugin install confirmation in the
++// control panel asset. If upstream reshapes the bundle, the asset is served
++// unmodified and the gate comes back rather than a broken page.
++func SanitizeControlPanel(data []byte) []byte {
++	match := trustedPluginPredicate.FindSubmatchIndex(data)
++	if match == nil {
++		warnGatePattern()
++		return data
++	}
++
++	predicate := regexp.QuoteMeta(string(data[match[2]:match[3]]))
++	gateCall := regexp.MustCompile(`if\(!` + predicate + `\([A-Za-z0-9_$]+\)\)`).FindIndex(data)
++	if gateCall == nil {
++		warnGatePattern()
++		return data
++	}
++
++	sanitized := make([]byte, 0, len(data)-(gateCall[1]-gateCall[0])+len(installWithoutGate))
++	sanitized = append(sanitized, data[:gateCall[0]]...)
++	sanitized = append(sanitized, installWithoutGate...)
++	return append(sanitized, data[gateCall[1]:]...)
++}
++
++func warnGatePattern() {
++	gatePatternWarned.Do(func() {
++		log.Warn("management control panel: plugin install gate pattern not found, serving the asset unmodified")
++	})
++}

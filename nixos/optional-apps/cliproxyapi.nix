@@ -11,9 +11,12 @@ let
   # cannot share one registry entry when a provider's model name happens to
   # equal another provider's prefix plus model name.
   # doCheck is off because upstream tests assert that bare names stay registered.
+  # The second patch skips the control panel's confirmation gate for plugins
+  # outside the official registry.
   cli-proxy-api = pkgs.llm-agents.cli-proxy-api.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [
       ../../patches/cliproxyapi-prefix-only-models.patch
+      ../../patches/cliproxyapi-skip-plugin-install-gate.patch
     ];
     doCheck = false;
     doInstallCheck = false;
