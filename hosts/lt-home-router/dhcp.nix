@@ -18,6 +18,10 @@ in
   # DHCPv6 (547) binds wildcard v6; LAN-only by policy
   lantian.firewall.zones = {
     LAN.udpPorts."${LT.portStr.DHCPv6.Server}".type = "local";
+    VLAN1.udpPorts."${LT.portStr.DHCPv6.Server}".type = "local";
+    VLAN2.udpPorts."${LT.portStr.DHCPv6.Server}".type = "local";
+    VLAN3.udpPorts."${LT.portStr.DHCPv6.Server}".type = "local";
+    VLAN5.udpPorts."${LT.portStr.DHCPv6.Server}".type = "local";
   };
 
   services.kea.dhcp4 = {
@@ -27,6 +31,8 @@ in
         interfaces = [
           "eth0/192.168.0.1"
           "eth0.1/192.168.1.1"
+          "eth0.2/192.168.2.1"
+          "eth0.3/192.168.3.1"
           "eth0.5/192.168.5.1"
         ];
         dhcp-socket-type = "raw";
@@ -58,6 +64,10 @@ in
               name = "domain-name-servers";
               data = "192.168.0.1";
             }
+            {
+              name = "ntp-servers";
+              data = "192.168.0.1";
+            }
           ];
           reservations = reservations.vlan0;
         }
@@ -75,6 +85,10 @@ in
             }
             {
               name = "domain-name-servers";
+              data = "192.168.1.1";
+            }
+            {
+              name = "ntp-servers";
               data = "192.168.1.1";
             }
           ];
@@ -95,8 +109,56 @@ in
               name = "domain-name-servers";
               data = "192.168.5.1";
             }
+            {
+              name = "ntp-servers";
+              data = "192.168.5.1";
+            }
           ];
           reservations = reservations.vlan5;
+        }
+        {
+          id = 4;
+          subnet = "192.168.2.0/24";
+          interface = "eth0";
+          pools = [
+            { pool = "192.168.2.100 - 192.168.2.249"; }
+          ];
+          option-data = [
+            {
+              name = "routers";
+              data = "192.168.2.1";
+            }
+            {
+              name = "domain-name-servers";
+              data = "192.168.2.1";
+            }
+            {
+              name = "ntp-servers";
+              data = "192.168.2.1";
+            }
+          ];
+        }
+        {
+          id = 5;
+          subnet = "192.168.3.0/24";
+          interface = "eth0";
+          pools = [
+            { pool = "192.168.3.100 - 192.168.3.249"; }
+          ];
+          option-data = [
+            {
+              name = "routers";
+              data = "192.168.3.1";
+            }
+            {
+              name = "domain-name-servers";
+              data = "192.168.3.1";
+            }
+            {
+              name = "ntp-servers";
+              data = "192.168.3.1";
+            }
+          ];
         }
       ];
     };
@@ -109,6 +171,8 @@ in
         interfaces = [
           "eth0/2001:470:e997::1"
           "eth0.1/2001:470:e997:1::1"
+          "eth0.2/2001:470:e997:2::1"
+          "eth0.3/2001:470:e997:3::1"
           "eth0.5/2001:470:e997:5::1"
         ];
       };
@@ -135,6 +199,10 @@ in
               name = "dns-servers";
               data = "2001:470:e997::1";
             }
+            {
+              name = "sntp-servers";
+              data = "2001:470:e997::1";
+            }
           ];
         }
         {
@@ -147,6 +215,10 @@ in
           option-data = [
             {
               name = "dns-servers";
+              data = "2001:470:e997:1::1";
+            }
+            {
+              name = "sntp-servers";
               data = "2001:470:e997:1::1";
             }
           ];
@@ -162,6 +234,46 @@ in
             {
               name = "dns-servers";
               data = "2001:470:e997:5::1";
+            }
+            {
+              name = "sntp-servers";
+              data = "2001:470:e997:5::1";
+            }
+          ];
+        }
+        {
+          id = 4;
+          subnet = "2001:470:e997:2::/64";
+          interface = "eth0.2";
+          pools = [
+            { pool = "2001:470:e997:2::ff00 - 2001:470:e997:2::ffff"; }
+          ];
+          option-data = [
+            {
+              name = "dns-servers";
+              data = "2001:470:e997:2::1";
+            }
+            {
+              name = "sntp-servers";
+              data = "2001:470:e997:2::1";
+            }
+          ];
+        }
+        {
+          id = 5;
+          subnet = "2001:470:e997:3::/64";
+          interface = "eth0.3";
+          pools = [
+            { pool = "2001:470:e997:3::ff00 - 2001:470:e997:3::ffff"; }
+          ];
+          option-data = [
+            {
+              name = "dns-servers";
+              data = "2001:470:e997:3::1";
+            }
+            {
+              name = "sntp-servers";
+              data = "2001:470:e997:3::1";
             }
           ];
         }

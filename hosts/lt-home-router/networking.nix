@@ -1,6 +1,7 @@
 {
   pkgs,
   lib,
+  config,
   ...
 }:
 {
@@ -22,13 +23,22 @@
       vlanConfig.Id = 1;
     };
 
-    # VLAN for Sophos Firewall (deprecated)
+    # VLAN for isolated devices
     "eth0.2" = {
       netdevConfig = {
         Kind = "vlan";
         Name = "eth0.2";
       };
       vlanConfig.Id = 2;
+    };
+
+    # VLAN routed through the WARP tunnel
+    "eth0.3" = {
+      netdevConfig = {
+        Kind = "vlan";
+        Name = "eth0.3";
+      };
+      vlanConfig.Id = 3;
     };
 
     # VLAN for IoT devices
@@ -65,6 +75,7 @@
       networkConfig.VLAN = [
         "eth0.1"
         "eth0.2"
+        "eth0.3"
         "eth0.5"
       ];
       address = [
@@ -113,13 +124,42 @@
       };
       ipv6Prefixes = [ { Prefix = "2001:470:e997:1::/64"; } ];
     };
+    # VLAN 2 is isolated from the internet: it gets a global prefix like the
+    # other LAN VLANs for addressing, but the firewall never forwards it
+    # anywhere.
     "eth0.2" = {
       matchConfig.Name = "eth0.2";
       address = [
-        "192.168.2.254/24"
-        "2001:470:e997:2::254/64"
-        "fc00:192:168:2::254/64"
+        "192.168.2.1/24"
+        "2001:470:e997:2::1/64"
+        "fc00:192:168:2::1/64"
       ];
+      networkConfig.IPv6SendRA = "yes";
+      ipv6SendRAConfig = {
+        EmitDNS = true;
+        DNS = "2001:470:e997:2::1";
+        Managed = true;
+        OtherInformation = true;
+      };
+      ipv6Prefixes = [ { Prefix = "2001:470:e997:2::/64"; } ];
+    };
+    # VLAN 3 reaches the internet only through the WARP tunnel, which carries
+    # IPv6 as well.
+    "eth0.3" = {
+      matchConfig.Name = "eth0.3";
+      address = [
+        "192.168.3.1/24"
+        "2001:470:e997:3::1/64"
+        "fc00:192:168:3::1/64"
+      ];
+      networkConfig.IPv6SendRA = "yes";
+      ipv6SendRAConfig = {
+        EmitDNS = true;
+        DNS = "2001:470:e997:3::1";
+        Managed = true;
+        OtherInformation = true;
+      };
+      ipv6Prefixes = [ { Prefix = "2001:470:e997:3::/64"; } ];
     };
     "eth0.5" = {
       matchConfig.Name = "eth0.5";
@@ -218,6 +258,33 @@
     gateway = "2001:470:a:3af::1";
     attachToInterface = "eth1.201";
   };
+
+  # usque-tun creates the TUN interface but no routes, and VLAN 3 is steered
+  # into it through a dedicated table so the main table and every other
+  # source keep their normal uplink. LAN-side destinations stay on the main
+  # table, which leaves the firewall free to reject them; everything else
+  # from VLAN 3 takes the tunnel.
+  lantian.usque-tun = {
+    enable = true;
+    defaultRouteIPv4 = false;
+    defaultRouteIPv6 = false;
+  };
+  systemd.services.usque-tun.postStart = lib.mkIf config.lantian.usque-tun.enable (
+    lib.mkAfter ''
+      ip route replace default dev usque table 100
+      ip -6 route replace default dev usque table 100
+
+      ip rule del from 192.168.3.0/24 to 192.168.0.0/16 lookup main 2>/dev/null || true
+      ip rule add from 192.168.3.0/24 to 192.168.0.0/16 lookup main priority 900
+      ip rule del from 192.168.3.0/24 lookup 100 2>/dev/null || true
+      ip rule add from 192.168.3.0/24 lookup 100 priority 1000
+
+      ip -6 rule del from 2001:470:e997:3::/64 to 2001:470:e997::/48 lookup main 2>/dev/null || true
+      ip -6 rule add from 2001:470:e997:3::/64 to 2001:470:e997::/48 lookup main priority 900
+      ip -6 rule del from 2001:470:e997:3::/64 lookup 100 2>/dev/null || true
+      ip -6 rule add from 2001:470:e997:3::/64 lookup 100 priority 1000
+    ''
+  );
 
   services.networkd-dispatcher = {
     enable = true;

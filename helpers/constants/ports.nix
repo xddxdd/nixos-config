@@ -10,6 +10,7 @@ rec {
     Gopher = 70;
     Rpcbind = 111;
     HTTP = 80;
+    NTP = 123;
     Smb.NameService = 137; # NetBIOS Name Service (UDP)
     Smb.Datagram = 138; # NetBIOS Datagram Service (UDP)
     Smb.Session = 139; # NetBIOS Session Service (TCP)

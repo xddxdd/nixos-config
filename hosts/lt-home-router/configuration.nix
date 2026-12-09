@@ -8,9 +8,11 @@
     ./firewall.nix
     ./hardware-configuration.nix
     ./networking.nix
+    ./ntp.nix
 
     ../../nixos/common-apps/coredns.nix
     ../../nixos/common-apps/nginx/vhost-options
+    ../../nixos/common-apps/usque-tun.nix
     ../../nixos/client-components/multicast-dns.nix
     ../../nixos/optional-apps/lancache.nix
     ../../nixos/optional-apps/miniupnpd.nix
@@ -25,7 +27,7 @@
     internalIPs = [
       "eth0"
       "eth0.1"
-      "eth0.2"
+      # "eth0.2" # Isolated VLAN
       # "eth0.5" # IoT devices not allowed UPnP
     ];
   };

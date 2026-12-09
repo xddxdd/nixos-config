@@ -1,4 +1,5 @@
 {
+  config,
   LT,
   lib,
   ...
@@ -16,6 +17,11 @@ let
       ipv4 = "192.168.0.2";
     };
   };
+
+  # CoreDNS hijacks DNS aimed at this host into a netns, so every zone whose
+  # clients resolve through the router needs that netns as a forward target.
+  # coredns.nix wires the same edge up for LAN and LTNET itself.
+  dnsZone = lib.optional (builtins.hasAttr "NETNS_COREDNS_CLIENT" config.lantian.firewall.zones) "NETNS_COREDNS_CLIENT";
 in
 {
   lantian.firewall.presets = {
@@ -41,19 +47,6 @@ in
       lanInterfaces = [ ''"eth0*"'' ];
     };
 
-    vlan-isolate = {
-      enable = true;
-      interfaces = [ ''"eth0*"'' ];
-      allowDestIPs = [ "192.168.0.4" ];
-      allowFromInterfaces = [ ''"eth0"'' ];
-      allowInterfacePairs = [
-        {
-          from = ''"eth0.1"'';
-          to = ''"eth0.5"'';
-        }
-      ];
-    };
-
     masquerade-outbound = {
       enable = true;
       excludeInterfaces = [
@@ -69,8 +62,20 @@ in
     # eth* prefix; eth1* is the actual WAN uplink.
     # Hairpin NAT: LAN clients reaching the router's public IP hit the same
     # forwards as WAN clients.
+    #
+    # This zone keeps its interface wildcard on purpose: ZONE_LAN_INTERFACES
+    # doubles as the "every eth0-side interface" forward target, which is how
+    # the CoreDNS netns answers DNS for clients on all VLANs. Each VLAN has its
+    # own lower-priority zone below, so VLAN traffic never reaches this chain
+    # for input or forwarding decisions.
     LAN = hairpinPorts // {
       interfaces = [ "eth0" ];
+      forwardTo = [
+        "VLAN1"
+        "VLAN2"
+        "VLAN3"
+        "VLAN5"
+      ];
     };
     WAN = hairpinPorts // {
       interfaces = lib.mkForce [
@@ -90,6 +95,61 @@ in
         ipv6 = "2001:470:e997::2";
       };
     };
+    # Trusted server VLAN. Reachable services on this host are inherited from
+    # the LAN zone so per-service port declarations stay in their own modules;
+    # forwarding is everything except the LAN zone.
+    VLAN1 = {
+      priority = 12;
+      interfaceWildcard = false;
+      interfaces = [ "eth0.1" ];
+      tcpPorts = lib.filterAttrs (_: p: p.type == "local") config.lantian.firewall.zones.LAN.tcpPorts;
+      udpPorts = lib.filterAttrs (_: p: p.type == "local") config.lantian.firewall.zones.LAN.udpPorts;
+      forwardTo = [
+        "WAN"
+        "LTNET"
+        "VLAN2"
+        "VLAN3"
+        "VLAN5"
+      ]
+      ++ dnsZone;
+    };
+    # Isolated devices: no forwarding at all, so nothing reaches the internet
+    # or another VLAN from here. The CoreDNS netns is the only forward target,
+    # which is what makes DHCP clients on this VLAN able to resolve names;
+    # LAN, LTNET and VLAN1 zones may forward in.
+    VLAN2 = {
+      priority = 10;
+      interfaceWildcard = false;
+      interfaces = [ "eth0.2" ];
+      forwardTo = dnsZone;
+    };
+    # WARP devices: the only permitted egress is the usque tunnel, which the
+    # policy routing in networking.nix makes the route for this source range.
+    VLAN3 = {
+      priority = 11;
+      interfaceWildcard = false;
+      interfaces = [ "eth0.3" ];
+      forwardTo = [ "WARP" ] ++ dnsZone;
+    };
+    # IoT devices: internet only. Nothing in this zone's forward chain matches
+    # another eth0* interface, so egress stops here; input is limited to
+    # DHCPv6, ICMP and the ephemeral range.
+    VLAN5 = {
+      priority = 13;
+      interfaceWildcard = false;
+      interfaces = [ "eth0.5" ];
+      forwardTo = [ "WAN" ] ++ dnsZone;
+    };
+    # usque is deliberately not part of the WAN zone on this host, because WAN
+    # is narrowed to the physical uplinks; list the tunnel so inbound traffic
+    # from the WARP side is rejected instead of falling through to the base
+    # chain's accept policy.
+    WARP = {
+      priority = 40;
+      interfaceWildcard = false;
+      interfaces = [ "usque" ];
+    };
+    LTNET.forwardTo = [ "VLAN2" ];
     DN42.enable = false;
     WAN_CN_BLOCKED.enable = false;
   };
@@ -127,6 +187,12 @@ in
       }
     ];
     NAT_POSTROUTING.rules = [
+      # WARP only routes its own tunnel address back to us, so VLAN 3 traffic
+      # has to leave the tunnel with the address nativetun assigned to it.
+      {
+        priority = LT.firewallPriorities.early;
+        text = ''iifname "eth0.3" oifname "usque" masquerade'';
+      }
       # Avoid using ZeroTier as return path
       {
         priority = LT.firewallPriorities.preService;
