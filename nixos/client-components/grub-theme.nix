@@ -6,26 +6,28 @@
   ...
 }:
 let
-  installRandomStarRailGrubTheme = pkgs.writeShellScript "install-random-star-rail-grub-theme" ''
-    # Select random Star Rail Grub theme
-    THEME_PATH=$(ls -1 ${inputs.honkai-railway-grub-theme}/assets/themes | grep "_cn" | sort -R | head -n1)
-    echo "Randomly selected theme $THEME_PATH"
-    if [ -d "/boot/theme" ]; then
-      cp -r \
-        ${inputs.honkai-railway-grub-theme}/assets/themes/$THEME_PATH/* \
-        /boot/theme/
-      cp \
-        ${inputs.honkai-railway-grub-theme}/assets/themes/$THEME_PATH/background.png \
-        /boot/background.png
-      echo "Install complete"
-    else
-      echo "/boot/theme not found, not installing theme"
-    fi
-  '';
+  installRandomStarRailGrubTheme = pkgs.writeShellApplication {
+    name = "install-random-star-rail-grub-theme";
+    runtimeInputs = [ pkgs.coreutils ];
+    text = ''
+      shopt -s nullglob
+      themes=(${inputs.honkai-railway-grub-theme}/assets/themes/*_cn)
+      THEME=$(shuf -n1 -e "''${themes[@]}")
+      THEME_NAME=$(basename "$THEME")
+      echo "Randomly selected theme $THEME_NAME"
+      if [ -d "/boot/theme" ]; then
+        cp -r "$THEME"/. /boot/theme/
+        cp "$THEME/background.png" /boot/background.png
+        echo "Install complete"
+      else
+        echo "/boot/theme not found, not installing theme"
+      fi
+    '';
+  };
 in
 {
   boot.loader.grub.extraInstallCommands = ''
-    ${installRandomStarRailGrubTheme}
+    ${lib.getExe installRandomStarRailGrubTheme}
   '';
 
   honkai-railway-grub-theme = {
@@ -39,7 +41,7 @@ in
     requires = [ "boot.mount" ];
     wantedBy = [ "multi-user.target" ];
     serviceConfig = {
-      ExecStart = "${installRandomStarRailGrubTheme}";
+      ExecStart = lib.getExe installRandomStarRailGrubTheme;
       Type = "oneshot";
     };
   };
