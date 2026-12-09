@@ -90,10 +90,10 @@
   };
   grafana-yesoreyeram-infinity-datasource = {
     pname = "grafana-yesoreyeram-infinity-datasource";
-    version = "4.1.8";
+    version = "4.1.9";
     src = fetchurl {
-      url = "https://github.com/grafana/grafana-infinity-datasource/releases/download/v4.1.8/yesoreyeram-infinity-datasource-4.1.8.zip";
-      sha256 = "sha256-vAz2yfxW+Flufki4fZW6cEXQxhd2po8w1zhjddTQxI4=";
+      url = "https://github.com/grafana/grafana-infinity-datasource/releases/download/v4.1.9/yesoreyeram-infinity-datasource-4.1.9.zip";
+      sha256 = "sha256-Ip/zNTHfY0c0M07xFTp0Zp1ZFFTwozbjH/Vkzww3Gvo=";
     };
   };
   ip-please = {
@@ -185,17 +185,17 @@
   };
   noctalia-community-plugins = {
     pname = "noctalia-community-plugins";
-    version = "679907dd265772148fbbfce54fe46a1052b8b185";
+    version = "7a44938c17e7bfe9c2ada901ed16516ea4f585a1";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/community-plugins.git";
-      rev = "679907dd265772148fbbfce54fe46a1052b8b185";
+      rev = "7a44938c17e7bfe9c2ada901ed16516ea4f585a1";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-6D5cKLJrwd8oAPSRdk3IULjGvxu/mQCwmSxmKH3fNB8=";
+      sha256 = "sha256-JF0tTFsIXNRIu+EDXzDYlfKBKY2ix02C508c5M6zhvo=";
     };
-    date = "2026-12-07";
+    date = "2026-12-09";
   };
   noctalia-official-plugins = {
     pname = "noctalia-official-plugins";

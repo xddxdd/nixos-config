@@ -144,11 +144,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-vAz2yfxW+Flufki4fZW6cEXQxhd2po8w1zhjddTQxI4=",
+            "sha256": "sha256-Ip/zNTHfY0c0M07xFTp0Zp1ZFFTwozbjH/Vkzww3Gvo=",
             "type": "url",
-            "url": "https://github.com/grafana/grafana-infinity-datasource/releases/download/v4.1.8/yesoreyeram-infinity-datasource-4.1.8.zip"
+            "url": "https://github.com/grafana/grafana-infinity-datasource/releases/download/v4.1.9/yesoreyeram-infinity-datasource-4.1.9.zip"
         },
-        "version": "4.1.8"
+        "version": "4.1.9"
     },
     "ip-please": {
         "cargoLock": null,
@@ -297,7 +297,7 @@
     },
     "noctalia-community-plugins": {
         "cargoLock": null,
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "extract": null,
         "name": "noctalia-community-plugins",
         "passthru": null,
@@ -307,13 +307,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "679907dd265772148fbbfce54fe46a1052b8b185",
-            "sha256": "sha256-6D5cKLJrwd8oAPSRdk3IULjGvxu/mQCwmSxmKH3fNB8=",
+            "rev": "7a44938c17e7bfe9c2ada901ed16516ea4f585a1",
+            "sha256": "sha256-JF0tTFsIXNRIu+EDXzDYlfKBKY2ix02C508c5M6zhvo=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/noctalia-dev/community-plugins.git"
         },
-        "version": "679907dd265772148fbbfce54fe46a1052b8b185"
+        "version": "7a44938c17e7bfe9c2ada901ed16516ea4f585a1"
     },
     "noctalia-official-plugins": {
         "cargoLock": null,
