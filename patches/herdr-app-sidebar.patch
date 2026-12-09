@@ -1,0 +1,253 @@
+diff -ruN a/sheet-side/agents.js b/sheet-side/agents.js
+--- a/sheet-side/agents.js
++++ b/sheet-side/agents.js
+@@ -1,6 +1,6 @@
+ import { div, image, svg } from "gpui-kit";
+ import { h_flex } from "gpui-base";
+-import { agents, terminals, panes, focused, spaces, hc, run, shared, setAgentOrder, window, layoutOptions } from "herdr";
++import { agents, terminals, panes, focused, spaces, hc, run, shared, setAgentOrder, window } from "herdr";
+ 
+ const rank = { blocked: 4, done: 3, working: 2, idle: 1 };
+ const urgency = status => rank[status] ?? 0;
+@@ -67,21 +67,10 @@
+   return status === "done" ? slot.child(dot.bg(t.done)) : slot;
+ }
+ 
+-// Agent address -> helpers folded (true) or shown (false), as the person last chose. Read fresh
+-// each time: several copies of this mod share the store, and none may write over another's click.
+-function helperChoices() {
+-  try {
+-    const value = JSON.parse(localStorage.getItem("helpers.folded") ?? "{}");
+-    return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+-  } catch { return {}; }
+-}
+-const saveHelperChoices = choices => localStorage.setItem("helpers.folded", JSON.stringify(choices));
+-
++// Every agent and its helpers, always shown: this copy folds nothing.
+ export class AgentList {
+   constructor(cx, persist) {
+     this.persist = persist;
+-    this.idleOpen = localStorage.getItem("idle.open") === "true";
+-    this.folded = new Set();
+     this.pendingPins = new Map();
+     this.writingPins = new Set();
+     this.restoringPins = new Set();
+@@ -175,27 +164,15 @@
+         delete this.changed[address];
+       }
+     }
+-    // A fold outlives its agent only as long as the agent's age record does.
+-    if (this.persist) {
+-      const choices = helperChoices();
+-      const stale = Object.keys(choices).filter(a => !addresses.has(a) && !(a in this.changed));
+-      if (stale.length) { for (const a of stale) delete choices[a]; saveHelperChoices(choices); }
+-    }
+     if (this.persist) localStorage.setItem("agents.changed", JSON.stringify(this.changed));
+   }
+ 
+-  row(t, a, { label, detail }, members, now, byPriority, folded, forced) {
+-    const toggle = (_e, cx) => {
+-      cx.stop_propagation();
+-      saveHelperChoices({ ...helperChoices(), [a.address]: !folded });
+-      cx.notify();
+-    };
++  row(t, a, { label, detail }, now, byPriority) {
+     const duration = age(now - this.changed[a.address].at);
+     const machine = a.address.includes("/") ? a.address.split("/")[0] : null;
+     const pic = appIcon(a.program, 15, t);
+     const full = byPriority || a.pinned;
+     const title = full ? a.space_name || label : detail ?? (/^\d+$/.test(label) ? a.program?.name || label : label);
+-    const helperStatus = members.reduce((top, kid) => urgency(kid.status) > urgency(top) ? kid.status : top, null);
+     return h_flex().id(`agent-${a.address}`).h(30).px(8).gap(7).rounded(7).flex_none().items_center()
+       .when(a.focused, el => el.bg(t.selected))
+       .hover(s => s.bg(t.hover)).cursor_pointer()
+@@ -206,19 +183,11 @@
+         cx.notify();
+       })
+       .on_click(() => run("pane.focus", { pane: a.pane }))
+-      .when(Boolean(pic), el => el.child(div().id(`agent-icon-${a.address}`).flex_none().child(pic)
+-        .when(members.length > 0 && !forced, icon => icon.on_click(toggle))))
++      .when(Boolean(pic), el => el.child(div().id(`agent-icon-${a.address}`).flex_none().child(pic)))
+       .child(h_flex().flex_1().min_w(0).items_center().gap(5)
+         .child(div().min_w(0).max_w(full && detail ? 112 : 200).truncate().text_color(a.status === "idle" && !a.focused ? t.muted : t.foreground).child(title))
+         .when(full && Boolean(detail), el => el.child(div().flex_1().min_w(0).truncate().text_color(t.dim).child(`· ${detail}`))))
+       .when(Boolean(machine), el => el.child(div().text_size(10).text_color(t.dim).child(machine)))
+-      .when(members.length > 0, el => el.child(h_flex().id(`helper-fold-${a.address}`).gap(2).flex_none().items_center()
+-        .text_size(11.5).text_color(folded ? t[helperStatus] ?? t.dim : t.dim)
+-        .when(!forced, btn => btn.h(18).px(3).rounded(4).cursor_pointer()
+-          .hover(s => s.bg(t.hover).text_color(t.foreground))
+-          .on_click(toggle).tooltip(folded ? "Show helpers" : "Hide helpers"))
+-        .child(svg(`mods/workspace-chrome/chevron-${folded ? "right" : "down"}.svg`).size(11))
+-        .when(folded, btn => btn.child(String(members.length)))))
+       .when(this.hovered === a.address, el => el.child(
+         div().id(`pin-${a.address}`).p(2).rounded(4).flex_none().text_color(t.dim).cursor_pointer()
+           .hover(s => s.bg(t.hover).text_color(t.foreground))
+@@ -307,32 +276,14 @@
+     }
+     return groups.flatMap(({ id, label, members, state }) => {
+       const idle = state === "idle";
+-      const open = idle ? this.idleOpen : !this.folded.has(id);
+-      const top = members.reduce((top, { agent }) => urgency(agent.status) > urgency(top) ? agent.status : top, null);
+       const header = h_flex().id(`agent-section-${id}`).mt(4).h(26).px(8).gap(7).flex_none().items_center().text_size(11.5)
+         .text_color(idle ? t.muted : t[state] ?? t.dim).child(div().font_medium().truncate().child(label))
+-        .when(byPriority || !open, el => el.child(div().text_color(t.dim).child(String(members.length))))
+-        .rounded(7).hover(s => s.bg(t.hover)).cursor_pointer()
+-        .on_click((_e, cx) => {
+-          if (idle) {
+-            this.idleOpen = !open;
+-            if (this.persist) localStorage.setItem("idle.open", String(this.idleOpen));
+-          } else if (open) this.folded.add(id);
+-          else this.folded.delete(id);
+-          cx.notify();
+-        })
+-        .child(div().flex_1())
+-        .when(!open && !byPriority && top && top !== "idle", el => el.child(mark(t, top, true)))
+-        .when(!open || idle, el => el.child(svg(`mods/workspace-chrome/chevron-${open ? "down" : "right"}.svg`).size(13).text_color(t.dim)));
+-      const choices = helperChoices();
+-      return [header, ...(open ? members.flatMap(({ agent: a }) => {
++        .when(byPriority, el => el.child(div().text_color(t.dim).child(String(members.length))));
++      return [header, ...members.flatMap(({ agent: a }) => {
+         const kids = helpers.get(a.address);
+-        const forced = kids.some(k => k.status === "blocked");
+-        // Until the person chooses, the layout's option decides; a helper that needs you always shows.
+-        const folded = (choices[a.address] ?? layoutOptions().helpers === "folded") && !forced;
+-        return [this.row(t, a, titles.get(a.address), kids, now, byPriority, folded, forced),
+-          ...(folded ? [] : kids.map(k => this.subRow(t, a.address, k, shown, listed, byPriority)))];
+-      }) : [])];
++        return [this.row(t, a, titles.get(a.address), now, byPriority),
++          ...kids.map(k => this.subRow(t, a.address, k, shown, listed, byPriority))];
++      })];
+     });
+   }
+ }
+diff -ruN a/sheet-side/main.js b/sheet-side/main.js
+--- a/sheet-side/main.js
++++ b/sheet-side/main.js
+@@ -26,6 +26,13 @@
+       .on_mouse_down("left", (_e, cx) => cx.stop_propagation()).on_click(action).child(icon(glyph, 15));
+   }
+ 
++  project(t, id, label, folder) {
++    return h_flex().id(id).h(24).flex_1().min_w(0).px(6).items_center().justify_center().rounded(6)
++      .bg(t.hover).text_size(11.5).text_color(t.muted).hover(s => s.bg(t.selected).text_color(t.foreground))
++      .cursor_pointer().tooltip(folder).on_click(() => this.spaces.open(folder))
++      .child(div().min_w(0).truncate().child(label));
++  }
++
+   search(t, mac, width) {
+     const hint = formatShortcut(keys().find(k => k.section === "global" && k.action === "app.palette")?.keys, mac);
+     return h_flex().id("sheet-search").h(28).flex_1().min_w(0).items_center().px(9).gap(8).rounded(7)
+@@ -71,7 +78,7 @@
+   footer(t, narrow) {
+     const machine = spaces().find(s => s.active)?.machine ?? null;
+     const label = machine ?? "This computer";
+-    const openMachines = () => openOverlay({ mod: "sheet-side", kind: "popup", width: 220, height: 320,
++    const openMachines = () => openOverlay({ mod: "sheet-side-custom", kind: "popup", width: 220, height: 320,
+       props: { menu: "machines" } });
+     const settings = this.button(t, "sheet-settings", "settings", "Settings", () => run("app.settings"))
+       .relative().when(Boolean(updates().app.ready), el => el.child(div().absolute().top(3).right(3).size(5).rounded_full().bg(t.accent)));
+@@ -117,6 +124,9 @@
+       .child(this.heading(t, narrow ? "" : "Spaces").mt(1).mx(narrow ? 0 : 8)
+         .when(narrow, el => el.justify_center().px(0))
+         .child(this.button(t, "sheet-new-space", "plus", "New space", () => run("space.new"))))
++      .when(!narrow, el => el.child(h_flex().flex_none().px(8).pb(4).gap(6)
++        .child(this.project(t, "sheet-open-nixos-config", "nixos-config", "/home/lantian/Projects/nixos-config"))
++        .child(this.project(t, "sheet-open-nur-packages", "nur-packages", "/home/lantian/Projects/nur-packages"))))
+       .child(v_flex().id("sheet-spaces").flex_1().min_h(0).px(narrow ? 0 : 8)
+         .overflow_y_scrollbar().mode("hover").track_scroll(this.scroll)
+         .on_size_change((_size, cx) => {
+diff -ruN a/sheet-side/spaces.js b/sheet-side/spaces.js
+--- a/sheet-side/spaces.js
++++ b/sheet-side/spaces.js
+@@ -128,7 +128,6 @@
+       if (!this.reconnecting || typeof this.reconnecting !== "object" || Array.isArray(this.reconnecting)) this.reconnecting = {};
+       for (const state of Object.values(this.reconnecting)) state.busy = false;
+     } catch { this.reconnecting = {}; }
+-    try { this.folded = new Set(JSON.parse(localStorage.getItem("machines.folded") ?? "[]")); } catch { this.folded = new Set(); }
+     if (checking()) return;
+     this.refreshMachines(cx);
+     cx.timer.every(15000, cx => { if (window()?.visible) this.refreshMachines(cx); });
+@@ -189,7 +188,7 @@
+     const active = window()?.active;
+     for (const [key, machine] of placeByKey) {
+       if (returned.has(machine)) due.add(key);
+-      if (active && (this.git[key] || this.unsure.has(key)) && !this.folded.has(machine)
++      if (active && (this.git[key] || this.unsure.has(key))
+         && now - (this.checked[key] ?? 0) > FALLBACK) due.add(key);
+     }
+     return due;
+@@ -257,8 +256,6 @@
+         if (machine.session) args.push("--session", machine.session);
+         if (machine.temporary) args.push("--temp");
+         await ask(args);
+-        this.folded.delete(name);
+-        this.save("machines.folded", [...this.folded]);
+         delete this.reconnecting[name];
+       } catch (e) {
+         state.error = String(e.message ?? e);
+@@ -350,7 +347,15 @@
+   }
+ 
+   menu(w) {
+-    openOverlay({ mod: "sheet-side", kind: "popup", width: 216, height: 260, props: { menu: "space", space: w.id } });
++    openOverlay({ mod: "sheet-side-custom", kind: "popup", width: 216, height: 260, props: { menu: "space", space: w.id } });
++  }
++
++  // A project button: the space already open at that folder, else a new one there.
++  open(folder) {
++    const ps = panes();
++    const hit = spaces().find((s) => place(s, ps) === folder);
++    if (hit) run("space.select", { id: hit.id });
++    else run("space.new", { folder });
+   }
+ 
+   orderingDue(now, ms) {
+@@ -439,18 +444,12 @@
+       const connected = !m || machine?.state === "connected";
+       const rebuilt = this.rebuilt(machine) || !!repair;
+       const login = machine?.state === "needs_login" ? `hc machine login ${m}` : null;
+-      const folded = this.folded.has(m);
+       const icon = svg(`mods/workspace-chrome/${m ? "server" : "monitor"}.svg`).size(13).flex_none();
+       const badge = div().absolute().right(-3).bottom(-2).size(6).rounded(3).border_1().border_color(t.chrome).bg(connected ? t.ansi2 : t.dim);
+       const head = h_flex().id(`machine-${m ?? "local"}`).h(26).flex_none().px(collapsed ? 0 : 8).gap(7).items_center().text_size(11).text_color(t.dim)
+         .when(collapsed, el => el.mt(4).w(RAIL_CELL).justify_center().rounded(6).tooltip(login ? `${m} needs a login: run ${login}. Click for Copy.` : m ? `${m} · ${connected ? "connected" : (machine?.state ?? "asleep").replace(/_/g, " ")}` : "This computer"))
+-        .cursor_pointer().hover(s => s.bg(t.hover))
+-        .on_click((_e, cx) => {
+-          if (collapsed && login) { run("app.settings", { section: "machines" }); return; }
+-          folded ? this.folded.delete(m) : this.folded.add(m);
+-          this.save("machines.folded", [...this.folded]);
+-          cx.notify();
+-        })
++        .when(collapsed && Boolean(login), el => el.cursor_pointer().hover(s => s.bg(t.hover))
++          .on_click(() => run("app.settings", { section: "machines" })))
+         .when(machine?.keeps_running_after_logout === false, el => el.child(div().id(`machine-logout-${m}`)
+           .flex_none().text_color(t.blocked).tooltip("Agents stop when you disconnect. Click for the fix.")
+           .on_click((_e, cx) => { cx.stop_propagation(); openOverlay({ mod: "machine-add", kind: "dialog", width: 560 }); }).child("⚠")))
+@@ -467,15 +466,7 @@
+               .child(repair?.busy ? "Connecting…" : "Connect"))))
+           .when(connected, el => el.child(div().id(`machine-add-${m ?? "local"}`).flex_none().px(4).rounded(4).hover(s => s.bg(t.hover).text_color(t.foreground))
+             .on_click((_e, cx) => { cx.stop_propagation(); run("space.new", { machine: m ?? "" }); }).child("+")))
+-          .child(div().size(6).rounded(3).flex_none().bg(connected ? t.ansi2 : t.dim))
+-          .child(svg(`mods/workspace-chrome/chevron-${folded ? "right" : "down"}.svg`).size(11).flex_none()));
+-      const empty = h_flex().id(`machine-new-${m ?? "local"}`).h(28).flex_none().px(collapsed ? 0 : 8).gap(7).items_center().rounded(7)
+-        .text_size(12).text_color(t.dim).hover(s => s.bg(t.hover).text_color(t.foreground))
+-        .on_click(() => run("space.new", { machine: m ?? "" }))
+-        .when(collapsed, el => el.w(RAIL_CELL).rounded(6).justify_center().tooltip(`New space on ${m ?? "this computer"}`)
+-          .child(h_flex().size(18).rounded(5).border_1().border_color(t.dim).items_center().justify_center()
+-            .child(svg("mods/workspace-chrome/plus.svg").size(10))))
+-        .when(!collapsed, el => el.child(svg("mods/workspace-chrome/plus.svg").size(12)).child("New space there"));
++          .child(div().size(6).rounded(3).flex_none().bg(connected ? t.ansi2 : t.dim)));
+       if (!collapsed && rebuilt) { before += 1; return [head]; }
+       const cell = collapsed ? railCell : (el) => el;
+       const guidance = !collapsed && login ? [v_flex().px(8).pb(6).gap(3).flex_none()
+@@ -486,8 +477,8 @@
+             .text_size(11).text_color(t.foreground).bg(t.raised).cursor_pointer().hover(s => s.bg(t.hover))
+             .on_click((_e, cx) => { cx.stop_propagation(); cx.write_to_clipboard(login); this.copiedLogin = login; cx.notify(); })
+             .child(this.copiedLogin === login ? "Copied" : "Copy")))] : [];
+-      const items = [cell(head), ...guidance, ...(folded ? [] : mine.length ? mine.map(draw) : [loading(m) ? loadingRow(m) : cell(empty)])];
+-      const first = folded ? -1 : mine.findIndex(r => r.w.active);
++      const items = [cell(head), ...guidance, ...(mine.length ? mine.map(draw) : loading(m) ? [loadingRow(m)] : [])];
++      const first = mine.findIndex(r => r.w.active);
+       if (first >= 0) this.activeAt = before + 1 + guidance.length + first;
+       before += items.length;
+       return items;

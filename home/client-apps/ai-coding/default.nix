@@ -6,6 +6,7 @@
 }:
 {
   imports = [
+    ./herdr.nix
     ./skills.nix
     ./pi.nix
     ./pi-extensions.nix
@@ -23,11 +24,5 @@
   # list.
   home.packages = [
     pkgs.llm-agents.dsh
-    pkgs.llm-agents.herdr-app
   ];
-
-  programs.herdr = {
-    enable = true;
-    package = pkgs.llm-agents.herdr;
-  };
 }
