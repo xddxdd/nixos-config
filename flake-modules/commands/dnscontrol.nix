@@ -9,7 +9,7 @@ let
   secret = import ../../helpers/fn/secret.nix { inherit pkgs lib inputs; };
   dnscontrol = pkgs.buildGo127Module rec {
     inherit (sources.dnscontrol-xddxdd) pname version src;
-    vendorHash = "sha256-cLQEs8i4exayFFBjmvuzpnTzYcKoiqsm382/JUmdVeY=";
+    vendorHash = "sha256-j+wQsu5bSvm8oe9rIYyIV4hwfwTw4zkT0CypBM00d/s=";
 
     ldflags = [
       "-s"
