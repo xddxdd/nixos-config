@@ -42,7 +42,9 @@ in
     auto_update = false;
     allow_home_project = true;
     historian.pi.model = "cliproxyapi/lantian/coding-fast";
+    historian.pi.fallback_models = [ "ollama-cloud/deepseek-v4.1-flash:1017" ];
     dreamer.pi.model = "cliproxyapi/lantian/coding-fast";
+    dreamer.pi.fallback_models = [ "ollama-cloud/deepseek-v4.1-flash:1017" ];
     sidekick.model = "cliproxyapi/lantian/coding-fast";
     embedding = {
       provider = "openai-compatible";
