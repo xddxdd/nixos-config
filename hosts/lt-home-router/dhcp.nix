@@ -47,11 +47,53 @@ in
       renew-timer = 3600 * 3;
       valid-lifetime = 3600 * 12;
 
+      # netboot.xyz ships one image per firmware architecture, selected by the
+      # client architecture in option 93. Each class sets both the BOOTP file
+      # field and option 67 because firmware differs in which one it reads; the
+      # TFTP server address stays per subnet through next-server. Architectures
+      # without a netboot.xyz image (32-bit x86 UEFI, ARM32) get no boot file.
+      client-classes = [
+        {
+          name = "pxe-bios";
+          test = "option[93].hex == 0x0000";
+          boot-file-name = "netboot.xyz.kpxe";
+          option-data = [
+            {
+              name = "boot-file-name";
+              data = "netboot.xyz.kpxe";
+            }
+          ];
+        }
+        {
+          name = "pxe-uefi-x86";
+          test = "option[93].hex == 0x0006 or option[93].hex == 0x0007 or option[93].hex == 0x0009";
+          boot-file-name = "netboot.xyz.efi";
+          option-data = [
+            {
+              name = "boot-file-name";
+              data = "netboot.xyz.efi";
+            }
+          ];
+        }
+        {
+          name = "pxe-uefi-arm64";
+          test = "option[93].hex == 0x000b";
+          boot-file-name = "netboot.xyz-arm64.efi";
+          option-data = [
+            {
+              name = "boot-file-name";
+              data = "netboot.xyz-arm64.efi";
+            }
+          ];
+        }
+      ];
+
       subnet4 = [
         {
           id = 1;
           subnet = "192.168.0.0/24";
           interface = "eth0";
+          next-server = "192.168.0.1";
           pools = [
             { pool = "192.168.0.100 - 192.168.0.249"; }
           ];
@@ -75,6 +117,7 @@ in
           id = 2;
           subnet = "192.168.1.0/24";
           interface = "eth0";
+          next-server = "192.168.1.1";
           pools = [
             { pool = "192.168.1.100 - 192.168.1.249"; }
           ];
@@ -97,6 +140,7 @@ in
           id = 3;
           subnet = "192.168.5.0/24";
           interface = "eth0";
+          next-server = "192.168.5.1";
           pools = [
             { pool = "192.168.5.100 - 192.168.5.249"; }
           ];
@@ -120,6 +164,7 @@ in
           id = 4;
           subnet = "192.168.2.0/24";
           interface = "eth0";
+          next-server = "192.168.2.1";
           pools = [
             { pool = "192.168.2.100 - 192.168.2.249"; }
           ];
@@ -142,6 +187,7 @@ in
           id = 5;
           subnet = "192.168.3.0/24";
           interface = "eth0";
+          next-server = "192.168.3.1";
           pools = [
             { pool = "192.168.3.100 - 192.168.3.249"; }
           ];
@@ -186,6 +232,19 @@ in
       renew-timer = 3600 * 3;
       valid-lifetime = 3600 * 12;
 
+      # UEFI firmware reports its architecture in option 61 (RFC 5970). Subnet
+      # option data outranks class option data, so the per-subnet bootfile-url
+      # entries are class-tagged below instead of declaring the value here.
+      client-classes = [
+        {
+          name = "pxe-uefi-arm64";
+          test = "option[61].hex == 0x000b";
+        }
+      ];
+
+      # IPv6 PXE has no siaddr equivalent: RFC 5970 ships the boot file as a
+      # URL, and firmware does not always list it in the option request list,
+      # so each subnet sends it unconditionally.
       subnet6 = [
         {
           id = 1;
@@ -202,6 +261,17 @@ in
             {
               name = "sntp-servers";
               data = "2001:470:e997::1";
+            }
+            {
+              name = "bootfile-url";
+              data = "tftp://[2001:470:e997::1]/netboot.xyz-arm64.efi";
+              always-send = true;
+              client-classes = [ "pxe-uefi-arm64" ];
+            }
+            {
+              name = "bootfile-url";
+              data = "tftp://[2001:470:e997::1]/netboot.xyz.efi";
+              always-send = true;
             }
           ];
         }
@@ -221,6 +291,17 @@ in
               name = "sntp-servers";
               data = "2001:470:e997:1::1";
             }
+            {
+              name = "bootfile-url";
+              data = "tftp://[2001:470:e997:1::1]/netboot.xyz-arm64.efi";
+              always-send = true;
+              client-classes = [ "pxe-uefi-arm64" ];
+            }
+            {
+              name = "bootfile-url";
+              data = "tftp://[2001:470:e997:1::1]/netboot.xyz.efi";
+              always-send = true;
+            }
           ];
         }
         {
@@ -238,6 +319,17 @@ in
             {
               name = "sntp-servers";
               data = "2001:470:e997:5::1";
+            }
+            {
+              name = "bootfile-url";
+              data = "tftp://[2001:470:e997:5::1]/netboot.xyz-arm64.efi";
+              always-send = true;
+              client-classes = [ "pxe-uefi-arm64" ];
+            }
+            {
+              name = "bootfile-url";
+              data = "tftp://[2001:470:e997:5::1]/netboot.xyz.efi";
+              always-send = true;
             }
           ];
         }
@@ -257,6 +349,17 @@ in
               name = "sntp-servers";
               data = "2001:470:e997:2::1";
             }
+            {
+              name = "bootfile-url";
+              data = "tftp://[2001:470:e997:2::1]/netboot.xyz-arm64.efi";
+              always-send = true;
+              client-classes = [ "pxe-uefi-arm64" ];
+            }
+            {
+              name = "bootfile-url";
+              data = "tftp://[2001:470:e997:2::1]/netboot.xyz.efi";
+              always-send = true;
+            }
           ];
         }
         {
@@ -274,6 +377,17 @@ in
             {
               name = "sntp-servers";
               data = "2001:470:e997:3::1";
+            }
+            {
+              name = "bootfile-url";
+              data = "tftp://[2001:470:e997:3::1]/netboot.xyz-arm64.efi";
+              always-send = true;
+              client-classes = [ "pxe-uefi-arm64" ];
+            }
+            {
+              name = "bootfile-url";
+              data = "tftp://[2001:470:e997:3::1]/netboot.xyz.efi";
+              always-send = true;
             }
           ];
         }

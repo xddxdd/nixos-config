@@ -7,6 +7,7 @@ rec {
     DNS = 53; # CoreDNS public serving port
     DNSLocal = 54; # CoreDNS local-only service port
     DHCP.Client = 68;
+    TFTP = 69;
     Gopher = 70;
     Rpcbind = 111;
     HTTP = 80;
