@@ -184,6 +184,21 @@
         "type": "github"
       }
     },
+    "crane": {
+      "locked": {
+        "lastModified": 1796168165,
+        "narHash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "5b11710bb76ad7a97764dc630775a89d34d8c019",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "crychic": {
       "inputs": {
         "flake-parts": [
@@ -422,6 +437,23 @@
         "type": "github"
       }
     },
+    "iets-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796246997,
+        "narHash": "sha256-Ha54qPd8zLns/VhqLHMZS7rPCakrY2WVQKuJm/VfvpA=",
+        "owner": "numtide",
+        "repo": "iets",
+        "rev": "264a6e8b331e17d9bf69401033c827df45305751",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "ref": "v0.3.0",
+        "repo": "iets",
+        "type": "github"
+      }
+    },
     "import-tree": {
       "locked": {
         "lastModified": 1763762820,
@@ -525,6 +557,29 @@
       "original": {
         "owner": "xddxdd",
         "repo": "mcp-libvirt-vm-use",
+        "type": "github"
+      }
+    },
+    "niets": {
+      "inputs": {
+        "crane": "crane",
+        "iets-src": "iets-src",
+        "nix-src": "nix-src",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796464857,
+        "narHash": "sha256-93O7G/Cpngfe70KuuhpBDLQgfvd4wfu7XKp6KUv7STQ=",
+        "owner": "Aleksanaa",
+        "repo": "niets",
+        "rev": "db4e310da30bcd6d8ca119ae91c020a8412a2138",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Aleksanaa",
+        "repo": "niets",
         "type": "github"
       }
     },
@@ -670,6 +725,23 @@
       "original": {
         "owner": "xddxdd",
         "repo": "nix-math",
+        "type": "github"
+      }
+    },
+    "nix-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795040766,
+        "narHash": "sha256-dAZ9r19Uly7v21BFV4oZvHo3cLCXIRlkDCzVhQJ+M+A=",
+        "owner": "NixOS",
+        "repo": "nix",
+        "rev": "88907193c54fcd5184cf59d14b693188e2875168",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "2.36.0",
+        "repo": "nix",
         "type": "github"
       }
     },
@@ -1041,6 +1113,7 @@
         "luciole": "luciole",
         "markdown-apa7th-docx": "markdown-apa7th-docx",
         "mcp-libvirt-vm-use": "mcp-libvirt-vm-use",
+        "niets": "niets",
         "nix-alien": "nix-alien",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nix-gaming": "nix-gaming",
