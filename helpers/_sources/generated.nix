@@ -52,11 +52,11 @@
   };
   dn42-certificate-authority-client = {
     pname = "dn42-certificate-authority-client";
-    version = "2.0.0";
+    version = "2.1.0";
     src = fetchurl {
-      url = "https://dn42.g-load.eu/about/certificate-authority/client.sh?ver=2.0.0";
+      url = "https://dn42.g-load.eu/about/certificate-authority/client.sh?ver=2.1.0";
       name = "client.sh";
-      sha256 = "sha256-Gbg5nCeqVlCIBzZGeiCZ2uJFMupq2eO0hzliSm9aF4k=";
+      sha256 = "sha256-neoyFveVs94eK7AbySPLmNd4yQPZM4U9Tpm6o8zpv2w=";
     };
   };
   dn42-peerfinder-client = {
