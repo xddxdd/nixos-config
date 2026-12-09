@@ -10,7 +10,7 @@
       # keep-sorted start
       "discord --start-minimized"
       "materialgram -autostart"
-      "nheko"
+      "sable"
       "steam -silent"
       "thunderbird"
       "zapzap"

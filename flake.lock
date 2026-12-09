@@ -184,6 +184,32 @@
         "type": "github"
       }
     },
+    "crychic": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796794229,
+        "narHash": "sha256-N+01BjysbZHObsN+1DH8kFL2P1gIzmrKac5QO3b0Nxo=",
+        "owner": "crychic-dev",
+        "repo": "crychic",
+        "rev": "36dccefd34f2c55439ed80fcecbd0d17e92c8cca",
+        "type": "github"
+      },
+      "original": {
+        "owner": "crychic-dev",
+        "repo": "crychic",
+        "type": "github"
+      }
+    },
     "devshell": {
       "inputs": {
         "nixpkgs": [
@@ -1003,6 +1029,7 @@
         "chinese-fonts-overlay": "chinese-fonts-overlay",
         "colmena": "colmena",
         "country-ip-blocks": "country-ip-blocks",
+        "crychic": "crychic",
         "flake-compat": "flake-compat",
         "flake-parts": "flake-parts",
         "flake-utils": "flake-utils",
@@ -1032,6 +1059,7 @@
         "preservation": "preservation",
         "proxmox-nixos": "proxmox-nixos",
         "rust-overlay": "rust-overlay",
+        "sable-next": "sable-next",
         "secrets": "secrets",
         "sops-nix": "sops-nix",
         "srvos": "srvos",
@@ -1059,6 +1087,26 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "type": "github"
+      }
+    },
+    "sable-next": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796691632,
+        "narHash": "sha256-1l3LfzJZQBCrjerfJfNd8uPyQQ0JGQQ+8+xDyZDXuGg=",
+        "ref": "refs/heads/main",
+        "rev": "be93339a5d88f126806b4bbcec5395527462c3fd",
+        "revCount": 9307,
+        "type": "git",
+        "url": "https://git.sable.moe/SableClient/Sable-next"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.sable.moe/SableClient/Sable-next"
       }
     },
     "secrets": {
