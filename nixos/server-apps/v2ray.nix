@@ -7,6 +7,8 @@
   ...
 }:
 let
+  cfg = config.lantian.v2ray;
+
   dnsIp = config.lantian.netns.coredns-client.ipv4 or config.lantian.netns.powerdns-recursor.ipv4;
 
   v2rayConf = {
@@ -37,7 +39,7 @@ let
           network = "xhttp";
           xhttpSettings = {
             mode = "stream-up";
-            path = "/ray";
+            path = "/lumine";
           };
         };
       }
@@ -116,50 +118,64 @@ let
     loadCredential = true;
   } v2rayConf "/run/v2ray/config.json";
 in
-lib.mkIf (LT.this.hasTag LT.tags.cn-accel) {
-  sops.secrets.v2ray-key.sopsFile = LT.secret "common/v2ray.yaml";
-
-  systemd.services.v2ray = {
-    description = "v2ray Daemon";
-    after = [ "network.target" ];
-    wantedBy = [ "multi-user.target" ];
-    environment =
-      let
-        assets = pkgs.symlinkJoin {
-          name = "v2ray-assets";
-          paths = with pkgs; [
-            v2ray-geoip
-            v2ray-domain-list-community
-          ];
-        };
-      in
-      {
-        V2RAY_LOCATION_ASSET = "${assets}/share/v2ray";
-        XRAY_LOCATION_ASSET = "${assets}/share/v2ray";
-      };
-    script = ''
-      ${lib.getExe' pkgs.coreutils "rm"} -f /run/v2ray/v2ray.sock
-
-      ${jqSecrets.script}
-
-      exec ${lib.getExe pkgs.xray} -config /run/v2ray/config.json
-    '';
-    serviceConfig = {
-      LoadCredential = jqSecrets.credentials;
-      User = "nginx";
-      Group = "nginx";
-      RuntimeDirectory = "v2ray";
-      Restart = "always";
-      RestartSec = 5;
-      # Secret is owned by the nginx user; user namespace would unmap that uid
-      PrivateUsers = false;
-      # RuntimeDirectory is mounted from the host into this confined unit's
-      # namespace, so the unix socket stays reachable by nginx at /run/v2ray
+{
+  options.lantian.v2ray = {
+    enable = lib.mkOption {
+      type = lib.types.bool;
+      default = LT.this.hasTag LT.tags.cn-accel;
+      description = ''
+        Run the V2Ray (Xray) server. The configuration is identical on every
+        host; cn-accel nodes run it as one of their acceleration entry points,
+        other hosts opt in explicitly.
+      '';
     };
   };
-  lantian.harden.v2ray.enable = true;
 
-  lantian.firewall.zones = {
-    LTNET.tcpPorts."${LT.portStr.V2Ray.SocksClient}".type = "local";
+  config = lib.mkIf cfg.enable {
+    sops.secrets.v2ray-key.sopsFile = LT.secret "common/v2ray.yaml";
+
+    systemd.services.v2ray = {
+      description = "v2ray Daemon";
+      after = [ "network.target" ];
+      wantedBy = [ "multi-user.target" ];
+      environment =
+        let
+          assets = pkgs.symlinkJoin {
+            name = "v2ray-assets";
+            paths = with pkgs; [
+              v2ray-geoip
+              v2ray-domain-list-community
+            ];
+          };
+        in
+        {
+          V2RAY_LOCATION_ASSET = "${assets}/share/v2ray";
+          XRAY_LOCATION_ASSET = "${assets}/share/v2ray";
+        };
+      script = ''
+        ${lib.getExe' pkgs.coreutils "rm"} -f /run/v2ray/v2ray.sock
+
+        ${jqSecrets.script}
+
+        exec ${lib.getExe pkgs.xray} -config /run/v2ray/config.json
+      '';
+      serviceConfig = {
+        LoadCredential = jqSecrets.credentials;
+        User = "nginx";
+        Group = "nginx";
+        RuntimeDirectory = "v2ray";
+        Restart = "always";
+        RestartSec = 5;
+        # Secret is owned by the nginx user; user namespace would unmap that uid
+        PrivateUsers = false;
+        # RuntimeDirectory is mounted from the host into this confined unit's
+        # namespace, so the unix socket stays reachable by nginx at /run/v2ray
+      };
+    };
+    lantian.harden.v2ray.enable = true;
+
+    lantian.firewall.zones = {
+      LTNET.tcpPorts."${LT.portStr.V2Ray.SocksClient}".type = "local";
+    };
   };
 }

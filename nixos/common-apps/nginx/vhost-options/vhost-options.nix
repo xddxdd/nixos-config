@@ -61,15 +61,17 @@ let
             access_log off;
             stub_status on;
           '';
-
-          "/ray" = {
+        }
+        // lib.optionalAttrs (osConfig.lantian.v2ray.enable or false) {
+          "/lumine" = {
             grpcPass = "unix:/run/v2ray/v2ray.sock";
             proxyNoTimeout = true;
             extraConfig = ''
               access_log off;
             '';
           };
-
+        }
+        // {
           "/oauth2/" = {
             proxyPass = "http://unix:/run/oauth2-proxy/oauth2-proxy.sock";
             extraConfig = ''

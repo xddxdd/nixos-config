@@ -50,6 +50,10 @@
     ../../nixos/optional-cron-jobs/dn42-certificate.nix
   ];
 
+  # Same V2Ray server as the cn-accel nodes; this host is deliberately not in
+  # the greater-China acceleration pool.
+  lantian.v2ray.enable = true;
+
   systemd.network.networks.eth1 = {
     address = [ "23.94.65.218/30" ];
     gateway = [ "23.94.65.217" ];

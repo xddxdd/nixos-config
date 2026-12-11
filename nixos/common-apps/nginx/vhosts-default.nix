@@ -1,6 +1,7 @@
 {
   lib,
   LT,
+  config,
   ...
 }:
 let
@@ -42,6 +43,17 @@ in
         "/".return = "444";
         "/generate_204".return = "204";
         "/metrics".extraConfig = prometheusConf;
+      }
+      // lib.optionalAttrs (config.lantian.v2ray.enable or false) {
+        # Same V2Ray entry point as the regular vhosts, so clients that reach
+        # this host by an unknown SNI can still use the proxy.
+        "/lumine" = {
+          grpcPass = "unix:/run/v2ray/v2ray.sock";
+          proxyNoTimeout = true;
+          extraConfig = ''
+            access_log off;
+          '';
+        };
       };
 
       enableCommonLocationOptions = false;
