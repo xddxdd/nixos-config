@@ -64,12 +64,10 @@
       update_user_directory_from_worker = "user_directory_updater";
       stream_writers.events = [ "events_persister" ];
 
-      ip_range_blacklist = LT.constants.reserved.IPv4 ++ LT.constants.reserved.IPv6;
-      ip_range_whitelist =
-        LT.constants.dn42.IPv4
-        ++ LT.constants.dn42.IPv6
-        ++ LT.constants.neonetwork.IPv4
-        ++ LT.constants.neonetwork.IPv6;
+      # Outbound requests (federation, identity, push) and URL previews must
+      # never reach reserved addresses, including dn42 and neonetwork, so no
+      # ip_range_whitelist exceptions.
+      ip_range_blacklist = LT.constants.reservedFull.IPv4 ++ LT.constants.reservedFull.IPv6;
       admin_contact = "lantian@lantian.pub";
 
       forgotten_room_retention_period = "7d";
@@ -88,12 +86,7 @@
       max_upload_size = "500M";
       dynamic_thumbnails = true;
       url_preview_enabled = true;
-      url_preview_ip_range_blacklist = LT.constants.reserved.IPv4 ++ LT.constants.reserved.IPv6;
-      url_preview_ip_range_whitelist =
-        LT.constants.dn42.IPv4
-        ++ LT.constants.dn42.IPv6
-        ++ LT.constants.neonetwork.IPv4
-        ++ LT.constants.neonetwork.IPv6;
+      url_preview_ip_range_blacklist = LT.constants.reservedFull.IPv4 ++ LT.constants.reservedFull.IPv6;
       remote_media_download_burst_count = "1G";
       remote_media_download_per_second = "1G";
 

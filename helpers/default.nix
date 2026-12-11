@@ -38,6 +38,7 @@ let
       defaultGatewayHostIPv6Routes
       zones
       reserved
+      reservedFull
       stateVersion
       asteriskMusics
       bindfsMountOptions

@@ -39,6 +39,7 @@ let
       localHost
       ltnet
       reserved
+      reservedFull
       ;
     inherit matrixWellKnown;
     inherit nix;
