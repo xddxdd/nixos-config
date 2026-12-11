@@ -14,36 +14,29 @@ let
   });
 in
 {
-  systemd.services.pi-web = {
-    description = "Pi Web";
-    after = [ "network.target" ];
-    environment = {
-      PATH = lib.mkForce (
-        builtins.concatStringsSep ":" [
-          "/run/wrappers/bin"
-          "/run/current-system/sw/bin"
-          "/etc/profiles/per-user/lantian/bin"
-        ]
-      );
-      PORT = LT.portStr.PiWeb;
-      PI_WEB_HOSTNAME = "127.0.0.1";
-      PI_WEB_NO_OPEN = "1";
-      PI_WEB_ALLOWED_HOSTS = "pi.localhost";
-    }
-    //
-      lib.optionalAttrs
-        (config.programs.gnupg.agent.enable && config.programs.gnupg.agent.enableSSHSupport)
-        {
-          SSH_AUTH_SOCK = "/run/user/${toString config.users.users.lantian.uid}/gnupg/S.gpg-agent.ssh";
-        };
-    wantedBy = [ "multi-user.target" ];
+  home-manager.users.lantian.systemd.user.services.pi-web = {
+    Unit = {
+      Description = "Pi Web";
+      After = [ "network.target" ];
+    };
 
-    serviceConfig = {
-      User = "lantian";
+    Service = {
+      Environment =
+        lib.optionals (config.programs.gnupg.agent.enable && config.programs.gnupg.agent.enableSSHSupport) [
+          "SSH_AUTH_SOCK=%t/gnupg/S.gpg-agent.ssh"
+        ]
+        ++ [
+          "PORT=${LT.portStr.PiWeb}"
+          "PI_WEB_HOSTNAME=127.0.0.1"
+          "PI_WEB_NO_OPEN=1"
+          "PI_WEB_ALLOWED_HOSTS=pi.localhost"
+        ];
       ExecStart = lib.getExe pi-web;
       Restart = "always";
       RestartSec = "5";
     };
+
+    Install.WantedBy = [ "default.target" ];
   };
 
   lantian.localVhosts.pi = {
