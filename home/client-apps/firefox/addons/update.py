@@ -12,7 +12,7 @@ SLUGS = [
     "adnauseam",
     "all-api-hub",
     "awardwallet",
-    "bilisponsorblock",
+    "biliflashdrop",
     "bitwarden-password-manager",
     "cardpointers-x",
     "clearurls",

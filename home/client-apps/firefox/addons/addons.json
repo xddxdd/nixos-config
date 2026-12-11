@@ -8,37 +8,37 @@
   },
   {
     "pname": "all-api-hub",
-    "version": "4.12.0",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5322543/all_api_hub-4.12.0.xpi",
-    "hash": "sha256-BQ/Px4lrmVzPh5IilPt1qHDSX9SdcAdDNsFVQXZiaHM=",
+    "version": "4.13.0",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5352658/all_api_hub-4.13.0.xpi",
+    "hash": "sha256-PsXi65R2wwIGndOilg2+Kv70M4WPiV+nu6LtcPGOEg8=",
     "addonId": "{bc73541a-133d-4b50-b261-36ea20df0d24}"
   },
   {
     "pname": "awardwallet",
-    "version": "3.8.21",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5280431/awardwallet-3.8.21.xpi",
-    "hash": "sha256-Dg0PUPTAHxLv94/gs9khDXarIY1sKmD2KCdwRxXfbOo=",
+    "version": "3.8.28",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5363296/awardwallet-3.8.28.xpi",
+    "hash": "sha256-ZatEHUUp1w2611r1qrwVD8s7llsSFNluL4dH+3saukU=",
     "addonId": "6200cc7406cd11e1a68a12313d1adcbe@jetpack"
   },
   {
-    "pname": "bilisponsorblock",
-    "version": "0.18.0",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5320668/bilisponsorblock-0.18.0.xpi",
-    "hash": "sha256-M5g4f74iHZI7R8guslz7wxT525iPiqwYqOX5QufFR9M=",
-    "addonId": "{f10c197e-c2a4-43b6-a982-7e186f7c63d9}"
+    "pname": "biliflashdrop",
+    "version": "0.25.1",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5385155/biliflashdrop-0.25.1.xpi",
+    "hash": "sha256-qZtze8ybcfaX6Yjre0gBJMZ6crgNarOnejRCzvj3vtc=",
+    "addonId": "biliflashdrop@nkbe.top"
   },
   {
     "pname": "bitwarden-password-manager",
-    "version": "2026.11.0",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5278513/bitwarden_password_manager-2026.11.0.xpi",
-    "hash": "sha256-YH1kM9neFRpMURNa2ecIgkYNDgSTqbWF8VqYSNXxC5c=",
+    "version": "2026.11.1",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5382183/bitwarden_password_manager-2026.11.1.xpi",
+    "hash": "sha256-74v3nw3rAD/0saiIMn5NxRItTm+MwU5JIOgkYmbIFe4=",
     "addonId": "{446900e4-71c2-419f-a6a7-df9c091e268b}"
   },
   {
     "pname": "cardpointers-x",
-    "version": "8.1.6",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5326585/cardpointers_x-8.1.6.xpi",
-    "hash": "sha256-pCH3B7VOvvRb4AZxw/Gg20C+zBIayb5gd2vHB7YIZ7Y=",
+    "version": "8.1.7",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5354578/cardpointers_x-8.1.7.xpi",
+    "hash": "sha256-ycDz5NHwgeo92CDeTHlciNx+b5NtQ6ZH6co+XgL5+c4=",
     "addonId": "firefox@cardpointers.com"
   },
   {
@@ -50,9 +50,9 @@
   },
   {
     "pname": "darkreader",
-    "version": "4.9.136",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5348824/darkreader-4.9.136.xpi",
-    "hash": "sha256-VgYpEGEufbxAQgU5oLG55LhLCZfaW8TmDgV9+vDBBQw=",
+    "version": "4.9.137",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5370005/darkreader-4.9.137.xpi",
+    "hash": "sha256-NwbaUG/96Mnx1Npr91tjZS0qJ0Wll2daWYouAcOX/j0=",
     "addonId": "addon@darkreader.org"
   },
   {
@@ -78,9 +78,9 @@
   },
   {
     "pname": "foxyproxy-standard",
-    "version": "9.9",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5198108/foxyproxy_standard-9.9.xpi",
-    "hash": "sha256-ugafFIQ/M7OjbkFJ3WPj0FzqU2LRCNaaB0OXUYBHEwI=",
+    "version": "9.10",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5384785/foxyproxy_standard-9.10.xpi",
+    "hash": "sha256-vjgiq+fyAd/nJDtCZaL+oTIF9ba51W6bHLKy1ORjy1w=",
     "addonId": "foxyproxy@eric.h.jung"
   },
   {
@@ -113,9 +113,9 @@
   },
   {
     "pname": "noscript",
-    "version": "13.6.39",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5293695/noscript-13.6.39.xpi",
-    "hash": "sha256-FcoaNiAn6qvmCUDTysfzcdrhWH/kow48fhwBrp4vBz4=",
+    "version": "13.6.40",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5367052/noscript-13.6.40.xpi",
+    "hash": "sha256-PsfMsDHwbf+XGzSBTf46ZY+uzArTqJZM223RAZX2WzU=",
     "addonId": "{73a6fe31-595d-460b-a920-fcc0f8843232}"
   },
   {
@@ -148,16 +148,16 @@
   },
   {
     "pname": "pt-depiler",
-    "version": "0.0.6.2154",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5323301/pt_depiler-0.0.6.2154.xpi",
-    "hash": "sha256-fwHbkpKLWxsNI7dnUo3/tVrcHphMGF7wNUTXwJc+sPc=",
+    "version": "0.0.6.2182",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5360591/pt_depiler-0.0.6.2182.xpi",
+    "hash": "sha256-Mn/8qU/QohPnm8Hfnm7kUSXNddvu+dM+CA3w4S4GCbY=",
     "addonId": "ptdepiler.ptplugins@gmail.com"
   },
   {
     "pname": "read-frog-open-ai-translator",
-    "version": "1.64.2",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5346027/read_frog_open_ai_translator-1.64.2.xpi",
-    "hash": "sha256-c5tUrF3urkaCA3zJyg2FTXlFiKSS6KevNFM3vSfC2z4=",
+    "version": "1.68.1",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5379684/read_frog_open_ai_translator-1.68.1.xpi",
+    "hash": "sha256-gRzWgkFeLt6boWCDZYpZzKuZIitcVEE/aRQgnApbkhE=",
     "addonId": "{bd311a81-4530-4fcc-9178-74006155461b}"
   },
   {
@@ -190,9 +190,9 @@
   },
   {
     "pname": "steam-database",
-    "version": "4.37",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/4967437/steam_database-4.37.xpi",
-    "hash": "sha256-0oDZqL5/6Lzf/WBpfa9ZA8tNpnkSVpUQ+3qL1oVi1sw=",
+    "version": "4.39",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5365830/steam_database-4.39.xpi",
+    "hash": "sha256-cyXwQ1hPOxgNKQwGBBbDYU3blIf8WmXBNj/TjF2IytA=",
     "addonId": "firefox-extension@steamdb.info"
   },
   {
@@ -204,9 +204,9 @@
   },
   {
     "pname": "tampermonkey",
-    "version": "5.5.0",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/4797143/tampermonkey-5.5.0.xpi",
-    "hash": "sha256-GQAxx428VpYRSDVgHyyOa4Va0eE0313yePj8FYwGWQg=",
+    "version": "5.5.1",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5362658/tampermonkey-5.5.1.xpi",
+    "hash": "sha256-wL6dvQxfRu/dOVgb0Hc6bC+HWmWugGFn/C7QEHyJWD8=",
     "addonId": "firefox@tampermonkey.net"
   },
   {

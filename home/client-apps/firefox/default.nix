@@ -40,7 +40,7 @@ let
           all-api-hub
           auto-novel-addon
           awardwallet
-          bilisponsorblock
+          biliflashdrop
           bitwarden-password-manager
           cardpointers-x
           clearurls
