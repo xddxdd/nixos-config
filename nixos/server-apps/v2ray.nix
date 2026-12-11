@@ -7,6 +7,8 @@
   ...
 }:
 let
+  dnsIp = config.lantian.netns.coredns-client.ipv4 or config.lantian.netns.powerdns-recursor.ipv4;
+
   v2rayConf = {
     inbounds = [
       {
@@ -71,9 +73,19 @@ let
       }
       {
         protocol = "freedom";
-        settings.redirect = "${
-          config.lantian.netns.coredns-client.ipv4 or config.lantian.netns.powerdns-recursor.ipv4
-        }:${LT.portStr.DNS}";
+        settings = {
+          redirect = "${dnsIp}:${LT.portStr.DNS}";
+          # Xray applies a default block finalrule to private destinations on
+          # vless inbounds (proxy/freedom getDefaultFinalRule); without this
+          # allow rule the redirect to the local recursor is blackholed and
+          # proxied DNS hangs until the client gives up.
+          finalRules = [
+            {
+              action = "allow";
+              ip = [ "${dnsIp}/32" ];
+            }
+          ];
+        };
         tag = "dns";
       }
     ];
