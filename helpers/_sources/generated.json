@@ -193,7 +193,7 @@
     },
     "lobe-icons": {
         "cargoLock": null,
-        "date": "2026-12-10",
+        "date": "2026-12-12",
         "extract": null,
         "name": "lobe-icons",
         "passthru": null,
@@ -203,13 +203,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "7b99c6da401e58a966f9f6f3373b000be01b14ba",
-            "sha256": "sha256-EW6jG2mRBXAjuaZyk8NFzrEG5tu5svDMT7dysXshvC4=",
+            "rev": "c71762f85b4eb965f369de91a1063cd5cebbd623",
+            "sha256": "sha256-wcUqIaipPJZkm3wtYUIytHbNgwD50pbV/qb8u7vrk70=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/lobehub/lobe-icons.git"
         },
-        "version": "7b99c6da401e58a966f9f6f3373b000be01b14ba"
+        "version": "c71762f85b4eb965f369de91a1063cd5cebbd623"
     },
     "mattpocock-skills": {
         "cargoLock": null,

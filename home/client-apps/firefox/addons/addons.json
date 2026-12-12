@@ -36,9 +36,9 @@
   },
   {
     "pname": "cardpointers-x",
-    "version": "8.1.7",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5354578/cardpointers_x-8.1.7.xpi",
-    "hash": "sha256-ycDz5NHwgeo92CDeTHlciNx+b5NtQ6ZH6co+XgL5+c4=",
+    "version": "8.1.8",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5386938/cardpointers_x-8.1.8.xpi",
+    "hash": "sha256-9NmsiDEp9o5q+kyW2otai5vgbw+ZrGTuBpJwi555CfA=",
     "addonId": "firefox@cardpointers.com"
   },
   {

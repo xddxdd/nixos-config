@@ -124,17 +124,17 @@
   };
   lobe-icons = {
     pname = "lobe-icons";
-    version = "7b99c6da401e58a966f9f6f3373b000be01b14ba";
+    version = "c71762f85b4eb965f369de91a1063cd5cebbd623";
     src = fetchgit {
       url = "https://github.com/lobehub/lobe-icons.git";
-      rev = "7b99c6da401e58a966f9f6f3373b000be01b14ba";
+      rev = "c71762f85b4eb965f369de91a1063cd5cebbd623";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-EW6jG2mRBXAjuaZyk8NFzrEG5tu5svDMT7dysXshvC4=";
+      sha256 = "sha256-wcUqIaipPJZkm3wtYUIytHbNgwD50pbV/qb8u7vrk70=";
     };
-    date = "2026-12-10";
+    date = "2026-12-12";
   };
   mattpocock-skills = {
     pname = "mattpocock-skills";
