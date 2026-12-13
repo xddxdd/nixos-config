@@ -40,21 +40,52 @@ let
           ${dnssec dnssecKey}
         }
       '';
-      # knot unloads the slaved dn42 zone once every configured transfer source
-      # is unreachable, and then answers SERVFAIL. Fall back to the dn42 anycast
-      # recursive resolvers instead of propagating the failure. The fallback
-      # answers are not written to the zone files, so AXFR is unaffected.
-      forwardZoneDn42 = zone: ''
+      # The dn42 plugin reads the registry on every query, so syncing it needs
+      # no reload. The plugin never synthesizes SOA or apex NS and hands every
+      # negative answer to the next plugin, which must reply authoritatively
+      # with an SOA owned by the zone apex; records supplies that from the
+      # Corefile while all delegation data still comes from the registry.
+      dn42Registry = "/nix/sync-servers/ltnet-registry/dn42";
+      dn42Apex = zone: ns: ''
+        records ${zone} {
+          @ IN SOA ns-anycast.lantian.dn42. lantian.lantian.dn42. 1 14400 3600 1209600 7200
+          ${lib.concatStringsSep "\n    " (map (n: "@ IN NS ${n}.") ns)}
+        }
+      '';
+      dn42Zone = mode: zone: ''
         ${zone} {
           any
           bufsize 1232
           loadbalance round_robin
           prometheus ${config.lantian.netns.coredns-authoritative.ipv4}:${LT.portStr.Prometheus.CoreDNS}
-          forward . 127.0.0.1:${LT.portStr.DNSLocal} 172.20.0.53 172.23.0.53 {
-            policy sequential
-            failover SERVFAIL
+          dn42 ${mode} ${zone}. {
+            registry ${dn42Registry}
           }
-          ${dnssec null}
+          ${dn42Apex zone [ ]}
+        }
+      '';
+      dn42AsnZone = ''
+        asn.lantian.dn42 {
+          any
+          bufsize 1232
+          loadbalance round_robin
+          prometheus ${config.lantian.netns.coredns-authoritative.ipv4}:${LT.portStr.Prometheus.CoreDNS}
+          dn42 asn asn.lantian.dn42. {
+            registry ${dn42Registry}
+          }
+          dn42 origin origin.asn.lantian.dn42. {
+            registry ${dn42Registry}
+          }
+          dn42 origin6 origin6.asn.lantian.dn42. {
+            registry ${dn42Registry}
+          }
+          ${dn42Apex "asn.lantian.dn42" [
+            "ns-anycast.lantian.dn42"
+            "ns2.lantian.dn42"
+            "ns3.lantian.dn42"
+            "ns4.lantian.dn42"
+            "ns5.lantian.dn42"
+          ]}
         }
       '';
     in
@@ -76,20 +107,22 @@ let
 
       # DN42 Lan Tian Authoritatives
       ${forwardZone "lantian.dn42" "Klantian.dn42.+013+13904"}
-      ${forwardZone "asn.lantian.dn42" null}
       ${forwardZone "184/29.76.22.172.in-addr.arpa" "K184_29.76.22.172.in-addr.arpa.+013+41695"}
       ${forwardZone "96/27.76.22.172.in-addr.arpa" "K96_27.76.22.172.in-addr.arpa.+013+14558"}
       ${forwardZone "d.a.7.6.c.d.9.f.c.b.d.f.ip6.arpa" "Kd.a.7.6.c.d.9.f.c.b.d.f.ip6.arpa.+013+39604"}
       ${forwardZone "7.4.5.2.4.2.4.0.tel.dn42" "K7.4.5.2.4.2.4.0.tel.dn42.+013+12192"}
 
-      # DN42 Authoritative
-      ${forwardZoneDn42 "dn42"}
-      ${forwardZoneDn42 "20.172.in-addr.arpa"}
-      ${forwardZoneDn42 "21.172.in-addr.arpa"}
-      ${forwardZoneDn42 "22.172.in-addr.arpa"}
-      ${forwardZoneDn42 "23.172.in-addr.arpa"}
-      ${forwardZoneDn42 "d.f.ip6.arpa"}
-      ${forwardZoneDn42 "tel.dn42"}
+      # DN42 Authoritative from the local registry
+      ${dn42Zone "forward" "dn42"}
+      ${dn42Zone "ipv4-reverse" "10.in-addr.arpa"}
+      ${dn42Zone "ipv4-reverse" "20.172.in-addr.arpa"}
+      ${dn42Zone "ipv4-reverse" "21.172.in-addr.arpa"}
+      ${dn42Zone "ipv4-reverse" "22.172.in-addr.arpa"}
+      ${dn42Zone "ipv4-reverse" "23.172.in-addr.arpa"}
+      ${dn42Zone "ipv4-reverse" "31.172.in-addr.arpa"}
+      ${dn42Zone "ipv6-reverse" "d.f.ip6.arpa"}
+      ${dn42Zone "telephony" "tel.dn42"}
+      ${dn42AsnZone}
 
       # NeoNetwork Authoritative
       ${forwardZone "neo" null}
@@ -498,7 +531,11 @@ lib.mkIf (!(LT.this.hasTag LT.tags.low-ram)) {
         ];
         # Joins host-owned network namespace via NetworkNamespacePath
         PrivateUsers = false;
-        BindReadOnlyPaths = [ "/run/netns" ];
+        # The dn42 plugin reads the registry at query time
+        BindReadOnlyPaths = [
+          "/run/netns"
+          "/nix/sync-servers/ltnet-registry/dn42"
+        ];
       };
     };
 
