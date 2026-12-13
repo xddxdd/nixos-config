@@ -148,16 +148,16 @@
   },
   {
     "pname": "pt-depiler",
-    "version": "0.0.6.2182",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5360591/pt_depiler-0.0.6.2182.xpi",
-    "hash": "sha256-Mn/8qU/QohPnm8Hfnm7kUSXNddvu+dM+CA3w4S4GCbY=",
+    "version": "0.0.6.2205",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5395243/pt_depiler-0.0.6.2205.xpi",
+    "hash": "sha256-hMmcLfEq05LXidIwUqTkl33rIvNgRU2Xibhx+ycFwcA=",
     "addonId": "ptdepiler.ptplugins@gmail.com"
   },
   {
     "pname": "read-frog-open-ai-translator",
-    "version": "1.68.1",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5379684/read_frog_open_ai_translator-1.68.1.xpi",
-    "hash": "sha256-gRzWgkFeLt6boWCDZYpZzKuZIitcVEE/aRQgnApbkhE=",
+    "version": "1.68.3",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5393533/read_frog_open_ai_translator-1.68.3.xpi",
+    "hash": "sha256-+j2yUzmmjc2A2WD/9f+Ztp9gtPX0Hr297OLbiio/zjg=",
     "addonId": "{bd311a81-4530-4fcc-9178-74006155461b}"
   },
   {
