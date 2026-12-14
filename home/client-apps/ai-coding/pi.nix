@@ -83,6 +83,7 @@ in
         "npm:pi-handoff"
         "npm:pi-nix-build"
         "npm:pi-ollama-cloud"
+        "npm:pi-purge"
         "npm:pi-secret-mask"
         "npm:pi-simplify"
         # keep-sorted end
