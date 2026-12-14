@@ -144,9 +144,9 @@ diff -ruN a/sheet-side/main.js b/sheet-side/main.js
 -    const openMachines = () => openOverlay({ mod: "sheet-side", kind: "popup", width: 220, height: 320,
 +    const openMachines = () => openOverlay({ mod: "sheet-side-custom", kind: "popup", width: 220, height: 320,
        props: { menu: "machines" } });
+     const { app, mode } = updates();
      const settings = this.button(t, "sheet-settings", "settings", "Settings", () => run("app.settings"))
-       .relative().when(Boolean(updates().app.ready), el => el.child(div().absolute().top(3).right(3).size(5).rounded_full().bg(t.accent)));
-@@ -117,6 +124,9 @@
+@@ -118,6 +125,9 @@
        .child(this.heading(t, narrow ? "" : "Spaces").mt(1).mx(narrow ? 0 : 8)
          .when(narrow, el => el.justify_center().px(0))
          .child(this.button(t, "sheet-new-space", "plus", "New space", () => run("space.new"))))
