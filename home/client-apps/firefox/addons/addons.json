@@ -8,9 +8,9 @@
   },
   {
     "pname": "all-api-hub",
-    "version": "4.13.0",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5352658/all_api_hub-4.13.0.xpi",
-    "hash": "sha256-PsXi65R2wwIGndOilg2+Kv70M4WPiV+nu6LtcPGOEg8=",
+    "version": "4.14.0",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5398383/all_api_hub-4.14.0.xpi",
+    "hash": "sha256-K1uw6zuEPmCcZiruqX6OxgDIkNLR58qYTzYxR8PlDmw=",
     "addonId": "{bc73541a-133d-4b50-b261-36ea20df0d24}"
   },
   {
@@ -225,9 +225,9 @@
   },
   {
     "pname": "wappalyzer",
-    "version": "6.12.9",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5312683/wappalyzer-6.12.9.xpi",
-    "hash": "sha256-ezh9VsO6YOkEeJDzI6FCXsjERZwg8j5ouF/XxJI2llQ=",
+    "version": "6.12.11",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5398747/wappalyzer-6.12.11.xpi",
+    "hash": "sha256-OeAAM07HaypwMh/NJHuQqduqzwW1H7fw2RCkFYjOzUA=",
     "addonId": "wappalyzer@crunchlabz.com"
   }
 ]

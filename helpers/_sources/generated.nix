@@ -185,17 +185,17 @@
   };
   noctalia-community-plugins = {
     pname = "noctalia-community-plugins";
-    version = "7301e1aaeddf3575e8778f208ea0f41f64932046";
+    version = "4fc5bd84de4c9c1bf097303be346a3c75d138bb6";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/community-plugins.git";
-      rev = "7301e1aaeddf3575e8778f208ea0f41f64932046";
+      rev = "4fc5bd84de4c9c1bf097303be346a3c75d138bb6";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-621V0VEPZf5YzaLaI99AzjxkskVu+F2WaKTbYX05ApQ=";
+      sha256 = "sha256-RWyE8kvK1yfEo5o5R5pifahvnT2oAVu/zVr5QTBXoFk=";
     };
-    date = "2026-12-09";
+    date = "2026-12-13";
   };
   noctalia-official-plugins = {
     pname = "noctalia-official-plugins";
@@ -263,15 +263,15 @@
   };
   tar1090-db = {
     pname = "tar1090-db";
-    version = "33dd01d8a3a460ef249e8733366093f006bac46f";
+    version = "5e7dcd5d81db833e3df0ed1e514e0cfb6b0039c8";
     src = fetchFromGitHub {
       owner = "wiedehopf";
       repo = "tar1090-db";
-      rev = "33dd01d8a3a460ef249e8733366093f006bac46f";
+      rev = "5e7dcd5d81db833e3df0ed1e514e0cfb6b0039c8";
       fetchSubmodules = false;
-      sha256 = "sha256-y+3Dl7bFe92QMSbQ5R7evmtuP0U+zZ6C/xuqaGOoDWs=";
+      sha256 = "sha256-6+kmcm3e2BIxoC7k1pw0x1Vrn7JqKd32ZvsXAG4ULHI=";
     };
-    date = "2026-12-07";
+    date = "2026-12-14";
   };
   um-react = {
     pname = "um-react";
