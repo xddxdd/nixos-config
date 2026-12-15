@@ -12,6 +12,7 @@
 
   lantian.firewall.zones = {
     LAN.tcpPorts."${LT.portStr.GiteaActions.Cache}".type = "local";
+    LTNET.tcpPorts."${LT.portStr.GiteaActions.Metrics}".type = "local";
   };
 
   services.gitea-actions-runner.instances.default = {
@@ -27,6 +28,10 @@
 
     settings = {
       log.level = "info";
+      metrics = {
+        enabled = true;
+        addr = "${LT.this.ltnet.IPv4}:${LT.portStr.GiteaActions.Metrics}";
+      };
       cache = {
         dir = "/var/cache/gitea-actions";
         # Jobs run on the podman bridge, whose gateway is the host side.

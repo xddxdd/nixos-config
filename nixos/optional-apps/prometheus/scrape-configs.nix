@@ -275,6 +275,17 @@ in
         "enable"
       ];
     })
+    (scrapeByAttr {
+      jobName = "gitea-runner";
+      port = LT.port.GiteaActions.Metrics;
+      attrPath = [
+        "services"
+        "gitea-actions-runner"
+        "instances"
+        "default"
+        "enable"
+      ];
+    })
     {
       job_name = "sakura-share";
       scheme = "https";

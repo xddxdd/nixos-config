@@ -201,6 +201,30 @@ in
             };
           }
 
+          # Gitea Actions job failures, reported by the runner's own metrics endpoint
+          {
+            alert = "gitea_action_job_failed";
+            expr = ''increase(gitea_runner_job_total{status=~"failure|timeout"}[10m]) > 0'';
+            for = "0m";
+            labels.severity = "warning";
+            annotations = {
+              summary = "⚠️ Gitea Actions: {{ $value }} job(s) failed in the last 10 minutes.";
+              description = "The actions runner on {{ $labels.instance }} reported failed or timed out jobs. Check https://git.lantian.pub/ for the failing repository.";
+            };
+          }
+
+          # Without this, a dead runner looks the same as a healthy one with no failures
+          {
+            alert = "gitea_runner_scrape_failed";
+            expr = ''up{job="gitea-runner"} == 0'';
+            for = "10m";
+            labels.severity = "warning";
+            annotations = {
+              summary = "⚠️ Gitea Actions runner metrics on {{ $labels.instance }} are unreachable.";
+              description = "Gitea Actions job failures cannot be detected while the runner metrics endpoint is unavailable.";
+            };
+          }
+
           # WireGuard connectivity between servers
           {
             alert = "wireguard_handshake_no_activity";
