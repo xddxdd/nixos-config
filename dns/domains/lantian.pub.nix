@@ -234,38 +234,58 @@ let
   axisnowCDK = [
     {
       recordType = "CNAME";
-      name = "3amcloud";
+      name = "_h3g5gj5r7kvndrx6._acme-challenge.axisnow";
+      target = "axisnow.lantian.pub.ebe4138d1e.dcv.awsdns.io.";
+    }
+    {
+      recordType = "CNAME";
+      name = "3amcloud.axisnow";
       target = "f1bf99a1.alidns-2.com.";
     }
     {
       recordType = "CNAME";
-      name = "anti-ddos";
+      name = "anti-ddos.axisnow";
       target = "a166f2a0.alidns-2.com.";
     }
     {
       recordType = "CNAME";
-      name = "axisnow";
+      name = "axisnow.axisnow";
       target = "8a2a43f9.alidns-1.com.";
     }
     {
       recordType = "CNAME";
-      name = "deepedge";
+      name = "cloudbays.axisnow";
+      target = "57ee4c21.alidns-2.com.";
+    }
+    {
+      recordType = "CNAME";
+      name = "cloudleadinno.axisnow";
+      target = "d05d79d8.alidns-2.com.";
+    }
+    {
+      recordType = "CNAME";
+      name = "deepedge.axisnow";
       target = "deepedge-free.alidns-2.com.";
     }
     {
       recordType = "CNAME";
-      name = "dreamcloud";
+      name = "dreamcloud.axisnow";
       target = "f4ecf8bf.alidns-3.com.";
     }
     {
       recordType = "CNAME";
-      name = "moack";
+      name = "moack.axisnow";
       target = "5b0bb56c.alidns-3.com.";
     }
     {
       recordType = "CNAME";
-      name = "starvm";
+      name = "starvm.axisnow";
       target = "5541177a.alidns-2.com.";
+    }
+    {
+      recordType = "CNAME";
+      name = "xnet.axisnow";
+      target = "xnet-free.alidns-2.com.";
     }
   ];
 
