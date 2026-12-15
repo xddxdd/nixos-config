@@ -333,6 +333,18 @@ in
         }
 
         config.common.hostRecs.CAA
+        {
+          recordType = "CAA";
+          name = "@";
+          tag = "issue";
+          value = "pki.goog";
+        }
+        {
+          recordType = "CAA";
+          name = "@";
+          tag = "issuewild";
+          value = "pki.goog";
+        }
         (config.common.hostRecs.Normal "${domain}.")
         (config.common.records.Autoconfig "${domain}.")
         config.common.records.Email
