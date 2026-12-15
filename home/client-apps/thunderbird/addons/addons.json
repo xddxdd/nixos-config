@@ -15,9 +15,9 @@
   },
   {
     "pname": "dkim-verifier",
-    "version": "6.4.0",
-    "url": "https://addons.thunderbird.net/thunderbird/downloads/file/1053810/dkim_verifier-6.4.0-tb.xpi?src=",
-    "hash": "sha256-gOh2+Rrvfcl/FT8vTdasyLLHwV6ilunuFhrM1yMhZyA=",
+    "version": "6.4.1",
+    "url": "https://addons.thunderbird.net/thunderbird/downloads/file/1057279/dkim_verifier-6.4.1-tb.xpi?src=",
+    "hash": "sha256-w9NuWshUmGho+YrNz5cZGR1vGE/5QbFPU8PwEera/No=",
     "addonId": "dkim_verifier@pl"
   },
   {

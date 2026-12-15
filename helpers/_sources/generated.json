@@ -297,7 +297,7 @@
     },
     "noctalia-community-plugins": {
         "cargoLock": null,
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "extract": null,
         "name": "noctalia-community-plugins",
         "passthru": null,
@@ -307,13 +307,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "4fc5bd84de4c9c1bf097303be346a3c75d138bb6",
-            "sha256": "sha256-RWyE8kvK1yfEo5o5R5pifahvnT2oAVu/zVr5QTBXoFk=",
+            "rev": "a8d4cf374391b3fdab5ab52847b5e5c803447acf",
+            "sha256": "sha256-o+1N9iiTiWh1qGqWlGmn1ZcANs0qJqoZaNqnMZcuw40=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/noctalia-dev/community-plugins.git"
         },
-        "version": "4fc5bd84de4c9c1bf097303be346a3c75d138bb6"
+        "version": "a8d4cf374391b3fdab5ab52847b5e5c803447acf"
     },
     "noctalia-official-plugins": {
         "cargoLock": null,

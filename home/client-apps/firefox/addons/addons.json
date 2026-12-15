@@ -127,9 +127,9 @@
   },
   {
     "pname": "pay-by-privacy",
-    "version": "2.4.18",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5267892/pay_by_privacy-2.4.18.xpi",
-    "hash": "sha256-Snd7X8PxSBeG+4uRD4fX8CjA+UfJao4esfmLKSjVin0=",
+    "version": "2.4.21",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5403946/pay_by_privacy-2.4.21.xpi",
+    "hash": "sha256-cBWfmNbvWHsBmhCuQQSoKWLKjMfPYYjiat3gzxNT0Uo=",
     "addonId": "privacy@privacy.com"
   },
   {
