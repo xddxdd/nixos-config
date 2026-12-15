@@ -76,6 +76,12 @@ rec {
     patches = (old.patches or [ ]) ++ [ ../patches/knot-disable-semantic-check.patch ];
     doCheck = false;
   });
+  # bdecode keeps the buffer offset in 29 bits, so libtorrent rejects any
+  # bencoded buffer of 512 MiB or more; resume data of large v2 torrents passes
+  # that and qBittorrent then drops the torrent on startup (arvidn/libtorrent#8012).
+  libtorrent-rasterbar = prev.libtorrent-rasterbar.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [ ../patches/libtorrent-bdecode-32bit-offset.patch ];
+  });
   matrix-synapse = prev.matrix-synapse.override { inherit matrix-synapse-unwrapped; };
   matrix-synapse-unwrapped = prev.matrix-synapse-unwrapped.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [

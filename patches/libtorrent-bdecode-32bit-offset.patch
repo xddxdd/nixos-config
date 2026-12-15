@@ -1,0 +1,25 @@
+diff --git a/include/libtorrent/bdecode.hpp b/include/libtorrent/bdecode.hpp
+--- a/include/libtorrent/bdecode.hpp
++++ b/include/libtorrent/bdecode.hpp
+@@ -157,7 +157,7 @@
+ 
+ 	enum limits_t
+ 	{
+-		max_offset = (1 << 29) - 1,
++		max_offset = 0x7fffffff,
+ 		max_next_item = (1 << 29) - 1,
+ 		short_string_max_header = (1 << 3) - 1 + 2,
+ 		long_string_max_header = 8 + (1 << 3) - 1 + 2
+@@ -206,8 +206,10 @@
+ 			return int(header) + 8 + 2;
+ 	}
+ 
+-	// offset into the bdecoded buffer where this node is
+-	std::uint32_t offset:29;
++	// offset into the bdecoded buffer where this node is. A full 32-bit word:
++	// the previous 29-bit field rejected any buffer of 512 MiB or more, which
++	// resume data of large v2 torrents regularly exceeds.
++	std::uint32_t offset;
+ 
+ 	// one of type_t enums
+ 	std::uint32_t type:3;
