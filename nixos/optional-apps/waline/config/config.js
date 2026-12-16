@@ -1,5 +1,4 @@
 const GPTReviewer = require('./waline-plugin-llm-reviewer');
-const Telegram = require('./waline-notification-telegram-bot');
 
 const LLM_PROMPT = `
 You are reviewing a comment made on a personal technical blog. A comment should be rejected as spam if it violates ANY of these criteria:
@@ -25,6 +24,5 @@ module.exports = {
       openaiPrompt: LLM_PROMPT,
       threshold: 0.5,
     }),
-    Telegram,
   ],
 };
