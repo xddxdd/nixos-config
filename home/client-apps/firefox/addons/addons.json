@@ -22,9 +22,9 @@
   },
   {
     "pname": "biliflashdrop",
-    "version": "0.25.1",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5385155/biliflashdrop-0.25.1.xpi",
-    "hash": "sha256-qZtze8ybcfaX6Yjre0gBJMZ6crgNarOnejRCzvj3vtc=",
+    "version": "0.25.2",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5411645/biliflashdrop-0.25.2.xpi",
+    "hash": "sha256-NOuf+pvuxr1fx+jHUYq1A1ojYS89hDjn2mMyk18sqFA=",
     "addonId": "biliflashdrop@nkbe.top"
   },
   {

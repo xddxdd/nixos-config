@@ -199,17 +199,17 @@
   };
   noctalia-official-plugins = {
     pname = "noctalia-official-plugins";
-    version = "4d299c298adda811d188f34f139eb0aa722a4614";
+    version = "21e572e96396b032b1c493f3686e5c68672d4f83";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/official-plugins.git";
-      rev = "4d299c298adda811d188f34f139eb0aa722a4614";
+      rev = "21e572e96396b032b1c493f3686e5c68672d4f83";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-UciP/JwjtaLmFbA068uchjrnXwHeRIFeWnrGg4u97xM=";
+      sha256 = "sha256-AQEHeqL1bsGZ/CZhgmmvIXBCsTBV6kz7/dUPZUHgMDI=";
     };
-    date = "2026-12-10";
+    date = "2026-12-15";
   };
   nvidia-patch = {
     pname = "nvidia-patch";
