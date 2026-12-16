@@ -148,6 +148,7 @@ rec {
     GiteaActions.Metrics = 13891;
     ElasticSearch = 13892;
     PiWeb = 13893;
+    MCPProxy = 13894;
     DN42Peerfinder = 13900;
     ADSB.RawInput = 13901;
     ADSB.RawOutput = 13902;

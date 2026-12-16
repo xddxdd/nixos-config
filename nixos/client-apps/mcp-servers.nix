@@ -3,11 +3,183 @@
   lib,
   config,
   LT,
+  utils,
   ...
 }:
 let
   # mcp.yaml is encrypted only for this host and the user recovery key.
   credentialed = config.networking.hostName == "lt-hp-omen";
+
+  proxyUrl = "http://127.0.0.1:${LT.portStr.MCPProxy}";
+
+  upstreamServers = {
+    # keep-sorted start block=yes
+    deepwiki = {
+      transportType = "streamable-http";
+      url = "https://mcp.deepwiki.com/mcp";
+    };
+    lantian-rag = {
+      transportType = "streamable-http";
+      url = "https://rag.pve-epyc.xuyh0120.win/mcp";
+    };
+    mdn = {
+      transportType = "streamable-http";
+      url = "https://mcp.mdn.mozilla.net/";
+    };
+    nixos = {
+      command = "uvx";
+      args = [
+        "--with=mcp<2"
+        "mcp-nixos"
+      ];
+    };
+    weather = {
+      command = "npx";
+      args = [
+        "-y"
+        "@dangahagan/weather-mcp@latest"
+      ];
+      env = {
+        ENABLED_TOOLS = "full";
+      };
+    };
+    # keep-sorted end
+  }
+  // lib.optionalAttrs credentialed {
+    browseros = {
+      transportType = "streamable-http";
+      url = "http://127.0.0.1:9000/mcp";
+    };
+    caldav = {
+      command = "npx";
+      args = [
+        "-y"
+        "@ni-c/caldav-mcp"
+      ];
+      env = {
+        CALDAV_URL = {
+          _secret = config.sops.secrets."mcp-caldav-calendar-url".path;
+        };
+        CALDAV_TOKEN = "unused";
+      };
+    };
+    composio = {
+      transportType = "streamable-http";
+      url = "https://connect.composio.dev/mcp";
+      headers = {
+        "x-consumer-api-key" = {
+          _secret = config.sops.secrets."mcp-composio-api-key".path;
+        };
+      };
+    };
+    context7 = {
+      command = "npx";
+      args = [
+        "-y"
+        "@upstash/context7-mcp@latest"
+      ];
+      env.CONTEXT7_API_KEY = {
+        _secret = config.sops.secrets."mcp-context7-api-key".path;
+      };
+    };
+    exa = {
+      transportType = "streamable-http";
+      url = "https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa";
+      headers.Authorization = {
+        _secret = config.sops.templates.mcp-exa-authorization.path;
+      };
+    };
+    firecrawl = {
+      command = "npx";
+      args = [
+        "-y"
+        "firecrawl-mcp"
+      ];
+      env.FIRECRAWL_API_KEY = {
+        _secret = config.sops.secrets."mcp-firecrawl-api-key".path;
+      };
+    };
+    flightaware = {
+      command = "uvx";
+      args = [
+        "--with=mcp<2"
+        "--with=hishel<2"
+        "flightaware-mcp"
+      ];
+      env = {
+        AEROAPI_KEY = {
+          _secret = config.sops.secrets."mcp-flightaware-api-key".path;
+        };
+        HISHEL_CACHE_PATH = "/tmp/mcp-flightaware-cache.db";
+      };
+    };
+    gitea = {
+      command = lib.getExe pkgs.gitea-mcp-server;
+      args = [
+        "-t"
+        "stdio"
+      ];
+      env = {
+        GITEA_HOST = "https://git.lantian.pub";
+        GITEA_ACCESS_TOKEN = {
+          _secret = config.sops.secrets."mcp-gitea-api-key".path;
+        };
+      };
+    };
+    google-maps = {
+      command = "npx";
+      args = [
+        "-y"
+        "@modelcontextprotocol/server-google-maps"
+      ];
+      env.GOOGLE_MAPS_API_KEY = {
+        _secret = config.sops.secrets."mcp-google-maps-api-key".path;
+      };
+    };
+    national-park-service = {
+      command = "npx";
+      args = [
+        "-y"
+        "mcp-server-nationalparks"
+      ];
+      env.NPS_API_KEY = {
+        _secret = config.sops.secrets."mcp-national-park-service-api-key".path;
+      };
+    };
+    tavily = {
+      transportType = "streamable-http";
+      url = "https://mcp.tavily.com/mcp";
+      headers.Authorization = {
+        _secret = config.sops.templates.mcp-tavily-authorization.path;
+      };
+    };
+  }
+  // lib.optionalAttrs config.virtualisation.libvirtd.enable {
+    libvirt = {
+      command = lib.getExe pkgs.mcp-libvirt;
+      env.LIBVIRT_DEFAULT_URI = "qemu+unix:///system?socket=/run/libvirt/libvirt-sock";
+    };
+  };
+
+  proxyConfigFile = "/tmp/mcp-proxy-config.json";
+
+  jqSecrets =
+    utils.genJqSecretsReplacement
+      {
+        loadCredential = true;
+      }
+      {
+        mcpProxy = {
+          baseURL = proxyUrl;
+          addr = "127.0.0.1:${LT.portStr.MCPProxy}";
+          name = "MCP Proxy";
+          version = pkgs.nur-xddxdd.tbxark-mcp-proxy.version;
+          type = "streamable-http";
+          options.autoReconnect = true;
+        };
+        mcpServers = upstreamServers;
+      }
+      proxyConfigFile;
 in
 {
   options.lantian.mcp = {
@@ -26,166 +198,74 @@ in
   };
 
   config = {
-    sops.secrets =
-      lib.genAttrs
-        (map (name: "mcp-${name}-api-key") (
-          lib.optionals credentialed [
-            "composio"
-            "context7"
-            "exa"
-            "firecrawl"
-            "flightaware"
-            "gitea"
-            "google-maps"
-            "national-park-service"
-            "tavily"
-          ]
-        ))
-        (_: {
-          sopsFile = LT.secret "mcp.yaml";
-          owner = "lantian";
-          mode = "0400";
-        })
-      // lib.optionalAttrs credentialed {
-        mcp-caldav-calendar-url = {
-          sopsFile = LT.secret "mcp.yaml";
-          owner = "lantian";
-          mode = "0400";
-        };
-      };
+    sops.secrets = lib.mkIf credentialed {
+      mcp-composio-api-key.sopsFile = LT.secret "mcp.yaml";
+      mcp-context7-api-key.sopsFile = LT.secret "mcp.yaml";
+      mcp-exa-api-key.sopsFile = LT.secret "mcp.yaml";
+      mcp-firecrawl-api-key.sopsFile = LT.secret "mcp.yaml";
+      mcp-flightaware-api-key.sopsFile = LT.secret "mcp.yaml";
+      mcp-gitea-api-key.sopsFile = LT.secret "mcp.yaml";
+      mcp-google-maps-api-key.sopsFile = LT.secret "mcp.yaml";
+      mcp-national-park-service-api-key.sopsFile = LT.secret "mcp.yaml";
+      mcp-tavily-api-key.sopsFile = LT.secret "mcp.yaml";
+      mcp-caldav-calendar-url.sopsFile = LT.secret "mcp.yaml";
+    };
+    sops.templates = lib.mkIf credentialed {
+      mcp-exa-authorization.content = "Bearer ${config.sops.placeholder.mcp-exa-api-key}";
+      mcp-tavily-authorization.content = "Bearer ${config.sops.placeholder.mcp-tavily-api-key}";
+    };
+    lantian.mcp.mcpServers = lib.mapAttrs (name: _: {
+      type = "streamable-http";
+      url = "${proxyUrl}/${name}/mcp";
+    }) upstreamServers;
 
-    lantian.mcp.mcpServers = {
-      # keep-sorted start block=yes
-      deepwiki = {
-        type = "streamable-http";
-        url = "https://mcp.deepwiki.com/mcp";
+    systemd.services.mcp-proxy = {
+      description = "MCP Proxy";
+      wantedBy = [ "multi-user.target" ];
+      after = [ "network-online.target" ] ++ lib.optional credentialed "sops-install-secrets.service";
+      wants = [ "network-online.target" ];
+      requires = lib.optional credentialed "sops-install-secrets.service";
+      environment = {
+        HOME = "/home/lantian";
       };
-      lantian-rag = {
-        type = "streamable-http";
-        url = "https://rag.pve-epyc.xuyh0120.win/mcp";
-      };
-      mdn = {
-        type = "streamable-http";
-        url = "https://mcp.mdn.mozilla.net/";
-      };
-      nixos = {
-        command = "uvx";
-        args = [
-          "--with=mcp<2"
-          "mcp-nixos"
+      path = [
+        pkgs.bash
+        pkgs.nodejs
+        pkgs.python3
+        pkgs.uv
+      ];
+      confinement.packages = [
+        pkgs.bash
+        pkgs.nodejs
+        pkgs.python3
+        pkgs.uv
+      ];
+      serviceConfig = {
+        User = "lantian";
+        Group = "lantian";
+        ExecStart = "${lib.getExe pkgs.nur-xddxdd.tbxark-mcp-proxy} -config ${proxyConfigFile}";
+        ExecStartPre = pkgs.writeShellScript "mcp-proxy-config" (
+          ''
+            umask 077
+          ''
+          + jqSecrets.script
+        );
+        LoadCredential = jqSecrets.credentials;
+        Restart = "on-failure";
+        RestartSec = "5s";
+        ProtectHome = false;
+        # Node.js V8 JIT needs writable executable memory for npx servers.
+        MemoryDenyWriteExecute = false;
+        BindPaths = [
+          "/home/lantian"
+          "-/run/libvirt"
         ];
-      };
-      weather = {
-        command = "npx";
-        args = [
-          "-y"
-          "@dangahagan/weather-mcp@latest"
+        BindReadOnlyPaths = [
+          "${pkgs.coreutils}/bin/env:/usr/bin/env"
         ];
-        env = {
-          ENABLED_TOOLS = "full";
-        };
-      };
-      # keep-sorted end
-    }
-    // lib.optionalAttrs credentialed {
-      browseros = {
-        type = "streamable-http";
-        url = "http://127.0.0.1:9000/mcp";
-      };
-      caldav = {
-        command = toString (
-          pkgs.writeShellScript "mcp-caldav" ''
-            export CALDAV_URL=$(cat "${config.sops.secrets.mcp-caldav-calendar-url.path}")
-            export CALDAV_TOKEN=unused
-            exec ${pkgs.nodejs}/bin/npx -y @ni-c/caldav-mcp
-          ''
-        );
-      };
-      composio = {
-        command = toString (
-          pkgs.writeShellScript "mcp-composio" ''
-            exec ${lib.getExe pkgs.mcp-proxy} \
-              -H x-consumer-api-key "$(cat ${config.sops.secrets.mcp-composio-api-key.path})" \
-              --transport streamablehttp \
-              "https://connect.composio.dev/mcp"
-          ''
-        );
-      };
-      context7 = {
-        command = toString (
-          pkgs.writeShellScript "mcp-context7" ''
-            export CONTEXT7_API_KEY=$(cat "${config.sops.secrets.mcp-context7-api-key.path}")
-            exec ${pkgs.nodejs}/bin/npx -y @upstash/context7-mcp@latest
-          ''
-        );
-      };
-      exa = {
-        command = toString (
-          pkgs.writeShellScript "mcp-exa" ''
-            exec ${lib.getExe pkgs.mcp-proxy} \
-              -H Authorization "Bearer $(cat ${config.sops.secrets.mcp-exa-api-key.path})" \
-              --transport streamablehttp \
-              "https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa"
-          ''
-        );
-      };
-      firecrawl = {
-        command = toString (
-          pkgs.writeShellScript "mcp-firecrawl" ''
-            export FIRECRAWL_API_KEY=$(cat "${config.sops.secrets.mcp-firecrawl-api-key.path}")
-            exec ${pkgs.nodejs}/bin/npx -y firecrawl-mcp
-          ''
-        );
-      };
-      flightaware = {
-        command = toString (
-          pkgs.writeShellScript "mcp-flightaware" ''
-            export AEROAPI_KEY=$(cat "${config.sops.secrets.mcp-flightaware-api-key.path}")
-            export HISHEL_CACHE_PATH=/tmp/mcp-flightaware-cache.db
-            exec ${pkgs.uv}/bin/uvx '--with=mcp<2' '--with=hishel<2' flightaware-mcp
-          ''
-        );
-      };
-      gitea = {
-        command = toString (
-          pkgs.writeShellScript "mcp-gitea" ''
-            export GITEA_HOST=https://git.lantian.pub
-            export GITEA_ACCESS_TOKEN=$(cat "${config.sops.secrets.mcp-gitea-api-key.path}")
-            exec ${lib.getExe pkgs.gitea-mcp-server} -t stdio
-          ''
-        );
-      };
-      google-maps = {
-        command = toString (
-          pkgs.writeShellScript "mcp-google-maps" ''
-            export GOOGLE_MAPS_API_KEY=$(cat "${config.sops.secrets.mcp-google-maps-api-key.path}")
-            exec ${pkgs.nodejs}/bin/npx -y @modelcontextprotocol/server-google-maps
-          ''
-        );
-      };
-      national-park-service = {
-        command = toString (
-          pkgs.writeShellScript "mcp-national-park-service" ''
-            export NPS_API_KEY=$(cat "${config.sops.secrets.mcp-national-park-service-api-key.path}")
-            exec ${pkgs.nodejs}/bin/npx -y mcp-server-nationalparks
-          ''
-        );
-      };
-      tavily = {
-        command = toString (
-          pkgs.writeShellScript "mcp-tavily" ''
-            exec ${lib.getExe pkgs.mcp-proxy} \
-              -H Authorization "Bearer $(cat ${config.sops.secrets.mcp-tavily-api-key.path})" \
-              --transport streamablehttp \
-              "https://mcp.tavily.com/mcp"
-          ''
-        );
-      };
-    }
-    // lib.optionalAttrs config.virtualisation.libvirtd.enable {
-      libvirt = {
-        command = lib.getExe pkgs.mcp-libvirt;
       };
     };
+
+    lantian.harden.mcp-proxy.enable = true;
   };
 }
