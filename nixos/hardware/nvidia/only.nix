@@ -26,7 +26,7 @@
   };
 
   environment.systemPackages = [
-    pkgs.nvtopPackages.full
+    pkgs.nvtop
   ];
 
   programs.firefox.preferences = {

@@ -12,6 +12,8 @@ let
   libxcrypt = (mv.at "26.05").libxcrypt.override {
     enableHashes = "strong,sha256crypt";
   };
+
+  qemuPkgs = mv.at (mv.revOf "qemu" "10.2.2");
 in
 import (inputs.proxmox-nixos + "/pkgs") {
   pkgs = prev // {
@@ -21,8 +23,19 @@ import (inputs.proxmox-nixos + "/pkgs") {
         final.lib.callPackageWith (
           final
           // {
-            # PVE depends on GlusterFS support removed in later QEMU
-            qemu = mv.versions.qemu."10.2.2";
+            # PVE depends on GlusterFS support removed in later QEMU.
+            # QEMU 11.1.3's configure checks qemu.qmp/setuptools/wheel via
+            # Python, so provide them from the same nixpkgs as the Python 3.13
+            # stdenv QEMU uses.
+            qemu = qemuPkgs.qemu.overrideAttrs (old: {
+              nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [
+                qemuPkgs.python3Packages.distlib
+                qemuPkgs.python3Packages.setuptools
+                qemuPkgs.python3Packages.wheel
+                qemuPkgs.python3Packages.qemu-qmp
+                qemuPkgs.python3Packages.python
+              ];
+            });
             # PVE's Makefiles resolve fuse through pkg-config in the same call
             # as glib-2.0, and fuse3 ships no fuse.pc
             fuse = mv.versions.fuse."2.9.9";

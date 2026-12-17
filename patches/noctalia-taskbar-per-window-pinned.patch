@@ -1,6 +1,6 @@
 --- a/src/shell/bar/widgets/taskbar_widget.cpp
 +++ b/src/shell/bar/widgets/taskbar_widget.cpp
-@@ -366,7 +366,13 @@
+@@ -368,7 +368,13 @@
    if (m_groupByWorkspace || m_widgetName.empty()) {
      return false;
    }
@@ -15,7 +15,7 @@
  }
  
  float TaskbarWidget::pointerMainOnStrip(const InputArea& area, float localX, float localY) const {
-@@ -711,34 +717,24 @@
+@@ -713,40 +719,30 @@
        continue;
      }
  
@@ -33,6 +33,15 @@
 +      windowTile.instanceCount = 1;
 +      if (windowTile.idLower.empty()) {
 +        windowTile.idLower = entry.idLower;
++      }
++      if (windowTile.startupWmClassLower.empty()) {
++        windowTile.startupWmClassLower = entry.startupWmClassLower;
++      }
++      if (m_configService.config().shell.appIconSource == AppIconSource::DESKTOP) {
++        if (auto icon = resolveIconName(entry.icon); !icon.path.empty()) {
++          windowTile.icon = std::move(icon);
++          windowTile.iconPixels.reset();
++        }
        }
 -    }
 -
@@ -51,22 +60,24 @@
 -    if (tile.startupWmClassLower.empty()) {
 -      tile.startupWmClassLower = entry.startupWmClassLower;
 -    }
+-    if (m_configService.config().shell.appIconSource == AppIconSource::DESKTOP) {
+-      if (auto icon = resolveIconName(entry.icon); !icon.path.empty()) {
+-        tile.icon = std::move(icon);
+-        tile.iconPixels.reset();
++      if (windowTile.icon.path.empty()) {
++        windowTile.icon = resolveIcon(entry.id, entry.icon);
+       }
+-    }
 -    if (tile.icon.path.empty()) {
 -      tile.icon = resolveIcon(entry.id, entry.icon);
 -    }
 -    merged.push_back(std::move(tile));
 -    for (const std::size_t index : matching) {
-+      if (windowTile.startupWmClassLower.empty()) {
-+        windowTile.startupWmClassLower = entry.startupWmClassLower;
-+      }
-+      if (windowTile.icon.path.empty()) {
-+        windowTile.icon = resolveIcon(entry.id, entry.icon);
-+      }
 +      merged.push_back(std::move(windowTile));
        consumed[index] = true;
      }
    }
-@@ -1127,6 +1123,12 @@
+@@ -1137,6 +1133,12 @@
              return;
            }
            if (data.button == BTN_LEFT) {

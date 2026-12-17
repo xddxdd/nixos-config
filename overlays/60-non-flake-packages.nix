@@ -9,14 +9,29 @@ final: prev: {
   fastpit = final.pkgsStatic.callPackage ../pkgs/fastpit { };
   hp-keyboard-backlight = final.pkgsStatic.callPackage ../pkgs/hp-keyboard-backlight { };
   lantian-secrets = final.callPackage ../pkgs/lantian-secrets { };
-  luciole = inputs.luciole.packages."${prev.stdenv.hostPlatform.system}".default;
   markdown-apa7th-docx =
     inputs.markdown-apa7th-docx.packages."${prev.stdenv.hostPlatform.system}".default;
   mqvpn = final.callPackage ../pkgs/mqvpn { };
   nix-tree-rs = inputs.nix-tree-rs.packages."${prev.stdenv.hostPlatform.system}".default;
   picoforge = inputs.picoforge.packages."${prev.stdenv.hostPlatform.system}".picoforge;
   port-audit = final.pkgsStatic.callPackage ../pkgs/port-audit { };
-  sable-next = inputs.sable-next.packages."${prev.stdenv.hostPlatform.system}".sable-desktop;
+  sable-next =
+    let
+      packages = inputs.sable-next.packages."${prev.stdenv.hostPlatform.system}";
+      sable-unwrapped = packages.sable-unwrapped.overrideAttrs (old: {
+        cargoDeps = prev.rustPlatform.fetchCargoVendor {
+          inherit (old) src;
+          hash = "sha256-YkSObFhU9b7uatvEGhNqqZfEgX8UL21RpObvK1kiniw=";
+        };
+        pnpmDeps = prev.fetchPnpmDeps {
+          inherit (old) pname version src;
+          pnpm = prev.pnpm_12;
+          fetcherVersion = 4;
+          hash = "sha256-CH30qgF0gS11BBmjGLD89QAhP13KYZD4/c7QvxSgkQU=";
+        };
+      });
+    in
+    packages.sable-desktop.override { inherit sable-unwrapped; };
   sakura-share = final.pkgsStatic.callPackage ../pkgs/sakura-share { };
   skip-silence = final.pkgsStatic.callPackage ../pkgs/skip-silence { };
   smfc = final.pkgsStatic.callPackage ../pkgs/smfc { };

@@ -139,6 +139,8 @@ in
           discovery_url = "https://login.lantian.pub/.well-known/openid-configuration"
           client_id = "hydra"
           client_secret_file = "${config.sops.secrets.dex-hydra-secret.path}"
+          # Dex omits the optional nbf claim; Hydra requires it by default.
+          require_nbf = 0
           # Dex only puts `groups` into the issued ID token when the client
           # requests the `groups` scope; group name convention follows
           # grafana.nix / nextcloud.nix

@@ -5,24 +5,7 @@
   ...
 }:
 let
-  sources = pkgs.callPackage ../../helpers/_sources/generated.nix { };
   secret = import ../../helpers/fn/secret.nix { inherit pkgs lib inputs; };
-  dnscontrol = pkgs.buildGo127Module rec {
-    inherit (sources.dnscontrol-xddxdd) pname version src;
-    vendorHash = "sha256-j+wQsu5bSvm8oe9rIYyIV4hwfwTw4zkT0CypBM00d/s=";
-
-    ldflags = [
-      "-s"
-      "-w"
-    ];
-
-    preCheck = ''
-      # requires network
-      rm pkg/spflib/flatten_test.go pkg/spflib/parse_test.go
-    '';
-
-    meta.mainProgram = "dnscontrol";
-  };
 in
 ''
   set -euxo pipefail
@@ -43,7 +26,7 @@ in
   mkdir -p "$TEMP_DIR/zones"
 
   cd "$TEMP_DIR"
-  ${lib.getExe dnscontrol} $* && RET=0 || RET=$?
+  ${lib.getExe pkgs.dnscontrol} $* && RET=0 || RET=$?
   rm -rf "$CURR_DIR/zones"
   mv "$TEMP_DIR/zones" "$CURR_DIR/zones"
 

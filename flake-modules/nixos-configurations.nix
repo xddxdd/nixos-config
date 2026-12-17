@@ -36,6 +36,7 @@ let
     n:
     let
       inherit (LT.hosts."${n}") system;
+      pkgs = patchedPkgsFor system (pkgsNameFor n);
     in
     [
       (_: {
@@ -43,13 +44,13 @@ let
         system.stateVersion = LT.constants.stateVersion;
 
         # Force inherit nixpkgs
-        _module.args.pkgs = lib.mkForce (patchedPkgsFor system (pkgsNameFor n));
+        _module.args.pkgs = lib.mkForce pkgs;
       })
 
       # keep-sorted start
+      (import (pkgs.colmena.src + "/src/nix/hive/options.nix")).deploymentOptions
       (inputs.srvos + "/shared/common/update-diff.nix")
       (inputs.srvos + "/shared/common/well-known-hosts.nix")
-      inputs.colmena.nixosModules.deploymentOptions
       inputs.honkai-railway-grub-theme.nixosModules.${system}.default
       inputs.nix-gaming.nixosModules.platformOptimizations
       inputs.nur-xddxdd.nixosModules.nix-cache-attic

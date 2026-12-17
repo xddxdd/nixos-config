@@ -79,7 +79,7 @@ in
     nvidiaSwitchVFIOScript
     nvidiaSwitchCUDAScript
 
-    pkgs.nvtopPackages.full
+    pkgs.nvtop
   ];
 
   # Enable CUDA

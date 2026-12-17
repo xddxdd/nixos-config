@@ -11,9 +11,9 @@
     enable = true;
 
     # Clients
-    discord = {
+    discord.electron = {
       enable = true;
-      vencord.enable = true;
+      clientMod = "vencord";
       openASAR.enable = true;
     };
 

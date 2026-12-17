@@ -28,10 +28,6 @@ src.webpage = "https://peerfinder.dn42.dev/agent/peerfinder-agent.py"
 src.regex = "AGENT_VERSION = \"([0-9\\.]+)\""
 url.name = "peerfinder-agent.py"
 
-[dnscontrol-xddxdd]
-fetch.github = "xddxdd/dnscontrol"
-src.git = "https://github.com/xddxdd/dnscontrol.git"
-
 [grafana-falconlogscale-datasource]
 fetch.url = "https://github.com/grafana/falconlogscale-datasource/releases/download/v$ver/grafana-falconlogscale-datasource-$ver.zip"
 src.github = "grafana/falconlogscale-datasource"

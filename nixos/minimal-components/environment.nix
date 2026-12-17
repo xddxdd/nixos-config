@@ -66,7 +66,6 @@ in
 
   environment.systemPackages = with pkgs; [
     # keep-sorted start
-    bridge-utils
     curl
     dig
     e2fsprogs # chattr, lsattr

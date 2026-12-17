@@ -68,18 +68,6 @@
       sha256 = "sha256-nL4sIU3EQmKiTyGV+ljk4erz7ihYTsWkO0WlCzeKVV4=";
     };
   };
-  dnscontrol-xddxdd = {
-    pname = "dnscontrol-xddxdd";
-    version = "e6593f9308f4bc1d56298055ad43f7585ff7e78b";
-    src = fetchFromGitHub {
-      owner = "xddxdd";
-      repo = "dnscontrol";
-      rev = "e6593f9308f4bc1d56298055ad43f7585ff7e78b";
-      fetchSubmodules = false;
-      sha256 = "sha256-dVkXRoqOySIBuL0Jq7AuY3eFTP5bbmib1Vwgw5VxOHg=";
-    };
-    date = "2026-12-06";
-  };
   grafana-falconlogscale-datasource = {
     pname = "grafana-falconlogscale-datasource";
     version = "1.10.8";

@@ -28,11 +28,6 @@
       url = "github:brsvh/chinese-fonts-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    colmena = {
-      url = "github:nix-community/colmena";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.stable.follows = "nixpkgs";
-    };
     country-ip-blocks = {
       url = "github:ipverse/country-ip-blocks";
       flake = false;
@@ -66,10 +61,6 @@
       inputs.flake-parts.follows = "flake-parts";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.systems.follows = "systems";
-    };
-    luciole = {
-      url = "github:noctalia-dev/luciole/main";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     markdown-apa7th-docx = {
       url = "github:xddxdd/markdown-apa7th-docx";
@@ -114,7 +105,6 @@
     nix-tree-rs = {
       url = "github:Mic92/nix-tree-rs";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-parts.follows = "flake-parts";
     };
     nixcord = {
       url = "github:kaylorben/nixcord";

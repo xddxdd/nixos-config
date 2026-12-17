@@ -4,6 +4,9 @@
   inputs,
   ...
 }:
+let
+  chineseFonts = inputs.chinese-fonts-overlay.packages.${pkgs.stdenv.hostPlatform.system};
+in
 {
   fonts.fontDir.enable = true;
   fonts.packages =
@@ -44,10 +47,21 @@
         wqy_zenhei
       ]
       ++ builtins.attrValues (
-        lib.removeAttrs inputs.chinese-fonts-overlay.packages."${pkgs.stdenv.hostPlatform.system}" [
+        lib.removeAttrs chineseFonts [
           "xiaomi-fonts"
+          "all-fonts"
+          "apple-fonts"
+          "ridi-fonts"
         ]
       )
+      ++ builtins.filter (
+        drv:
+        !(builtins.elem drv.pname [
+          "apple-sf-pro"
+          "apple-sf-compact"
+          "ridibatang"
+        ])
+      ) (chineseFonts.apple-fonts.fontMembers ++ chineseFonts.ridi-fonts.fontMembers)
     );
 
   # https://keqingrong.cn/blog/2019-10-01-how-to-display-all-chinese-characters-on-the-computer/
