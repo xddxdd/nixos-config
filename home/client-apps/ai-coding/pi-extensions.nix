@@ -26,6 +26,7 @@ in
   # patches/pi-web-disabled-packages.patch.
   home.file.".pi/agent/pi-web.json".text = builtins.toJSON {
     disabledPackages = [
+      "npm:@gamaraan/ask-tool"
       "npm:@monotykamary/pi-tps"
     ];
   };
