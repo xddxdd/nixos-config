@@ -12,11 +12,13 @@ let
   # equal another provider's prefix plus model name.
   # doCheck is off because upstream tests assert that bare names stay registered.
   # The second patch skips the control panel's confirmation gate for plugins
-  # outside the official registry.
+  # outside the official registry. The third patch raises the default Codex
+  # template context window to 1M for models without their own metadata.
   cli-proxy-api = pkgs.llm-agents.cli-proxy-api.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [
       ../../patches/cliproxyapi-prefix-only-models.patch
       ../../patches/cliproxyapi-skip-plugin-install-gate.patch
+      ../../patches/cliproxyapi-default-context-1m.patch
     ];
     doCheck = false;
     doInstallCheck = false;

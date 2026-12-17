@@ -1,0 +1,14 @@
+diff --git a/internal/client/codex/models/models.go b/internal/client/codex/models/models.go
+--- a/internal/client/codex/models/models.go
++++ b/internal/client/codex/models/models.go
+@@ -282,6 +282,10 @@
+ 				defaultTemplate = cloneCodexClientModelMap(model)
+ 			}
+ 		}
++		if defaultTemplate != nil {
++			defaultTemplate["context_window"] = 1000000
++			defaultTemplate["max_context_window"] = 1000000
++		}
+ 	}
+ 
+ 	codexClientModelTemplatesLoaded = true
