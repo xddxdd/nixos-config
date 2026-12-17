@@ -126,17 +126,10 @@ in
         text/gemini gmi;
       }
 
-      map $http_user_agent $is_not_healthcheck_user_agent {
-        default                   1;
-        "~*Blackbox\ Exporter"    0;
-        ~*UptimeRobot             0;
-        ~GcoreHealthcheckAgent    0;
-      }
-
       log_format main '$remote_addr $host $remote_user [$time_local] "$request" '
                       '$status $body_bytes_sent "$http_referer" "$http_user_agent" '
                       'JA4=$http_ssl_ja4 JA4H=$http_ssl_ja4h JA4ONE=$http_ssl_ja4one';
-      access_log syslog:server=unix:/dev/log,nohostname main if=$is_not_healthcheck_user_agent;
+      access_log syslog:server=unix:/dev/log,nohostname main;
 
       # set to aio on; for io_uring support
       aio on;
