@@ -57,6 +57,12 @@ in
     after = [ "network.target" ];
     wantedBy = [ "multi-user.target" ];
 
+    preStart = ''
+      for plugin in ${pkgs.cliproxyapi-plugins}/*${pkgs.stdenv.hostPlatform.extensions.sharedLibrary}; do
+        ${lib.getExe' pkgs.coreutils "install"} -Dm755 "$plugin" "/var/lib/cliproxyapi/plugins/${pkgs.stdenv.hostPlatform.go.GOOS}/${pkgs.stdenv.hostPlatform.go.GOARCH}/''${plugin##*/}"
+      done
+    '';
+
     serviceConfig = {
       ExecStart = lib.getExe cli-proxy-api;
       Restart = "always";
@@ -70,6 +76,10 @@ in
     };
 
     environment.CPA_REDUCTANT_MODEL_DIR = "${cpa-reductant-model}";
+    confinement.packages = [
+      pkgs.cliproxyapi-plugins
+      pkgs.coreutils
+    ];
   };
   lantian.harden.cliproxyapi = {
     enable = true;

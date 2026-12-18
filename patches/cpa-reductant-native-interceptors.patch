@@ -1,0 +1,185 @@
+diff --git a/internal/adapter/cpa.go b/internal/adapter/cpa.go
+index a8bc586..9ea2192 100644
+--- a/internal/adapter/cpa.go
++++ b/internal/adapter/cpa.go
+@@ -219,16 +219,10 @@ func (p *Plugin) Dispatch(method string, input []byte) (any, error) {
+ 			return nil, err
+ 		}
+ 		p.engine.Update(cfg)
+-		protocols := config.SupportedProtocols()
+ 		return map[string]any{
+ 			"schema_version": negotiatedSchemaVersion(p.hostSchemaVersion.Load()),
+ 			"metadata":       config.Metadata(),
+ 			"capabilities": map[string]any{
+-				"model_router":                                    true,
+-				"executor":                                        true,
+-				"executor_model_scope":                            "static",
+-				"executor_input_formats":                          protocols,
+-				"executor_output_formats":                         protocols,
+ 				"request_interceptor":                             true,
+ 				"request_interceptor_omit_body_after":             true,
+ 				"request_lifecycle_plugin":                        true,
+diff --git a/internal/adapter/cpa_test.go b/internal/adapter/cpa_test.go
+index 63566ec..fa59bb4 100644
+--- a/internal/adapter/cpa_test.go
++++ b/internal/adapter/cpa_test.go
+@@ -105,10 +105,10 @@ func TestModelRouteSupportedAndSkippedCases(t *testing.T) {
+ 		t.Fatalf("register: %v", err)
+ 	}
+ 	caps := reg.(map[string]any)["capabilities"].(map[string]any)
+-	inputs := caps["executor_input_formats"].([]string)
+-	outputs := caps["executor_output_formats"].([]string)
+-	if len(inputs) != len(config.SupportedProtocols()) || len(outputs) != len(config.SupportedProtocols()) {
+-		t.Fatalf("unexpected formats: in=%v out=%v", inputs, outputs)
++	for _, capKey := range []string{"model_router", "executor", "executor_model_scope", "executor_input_formats", "executor_output_formats"} {
++		if _, exists := caps[capKey]; exists {
++			t.Fatalf("unexpected capability %s in %#v", capKey, caps)
++		}
+ 	}
+ 
+ 	for _, capKey := range []string{"request_interceptor", "request_interceptor_omit_body_after", "request_lifecycle_plugin", "response_interceptor", "response_interceptor_omit_request_bodies", "response_stream_interceptor", "stream_chunk_omit_request_bodies_on_header_init"} {
+diff --git a/internal/adapter/interceptor.go b/internal/adapter/interceptor.go
+index 49a6cf1..c935914 100644
+--- a/internal/adapter/interceptor.go
++++ b/internal/adapter/interceptor.go
+@@ -35,6 +35,9 @@ type interceptSession struct {
+ 	bytesOut     int
+ 	lastCapFlush time.Time
+ 	captureDirty bool
++
++	terminalBuf  []byte
++	terminalSeen bool
+ }
+ 
+ func (p *Plugin) putSession(requestID string, sess *interceptSession) {
+@@ -102,7 +105,7 @@ func (p *Plugin) handleRequestInterceptBefore(req requestInterceptRequest) plugi
+ 	if requestedModel == "" {
+ 		requestedModel = strings.TrimSpace(req.Model)
+ 	}
+-	if !p.engine.Config().AllowsModel(protocol, requestedModel) || !shouldSkipRoute(protocol, req.Stream, req.Body, req.Metadata) {
++	if !p.engine.Config().AllowsModel(protocol, requestedModel) {
+ 		return pluginapi.RequestInterceptResponse{}
+ 	}
+ 	if !json.Valid(req.Body) {
+@@ -223,10 +226,17 @@ func (p *Plugin) handleResponseInterceptStreamChunk(req streamChunkInterceptRequ
+ 	if _, err := sess.writer.Write(payload); err != nil {
+ 		return pluginapi.StreamChunkInterceptResponse{}
+ 	}
++	if !sess.terminalSeen && observePluginTerminalChunk(payload, &sess.terminalBuf) {
++		sess.terminalSeen = true
++		sess.writer.Finish()
++	}
+ 	if sess.buffer.Len() == 0 {
+ 		return pluginapi.StreamChunkInterceptResponse{DropChunk: true}
+ 	}
+ 	outBytes := bytes.Clone(sess.buffer.Bytes())
++	if sess.normalizer.bareJSON {
++		outBytes = unwrapBareJSONFrames(outBytes)
++	}
+ 	sess.bytesOut += len(outBytes)
+ 	if sess.restoredCap != nil {
+ 		sess.restoredCap.Write(outBytes)
+diff --git a/internal/adapter/interceptor_test.go b/internal/adapter/interceptor_test.go
+index 5cda680..25d51ec 100644
+--- a/internal/adapter/interceptor_test.go
++++ b/internal/adapter/interceptor_test.go
+@@ -129,8 +129,8 @@ func TestInterceptorFallbackCountTokensGeminiAndNoOps(t *testing.T) {
+ 		t.Fatalf("register: %v", err)
+ 	}
+ 
+-	// 1. Streaming model_router request must be a no-op in interceptor hooks.
+-	noopBefore, err := p.Dispatch(pluginabi.MethodRequestInterceptBefore, mustJSON(t, requestInterceptRequest{
++	// 1. Streaming requests are handled by the native request/stream interceptors.
++	streamBefore, err := p.Dispatch(pluginabi.MethodRequestInterceptBefore, mustJSON(t, requestInterceptRequest{
+ 		RequestInterceptRequest: pluginapi.RequestInterceptRequest{
+ 			RequestID:      "req-routed-stream",
+ 			SourceFormat:   config.ProtocolClaude,
+@@ -142,13 +142,25 @@ func TestInterceptorFallbackCountTokensGeminiAndNoOps(t *testing.T) {
+ 		},
+ 	}))
+ 	if err != nil {
+-		t.Fatalf("noop intercept before: %v", err)
++		t.Fatalf("stream intercept before: %v", err)
+ 	}
+-	if resp := noopBefore.(pluginapi.RequestInterceptResponse); resp.Terminate || len(resp.Body) != 0 {
+-		t.Fatalf("expected routed stream request to be a no-op in intercept_before, got %+v", resp)
++	if resp := streamBefore.(pluginapi.RequestInterceptResponse); resp.Terminate || len(resp.Body) == 0 || strings.Contains(string(resp.Body), term) {
++		t.Fatalf("expected masked stream request in intercept_before, got %+v", resp)
+ 	}
+-	if p.getSession("req-routed-stream") != nil {
+-		t.Fatal("expected no interceptor session for routed stream request")
++	if p.getSession("req-routed-stream") == nil {
++		t.Fatal("expected interceptor session for stream request")
++	}
++	if _, err := p.Dispatch(pluginabi.MethodRequestComplete, mustJSON(t, requestCompletionRequest{
++		RequestCompletion: pluginapi.RequestCompletion{
++			RequestID:    "req-routed-stream",
++			SourceFormat: config.ProtocolClaude,
++			Model:        "claude-sonnet-test",
++			Stream:       true,
++			Outcome:      pluginapi.RequestCompletionSucceeded,
++			StatusCode:   http.StatusOK,
++		},
++	})); err != nil {
++		t.Fatalf("stream request complete: %v", err)
+ 	}
+ 
+ 	// 1b. Non-streaming Claude and Responses compaction requests are handled natively via interceptors.
+diff --git a/internal/adapter/stream.go b/internal/adapter/stream.go
+index 8c7eca2..9bb1c0a 100644
+--- a/internal/adapter/stream.go
++++ b/internal/adapter/stream.go
+@@ -18,6 +18,7 @@ type streamPayloadNormalizer struct {
+ 	alt          string
+ 	contentType  string
+ 	sawSSE       bool
++	bareJSON     bool
+ }
+ 
+ func (n *streamPayloadNormalizer) Normalize(payload []byte) []byte {
+@@ -42,6 +43,7 @@ func (n *streamPayloadNormalizer) Normalize(payload []byte) []byte {
+ 		return payload
+ 	}
+ 	if json.Valid(trimmed) {
++		n.bareJSON = true
+ 		return wrapSSEDataFrame(trimmed)
+ 	}
+ 	if bytes.IndexByte(trimmed, '\n') < 0 {
+@@ -193,3 +195,37 @@ type sseBuffer struct {
+ 
+ func (b *sseBuffer) Header() http.Header { return b.headers }
+ func (*sseBuffer) WriteHeader(int)       {}
++
++// unwrapBareJSONFrames converts SSE frames produced for bare-JSON stream chunks back
++// to the chunk framing the host expects. When a held chunk merges multiple restored
++// events, later frames carry the `data: ` prefix the host adds to the first frame.
++func unwrapBareJSONFrames(out []byte) []byte {
++	frames := bytes.Split(out, []byte("\n\n"))
++	jsonFrames := make([][]byte, 0, len(frames))
++	for _, frame := range frames {
++		frame = bytes.TrimSpace(frame)
++		if len(frame) == 0 {
++			continue
++		}
++		var dataLines [][]byte
++		for _, line := range bytes.Split(frame, []byte("\n")) {
++			line = bytes.TrimSpace(line)
++			if !bytes.HasPrefix(line, []byte("data:")) {
++				continue
++			}
++			if data := bytes.TrimSpace(line[len("data:"):]); len(data) > 0 {
++				dataLines = append(dataLines, data)
++			}
++		}
++		if len(dataLines) > 0 {
++			jsonFrames = append(jsonFrames, bytes.Join(dataLines, []byte("\n")))
++		}
++	}
++	if len(jsonFrames) == 0 {
++		return out
++	}
++	if len(jsonFrames) == 1 {
++		return jsonFrames[0]
++	}
++	return bytes.Join(jsonFrames, []byte("\n\ndata: "))
++}

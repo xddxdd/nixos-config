@@ -4,6 +4,7 @@ final: prev: {
   asterisk-never-gonna = final.callPackage ../pkgs/asterisk-never-gonna { };
   base-commands = final.callPackage ../pkgs/base-commands { };
   bgp-speaker = final.pkgsStatic.callPackage ../pkgs/bgp-speaker { };
+  cliproxyapi-plugins = final.callPackage ../pkgs/cliproxyapi-plugins { };
   crychic = inputs.crychic.packages."${prev.stdenv.hostPlatform.system}".crychic;
   dn42-peerfinder = final.pkgsStatic.callPackage ../pkgs/dn42-peerfinder { };
   fastpit = final.pkgsStatic.callPackage ../pkgs/fastpit { };
