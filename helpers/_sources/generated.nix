@@ -213,15 +213,15 @@
   };
   nvidia-patch = {
     pname = "nvidia-patch";
-    version = "7cff7e2aace504f46fa088cd5ee02889350494fb";
+    version = "5acfc6da2688ee42a46e25d2ffbc531166166fc1";
     src = fetchFromGitHub {
       owner = "keylase";
       repo = "nvidia-patch";
-      rev = "7cff7e2aace504f46fa088cd5ee02889350494fb";
+      rev = "5acfc6da2688ee42a46e25d2ffbc531166166fc1";
       fetchSubmodules = false;
-      sha256 = "sha256-CuZF4n1kTp/UAgdD5COv/dTvcr04GlMTR2ABjPdlzEw=";
+      sha256 = "sha256-n/CIbnc9paJNReWykOrnhAi5FXb2QziXeoRfrIe+KEg=";
     };
-    date = "2026-11-27";
+    date = "2026-12-17";
   };
   openspeedtest = {
     pname = "openspeedtest";
