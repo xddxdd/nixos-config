@@ -41,6 +41,14 @@ in
       ];
       parsers.s02Enrich = [
         {
+          name = "lantian/ltnet-whitelist";
+          description = "Whitelist events from LTNET address ranges";
+          whitelist = {
+            reason = "LTNET addresses are not external attack sources";
+            cidr = LT.constants.ltnet.IPv4 ++ LT.constants.ltnet.IPv6;
+          };
+        }
+        {
           name = "lantian/attic-whitelist";
           description = "Exclude the attic placeholder vhost from HTTP scenarios";
           filter = "evt.Meta.service == 'http' && evt.Meta.target_fqdn == 'attic.xuyh0120.win' && evt.Meta.log_type in ['http_access-log', 'http_error-log']";
