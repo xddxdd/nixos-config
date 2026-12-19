@@ -49,6 +49,17 @@ in
           };
         }
         {
+          name = "lantian/cache-whitelist";
+          description = "Exclude Nix cache lookups on cache.lantian.pub from HTTP scenarios";
+          filter = "evt.Meta.service == 'http' && evt.Meta.target_fqdn == 'cache.lantian.pub' && evt.Meta.log_type in ['http_access-log', 'http_error-log']";
+          whitelist = {
+            reason = "cache.lantian.pub serves Nix caches whose paths legitimately 404 on missing objects";
+            expression = [
+              "evt.Parsed.verb in ['GET', 'HEAD']"
+            ];
+          };
+        }
+        {
           name = "lantian/fastpit-crawl-whitelist";
           description = "Exclude the fastpit vhost from HTTP crawl detection";
           filter = "evt.Meta.service == 'http' && evt.Meta.target_fqdn == 'posts.lantian.pub' && evt.Meta.log_type in ['http_access-log', 'http_error-log']";
