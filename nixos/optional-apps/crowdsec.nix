@@ -49,6 +49,17 @@ in
           };
         }
         {
+          name = "lantian/fastpit-crawl-whitelist";
+          description = "Exclude the fastpit vhost from HTTP crawl detection";
+          filter = "evt.Meta.service == 'http' && evt.Meta.target_fqdn == 'posts.lantian.pub' && evt.Meta.log_type in ['http_access-log', 'http_error-log']";
+          whitelist = {
+            reason = "posts.lantian.pub generates many distinct GET/HEAD paths by design";
+            expression = [
+              "evt.Parsed.verb in ['GET', 'HEAD']"
+            ];
+          };
+        }
+        {
           name = "lantian/attic-whitelist";
           description = "Exclude the attic placeholder vhost from HTTP scenarios";
           filter = "evt.Meta.service == 'http' && evt.Meta.target_fqdn == 'attic.xuyh0120.win' && evt.Meta.log_type in ['http_access-log', 'http_error-log']";
