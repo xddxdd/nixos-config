@@ -80,6 +80,7 @@ rec {
     Prometheus.NUTExporter = 9199;
     Prometheus.CoreDNS = 9253;
     Prometheus.BirdExporter = 9324;
+    VictoriaLogsBackend = 9428;
     Prometheus.KnotExporter = 9433;
     Prometheus.StorageBoxExporter = 9509;
     Prometheus.WireGuardExporter = 9586;
@@ -120,6 +121,7 @@ rec {
     Dex = 13403;
     UniAPI = 13437;
     CLIProxyAPI = 13438;
+    CrowdSec.LAPI = 13439;
     LanCacheDNS = 13453;
     Immich = 13466;
     Radicale = 13532;

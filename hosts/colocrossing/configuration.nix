@@ -22,6 +22,7 @@
     ../../nixos/optional-apps/bluesky-pds.nix
     ../../nixos/optional-apps/byparr.nix
     ../../nixos/optional-apps/cliproxyapi.nix
+    ../../nixos/optional-apps/crowdsec.nix
     ../../nixos/optional-apps/dex.nix
     ../../nixos/optional-apps/fastpit.nix
     ../../nixos/optional-apps/flapalerted.nix

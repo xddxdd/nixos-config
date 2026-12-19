@@ -13,7 +13,7 @@ let
   '';
   proxyLocation = {
     # 不带 URI，保留 JSON 摄取和 LogsQL 查询的原始路径。
-    proxyPass = "http://127.0.0.1:9428";
+    proxyPass = "http://127.0.0.1:${LT.portStr.VictoriaLogsBackend}";
     proxyNoTimeout = true;
   };
   queryLocation = proxyLocation // {
@@ -26,7 +26,7 @@ in
 {
   services.victorialogs = {
     enable = true;
-    listenAddress = "127.0.0.1:9428";
+    listenAddress = "127.0.0.1:${LT.portStr.VictoriaLogsBackend}";
     extraOptions = [ "-retentionPeriod=30d" ];
   };
 
