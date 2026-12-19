@@ -10,6 +10,7 @@ let
     patches = (old.patches or [ ]) ++ [
       ../../patches/pi-web-raw-model-id.patch
       ../../patches/pi-web-disabled-packages.patch
+      ../../patches/pi-web-disable-service-worker.patch
     ];
   });
 in
