@@ -39,6 +39,19 @@ in
         (journalLogs "nginx.service")
         (journalLogs "asterisk.service")
       ];
+      parsers.s02Enrich = [
+        {
+          name = "lantian/attic-whitelist";
+          description = "Exclude the attic placeholder vhost from HTTP scenarios";
+          filter = "evt.Meta.service == 'http' && evt.Meta.target_fqdn == 'attic.xuyh0120.win' && evt.Meta.log_type in ['http_access-log', 'http_error-log']";
+          whitelist = {
+            reason = "attic.xuyh0120.win returns 400 for every path after the cache migration";
+            expression = [
+              "evt.Meta.http_status in ['400', '403', '404']"
+            ];
+          };
+        }
+      ];
       parsers.s01Parse = [
         {
           name = "lantian/nginx-custom-logs";
