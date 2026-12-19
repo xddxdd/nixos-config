@@ -8,9 +8,9 @@
   },
   {
     "pname": "all-api-hub",
-    "version": "4.14.0",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5398383/all_api_hub-4.14.0.xpi",
-    "hash": "sha256-K1uw6zuEPmCcZiruqX6OxgDIkNLR58qYTzYxR8PlDmw=",
+    "version": "4.15.0",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5428497/all_api_hub-4.15.0.xpi",
+    "hash": "sha256-HRGGRliXTQ/zHTAtPKZb+9OmZTauAlrJcZ/fw0k7WJw=",
     "addonId": "{bc73541a-133d-4b50-b261-36ea20df0d24}"
   },
   {
@@ -155,9 +155,9 @@
   },
   {
     "pname": "read-frog-open-ai-translator",
-    "version": "1.68.3",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5393533/read_frog_open_ai_translator-1.68.3.xpi",
-    "hash": "sha256-+j2yUzmmjc2A2WD/9f+Ztp9gtPX0Hr297OLbiio/zjg=",
+    "version": "1.70.0",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5425446/read_frog_open_ai_translator-1.70.0.xpi",
+    "hash": "sha256-M29AYNG5D1YXk6oez4QGdA0b6dG+9HgQlGLbjZMmwi0=",
     "addonId": "{bd311a81-4530-4fcc-9178-74006155461b}"
   },
   {
@@ -225,9 +225,9 @@
   },
   {
     "pname": "wappalyzer",
-    "version": "6.12.11",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5398747/wappalyzer-6.12.11.xpi",
-    "hash": "sha256-OeAAM07HaypwMh/NJHuQqduqzwW1H7fw2RCkFYjOzUA=",
+    "version": "6.12.15",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5430516/wappalyzer-6.12.15.xpi",
+    "hash": "sha256-sjq6lBw359EQb4GN9DJZZUyYGrtq2TsduqLtxfHBR68=",
     "addonId": "wappalyzer@crunchlabz.com"
   }
 ]

@@ -65,7 +65,7 @@
     src = fetchurl {
       url = "https://peerfinder.dn42.dev/agent/peerfinder-agent.py?ver=1.2.0";
       name = "peerfinder-agent.py";
-      sha256 = "sha256-nL4sIU3EQmKiTyGV+ljk4erz7ihYTsWkO0WlCzeKVV4=";
+      sha256 = "sha256-2UeA3e1Np/uAbbNG0oVSknayjbAAV6yo8MUgzYM+TBg=";
     };
   };
   grafana-falconlogscale-datasource = {
