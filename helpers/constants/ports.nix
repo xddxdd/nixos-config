@@ -59,6 +59,7 @@ rec {
     I2P.SAM = 7656;
     OCFS2 = 7777;
     Radarr = 7878;
+    BirdLgproxy = 8000;
     ArchiveTeam = 8001;
     Proxmox = 8006;
     JProxy = 8117;

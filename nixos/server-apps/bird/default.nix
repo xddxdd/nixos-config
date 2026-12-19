@@ -17,6 +17,7 @@ let
   ltnetBirdPorts = birdPorts // {
     tcpPorts = birdPorts.tcpPorts // {
       "${LT.portStr.Prometheus.BirdExporter}".type = "local";
+      "${LT.portStr.BirdLgproxy}".type = "local";
     };
   };
 in
@@ -175,7 +176,7 @@ in
     path = [ pkgs.traceroute ];
     environment = {
       BIRD_SOCKET = "/run/bird/bird.ctl";
-      BIRDLG_LISTEN = "${LT.this.ltnet.IPv4}:8000";
+      BIRDLG_LISTEN = "${LT.this.ltnet.IPv4}:${LT.portStr.BirdLgproxy}";
       BIRDLG_TRACEROUTE_BIN = lib.getExe' pkgs.traceroute "traceroute";
     };
     after = [ "bird.service" ];
