@@ -45,7 +45,7 @@ in
     networks = {
       "000001" = {
         name = "ltnet";
-        mtu = 1400;
+        mtu = 1280;
         multicastLimit = 256;
         routes = ztRoutes;
         members = LT.zerotier.hosts;
