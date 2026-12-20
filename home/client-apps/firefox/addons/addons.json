@@ -36,9 +36,9 @@
   },
   {
     "pname": "cardpointers-x",
-    "version": "8.1.8",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5386938/cardpointers_x-8.1.8.xpi",
-    "hash": "sha256-9NmsiDEp9o5q+kyW2otai5vgbw+ZrGTuBpJwi555CfA=",
+    "version": "8.1.9",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5433417/cardpointers_x-8.1.9.xpi",
+    "hash": "sha256-ESi4LIWeeQZCytUf9eeJXiKnmF8E9ZsXbjGFLK3HaFY=",
     "addonId": "firefox@cardpointers.com"
   },
   {
@@ -148,9 +148,9 @@
   },
   {
     "pname": "pt-depiler",
-    "version": "0.0.6.2205",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5395243/pt_depiler-0.0.6.2205.xpi",
-    "hash": "sha256-hMmcLfEq05LXidIwUqTkl33rIvNgRU2Xibhx+ycFwcA=",
+    "version": "0.0.6.2234",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5434985/pt_depiler-0.0.6.2234.xpi",
+    "hash": "sha256-XU+O+xuS2NkezBhn1uHRFMXeKqb4SWa4QMpqqoU1ouQ=",
     "addonId": "ptdepiler.ptplugins@gmail.com"
   },
   {
