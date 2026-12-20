@@ -8,11 +8,11 @@ let
     # Default routing to home router
     {
       target = "0.0.0.0/0";
-      via = defaultGatewayHost.ltnet.IPv4;
+      via = LT.hosts.lt-home-router.ltnet.IPv4;
     }
     {
       target = "::/0";
-      via = "fdbc:f9dc:67ad::204";
+      via = LT.hosts.lt-home-router.ltnet.IPv6;
     }
 
     # SideStore

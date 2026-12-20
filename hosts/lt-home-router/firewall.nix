@@ -198,6 +198,13 @@ in
         priority = LT.firewallPriorities.preService;
         text = ''meta nfproto ipv4 iifname "ns-*" oifname "eth0*" masquerade'';
       }
+      # ZeroTier clients reaching the home LAN through the router need a
+      # LAN-side source address so hosts whose default route is a VPN tunnel
+      # still send replies back over eth0*.
+      {
+        priority = LT.firewallPriorities.preService;
+        text = ''meta nfproto ipv4 iifname "zt*" oifname "eth0*" masquerade'';
+      }
       # Hairpin NAT for LAN clients reaching the router's public IP.
       {
         priority = LT.firewallPriorities.service;
