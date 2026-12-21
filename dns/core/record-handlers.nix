@@ -65,8 +65,8 @@ in
         args.preference
         args.terminalFlag
         args.service
-        # Workaround DNSControl bug
-        (lib.replaceStrings [ "\\" ] [ "\\\\\\\\" ] args.regexp)
+        # Workaround DNSControl bug: NAPTR regexp is emitted unescaped, so pre-double the backslash
+        (lib.replaceStrings [ "\\" ] [ "\\\\" ] args.regexp)
         args.target
       ];
     NS = args: record "NS" args [ args.target ];
