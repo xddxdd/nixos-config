@@ -8,7 +8,8 @@ let
   loggingConf = {
     Serilog = {
       Using = [ "Serilog.Sinks.Console" ];
-      MinimumLevel = "Warning";
+      # CrowdSec LePresidente/jellyfin-logs needs authentication denial logs.
+      MinimumLevel = "Information";
       WriteTo = [ { Name = "Console"; } ];
       Enrich = [
         "FromLogContext"

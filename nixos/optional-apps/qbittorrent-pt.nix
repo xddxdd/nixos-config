@@ -68,6 +68,14 @@ in
       MemoryDenyWriteExecute = lib.mkForce false;
     };
   };
+  lantian.logging.victorialogs.fileLogs = [
+    {
+      tag = "qbittorrent-pt";
+      job = "qbittorrent";
+      path = "/var/lib/qbittorrent-pt/qBittorrent/data/logs/qbittorrent.log";
+    }
+  ];
+
   lantian.harden.qbittorrent-pt = {
     enable = true;
     enableTripwire = true;

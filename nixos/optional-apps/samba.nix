@@ -69,6 +69,8 @@ in
         "server min protocol" = "NT1";
         "lanman auth" = "yes";
         "ntlm auth" = "yes";
+        # CrowdSec crowdsecurity/smb-logs needs Samba auth audit lines in log.smbd.
+        "log level" = "2";
       };
 
       "printers" = {
@@ -82,6 +84,14 @@ in
   services.samba-wsdd = {
     enable = true;
   };
+
+  lantian.logging.victorialogs.fileLogs = [
+    {
+      tag = "smb";
+      job = "smb";
+      path = "/var/log/samba/log.smbd";
+    }
+  ];
 
   systemd.services = lib.genAttrs [ "samba-nmbd" "samba-smbd" "samba-winbindd" "samba-wsdd" ] (n: {
     serviceConfig = {

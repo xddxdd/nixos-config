@@ -32,7 +32,8 @@
         KEYWORDS = "go,git,self-hosted,gitea";
       };
       log = {
-        LEVEL = "Error";
+        # CrowdSec LePresidente/gitea-logs needs failed auth (Warn) and router 401 (Info) logs.
+        LEVEL = "Info";
       };
       server = {
         LANDING_PAGE = "explore";

@@ -66,7 +66,8 @@ in
       };
       log = {
         mode = "syslog";
-        level = "error";
+        # CrowdSec LePresidente/grafana-logs needs auth failures, which error level omits.
+        level = "info";
       };
       server = {
         protocol = "socket";

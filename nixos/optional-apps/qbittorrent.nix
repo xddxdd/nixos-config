@@ -39,6 +39,14 @@
     MemoryDenyWriteExecute = lib.mkForce false;
   };
 
+  lantian.logging.victorialogs.fileLogs = [
+    {
+      tag = "qbittorrent";
+      job = "qbittorrent";
+      path = "/var/lib/qbittorrent/qBittorrent/data/logs/qbittorrent.log";
+    }
+  ];
+
   lantian.harden.qbittorrent.etc = {
     hosts = lib.mkDefault true;
     "ssl/certs/ca-certificates.crt" = lib.mkDefault true;

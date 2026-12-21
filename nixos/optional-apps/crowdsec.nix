@@ -5,11 +5,17 @@
 let
   lapiHost = LT.hosts.colocrossing.ltnet.IPv4;
   lapiPort = LT.portStr.CrowdSec.LAPI;
-  syslogFormat = "<SYSLOG_TIMESTAMP><_HOSTNAME> <SYSLOG_IDENTIFIER>[<_PID>]: <_msg>";
-  journalLogs = unit: {
+  syslogFormat = "<_time> <_HOSTNAME> <SYSLOG_IDENTIFIER>[<_PID>]: <_msg>";
+  journalLogsAs = program: unit: {
     source = "victorialogs";
     url = "http://127.0.0.1:${LT.portStr.VictoriaLogsBackend}";
-    query = ''{job="journal",_SYSTEMD_UNIT="${unit}"} | format "${syslogFormat}"'';
+    query = ''{job="journal",_SYSTEMD_UNIT="${unit}"} | format "<_time> <_HOSTNAME> ${program}[<_PID>]: <_msg>"'';
+    labels.type = "syslog";
+  };
+  fileLogs = program: job: {
+    source = "victorialogs";
+    url = "http://127.0.0.1:${LT.portStr.VictoriaLogsBackend}";
+    query = ''{job="${job}"} | format "<_time> <host> ${program}[1]: <_msg>"'';
     labels.type = "syslog";
   };
 in
@@ -17,11 +23,47 @@ in
   services.crowdsec = {
     enable = true;
     autoUpdateService = false;
-    hub.collections = [
-      "crowdsecurity/linux"
-      "crowdsecurity/nginx"
-      "crowdsecurity/asterisk"
-    ];
+    hub = {
+      collections = [
+        "crowdsecurity/linux"
+        "crowdsecurity/nginx"
+        "crowdsecurity/asterisk"
+        "crowdsecurity/wordpress"
+        "crowdsecurity/nextcloud"
+        "crowdsecurity/mysql"
+        "crowdsecurity/pgsql"
+        "crowdsecurity/smb"
+        "crowdsecurity/endlessh"
+        "fulljackz/proxmox"
+        "tntdruid/radicale"
+        "gilbsgilbs/qbittorrent"
+        "schiz0phr3ne/sonarr"
+        "schiz0phr3ne/radarr"
+        "schiz0phr3ne/prowlarr"
+      ];
+      parsers = [
+        "crowdsecurity/actual-budget-whitelist"
+        "crowdsecurity/jellyfin-whitelist"
+        "pscriptos/matrix-media-whitelist"
+        "Dominic-Wagner/vaultwarden-logs"
+        "LePresidente/gitea-logs"
+        "LePresidente/grafana-logs"
+        "LePresidente/jellyfin-logs"
+        "gauth-fr/immich-logs"
+        "jbowdre/miniflux-logs"
+      ];
+      scenarios = [
+        "Dominic-Wagner/vaultwarden-bf"
+        "LePresidente/gitea-bf"
+        "LePresidente/grafana-bf"
+        "LePresidente/jellyfin-bf"
+        "gauth-fr/immich-bf"
+        "jbowdre/miniflux-bf"
+      ];
+      postoverflows = [
+        "pscriptos/matrix-whitelist"
+      ];
+    };
     settings.console.configuration = {
       share_manual_decisions = true;
       share_tainted = true;
@@ -35,9 +77,16 @@ in
         online_client.credentials_path = "/var/lib/crowdsec/data/online_api_credentials.yaml";
       };
       acquisitions = [
-        (journalLogs "sshd.service")
-        (journalLogs "nginx.service")
-        (journalLogs "asterisk.service")
+        {
+          source = "victorialogs";
+          url = "http://127.0.0.1:${LT.portStr.VictoriaLogsBackend}";
+          query = ''{job="journal"} _SYSTEMD_UNIT:~"^(sshd|nginx|asterisk|endlessh|gitea|vaultwarden|immich-server|miniflux|radicale|nextcloud-cron|phpfpm-nextcloud|sonarr|radarr|prowlarr|jellyfin|postgresql|pvedaemon)[.]service$" | format "${syslogFormat}"'';
+          labels.type = "syslog";
+        }
+        (journalLogsAs "grafana" "grafana.service")
+        (journalLogsAs "mysql" "mysql.service")
+        (fileLogs "qbittorrent" "qbittorrent")
+        (fileLogs "smb" "smb")
       ];
       postOverflows.s01Whitelist = [
         {
