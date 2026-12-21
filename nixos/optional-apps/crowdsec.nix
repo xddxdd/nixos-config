@@ -53,11 +53,11 @@ in
       ];
       parsers.s02Enrich = [
         {
-          name = "lantian/ltnet-whitelist";
-          description = "Whitelist events from LTNET address ranges";
+          name = "lantian/private-whitelist";
+          description = "Whitelist events from private and reserved address ranges";
           whitelist = {
-            reason = "LTNET addresses are not external attack sources";
-            cidr = LT.constants.ltnet.IPv4 ++ LT.constants.ltnet.IPv6;
+            reason = "Private and reserved addresses are not external attack sources";
+            cidr = LT.constants.reservedFull.IPv4 ++ LT.constants.reservedFull.IPv6;
           };
         }
       ];
