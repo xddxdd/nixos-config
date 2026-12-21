@@ -42,8 +42,17 @@ in
     enabled = true;
     auto_update = false;
     allow_home_project = true;
-    historian.pi.model = "cliproxyapi/lantian/coding-fast";
-    historian.pi.fallback_models = [ "ollama-cloud/deepseek-v4.1-flash:1017" ];
+    historian.maxTokens = 65536;
+    historian.pi.model = {
+      model = "cliproxyapi/lantian/coding-fast";
+      thinking_level = "low";
+    };
+    historian.pi.fallback_models = [
+      {
+        model = "ollama-cloud/deepseek-v4.1-flash:1017";
+        thinking_level = "low";
+      }
+    ];
     dreamer.pi.model = "cliproxyapi/lantian/coding-fast";
     dreamer.pi.fallback_models = [ "ollama-cloud/deepseek-v4.1-flash:1017" ];
     sidekick.model = "cliproxyapi/lantian/coding-fast";
