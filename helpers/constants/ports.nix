@@ -104,6 +104,7 @@ rec {
     MiniUPnP.HTTP = 13111;
     FlapAlerted.BGP = 13179;
     FlareSolverr = 13191;
+    AdblockProxy = 13192;
     OpenVPN.GameAccel = 13194;
     MQVPN = 13195;
     StayRTR.RPKI = 13230;

@@ -1,5 +1,6 @@
 { inputs, ... }:
 final: prev: {
+  adblock-proxy = final.pkgsStatic.callPackage ../pkgs/adblock-proxy { };
   asrock-fan-control = final.callPackage ../pkgs/asrock-fan-control { };
   asterisk-never-gonna = final.callPackage ../pkgs/asterisk-never-gonna { };
   base-commands = final.callPackage ../pkgs/base-commands { };

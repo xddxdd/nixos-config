@@ -1,0 +1,15 @@
+! Local blocklist mirroring upstream proxy restrictions
+||mozilla.org^
+||mozilla.net^
+||firefox-portal-detection.com^
+||mozgcp.net^
+||github.com^
+||release-assets.githubusercontent.com^
+||cloudflare-dns.com^
+||mozilla-ohttp.fastly-edge.com^
+||mozilla.com^
+||gvt1.com^
+||safebrowsing.googleapis.com^
+||openh264.org^
+||update.googleapis.com^
+||static.cloudflareinsights.com^
