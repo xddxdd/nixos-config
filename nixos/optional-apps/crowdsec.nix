@@ -39,6 +39,18 @@ in
         (journalLogs "nginx.service")
         (journalLogs "asterisk.service")
       ];
+      postOverflows.s01Whitelist = [
+        {
+          name = "lantian/http-scenario-whitelist";
+          description = "Whitelist all alerts from HTTP crawling and probing scenarios";
+          whitelist = {
+            reason = "Do not generate decisions from HTTP crawling or probing detection";
+            expression = [
+              "evt.Overflow.Alert.GetScenario() in ['crowdsecurity/http-crawl-non_statics', 'crowdsecurity/http-probing']"
+            ];
+          };
+        }
+      ];
       parsers.s02Enrich = [
         {
           name = "lantian/ltnet-whitelist";
@@ -46,39 +58,6 @@ in
           whitelist = {
             reason = "LTNET addresses are not external attack sources";
             cidr = LT.constants.ltnet.IPv4 ++ LT.constants.ltnet.IPv6;
-          };
-        }
-        {
-          name = "lantian/cache-whitelist";
-          description = "Exclude Nix cache lookups on cache.lantian.pub from HTTP scenarios";
-          filter = "evt.Meta.service == 'http' && evt.Meta.target_fqdn == 'cache.lantian.pub' && evt.Meta.log_type in ['http_access-log', 'http_error-log']";
-          whitelist = {
-            reason = "cache.lantian.pub serves Nix caches whose paths legitimately 404 on missing objects";
-            expression = [
-              "evt.Parsed.verb in ['GET', 'HEAD']"
-            ];
-          };
-        }
-        {
-          name = "lantian/fastpit-crawl-whitelist";
-          description = "Exclude the fastpit vhost from HTTP crawl detection";
-          filter = "evt.Meta.service == 'http' && evt.Meta.target_fqdn == 'posts.lantian.pub' && evt.Meta.log_type in ['http_access-log', 'http_error-log']";
-          whitelist = {
-            reason = "posts.lantian.pub generates many distinct GET/HEAD paths by design";
-            expression = [
-              "evt.Parsed.verb in ['GET', 'HEAD']"
-            ];
-          };
-        }
-        {
-          name = "lantian/attic-whitelist";
-          description = "Exclude the attic placeholder vhost from HTTP scenarios";
-          filter = "evt.Meta.service == 'http' && evt.Meta.target_fqdn == 'attic.xuyh0120.win' && evt.Meta.log_type in ['http_access-log', 'http_error-log']";
-          whitelist = {
-            reason = "attic.xuyh0120.win returns 400 for every path after the cache migration";
-            expression = [
-              "evt.Meta.http_status in ['400', '403', '404']"
-            ];
           };
         }
       ];
