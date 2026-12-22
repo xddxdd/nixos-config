@@ -5,6 +5,8 @@
 
     (inputs.secrets + "/dn42/buyvm.nix")
 
+    ../../nixos/optional-apps/adblock-proxy/v6.nix
+
     ./firewall.nix
     ./hardware-configuration.nix
   ];
@@ -31,4 +33,15 @@
   ];
 
   lantian.firewall.wanARPSubnets = [ "107.189.12.0/24" ];
+
+  lantian.adblockProxyV6 = {
+    enable = true;
+    ranges = [
+      "2605:6400:cac6:1::/64"
+      "2605:6400:cac6:2::/64"
+      "2605:6400:cac6:3::/64"
+      "2605:6400:cac6:4::/64"
+    ];
+    interface = "eth0";
+  };
 }

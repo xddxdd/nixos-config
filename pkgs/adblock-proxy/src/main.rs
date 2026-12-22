@@ -1,3 +1,7 @@
+mod client;
+mod ipv6;
+mod upstream;
+
 use std::collections::HashSet;
 use std::error::Error;
 use std::net::SocketAddr;
@@ -5,13 +9,10 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
 
-use rustls::pki_types::ServerName;
-use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use ipnet::Ipv6Net;
 use tokio::net::{TcpListener, TcpStream};
-use tokio_rustls::client::TlsStream;
-use tokio_rustls::TlsConnector;
 
-type BoxError = Box<dyn Error + Send + Sync>;
+pub(crate) type BoxError = Box<dyn Error + Send + Sync>;
 
 struct Filter {
     blocked: HashSet<String>,
@@ -105,365 +106,35 @@ fn is_valid_domain(domain: &str) -> bool {
         .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'.' || b == b'_')
 }
 
-struct Upstream {
-    host: String,
-    port: u16,
-    connector: TlsConnector,
-}
-
-fn tls_connector() -> TlsConnector {
-    let mut roots = rustls::RootCertStore::empty();
-    roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
-    let config = rustls::ClientConfig::builder()
-        .with_root_certificates(roots)
-        .with_no_client_auth();
-    TlsConnector::from(Arc::new(config))
-}
-
-impl Upstream {
-    fn new(host: String, port: u16) -> Self {
-        Upstream {
-            host,
-            port,
-            connector: tls_connector(),
-        }
-    }
-
-    async fn connect(&self) -> Result<TlsStream<TcpStream>, BoxError> {
-        let tcp = tokio::time::timeout(
-            Duration::from_secs(30),
-            TcpStream::connect((self.host.as_str(), self.port)),
-        )
-        .await??;
-        tcp.set_nodelay(true).ok();
-        let server_name = ServerName::try_from(self.host.clone())?;
-        let tls = tokio::time::timeout(
-            Duration::from_secs(30),
-            self.connector.connect(server_name, tcp),
-        )
-        .await??;
-        Ok(tls)
-    }
-}
-
-struct HttpHead {
-    raw: Vec<u8>,
-    leftover: Vec<u8>,
-}
-
-fn decode_chunked(mut data: &[u8]) -> Result<Vec<u8>, BoxError> {
-    let mut out = Vec::new();
-    loop {
-        let pos = data
-            .windows(2)
-            .position(|window| window == b"\r\n")
-            .ok_or("invalid chunked response")?;
-        let size_text = std::str::from_utf8(&data[..pos])?;
-        let size_text = size_text.split(';').next().unwrap_or("").trim();
-        let size = usize::from_str_radix(size_text, 16)?;
-        data = &data[pos + 2..];
-        if size == 0 {
-            break;
-        }
-        if data.len() < size + 2 {
-            return Err("truncated chunked response".into());
-        }
-        out.extend_from_slice(&data[..size]);
-        data = &data[size + 2..];
-    }
-    Ok(out)
-}
-
-async fn fetch_text(url: &str) -> Result<String, BoxError> {
-    let rest = url
-        .strip_prefix("https://")
-        .ok_or("remote filter URL must use https")?;
-    let (authority, path) = match rest.split_once('/') {
-        Some((authority, path)) => (authority, format!("/{path}")),
-        None => (rest, "/".to_string()),
-    };
-    let (host, port) = split_host_port(authority, 443)?;
-    let tcp = tokio::time::timeout(
-        Duration::from_secs(30),
-        TcpStream::connect((host.as_str(), port)),
-    )
-    .await??;
-    tcp.set_nodelay(true).ok();
-    let server_name = ServerName::try_from(host)?;
-    let connector = tls_connector();
-    let mut tls = tokio::time::timeout(
-        Duration::from_secs(30),
-        connector.connect(server_name, tcp),
-    )
-    .await??;
-    let request = format!(
-        "GET {path} HTTP/1.1\r\nHost: {authority}\r\nUser-Agent: adblock-proxy\r\nAccept-Encoding: identity\r\nConnection: close\r\n\r\n"
-    );
-    tls.write_all(request.as_bytes()).await?;
-    tls.flush().await?;
-    let mut response = Vec::new();
-    tokio::time::timeout(Duration::from_secs(120), tls.read_to_end(&mut response)).await??;
-    let (head_end, delimiter_len) = find_head_end(&response).ok_or("invalid HTTP response")?;
-    let head = String::from_utf8_lossy(&response[..head_end]);
-    let status: u16 = head
-        .lines()
-        .next()
-        .and_then(|line| line.split_whitespace().nth(1))
-        .ok_or("missing HTTP status")?
-        .parse()?;
-    if status != 200 {
-        return Err(format!("remote filter HTTP {status}: {url}").into());
-    }
-    let chunked = head.lines().any(|line| {
-        let lower = line.to_ascii_lowercase();
-        lower.starts_with("transfer-encoding:") && lower.contains("chunked")
-    });
-    let body = &response[head_end + delimiter_len..];
-    let bytes = if chunked {
-        decode_chunked(body)?
-    } else {
-        body.to_vec()
-    };
-    Ok(String::from_utf8_lossy(&bytes).into_owned())
-}
-
-fn find_head_end(bytes: &[u8]) -> Option<(usize, usize)> {
-    for i in 0..bytes.len() {
-        if bytes[i..].starts_with(b"\r\n\r\n") {
-            return Some((i, 4));
-        }
-        if bytes[i..].starts_with(b"\n\n") {
-            return Some((i, 2));
-        }
-    }
-    None
-}
-
-async fn read_head<S>(stream: &mut S, max_bytes: usize) -> Result<Option<HttpHead>, BoxError>
-where
-    S: tokio::io::AsyncRead + Unpin,
-{
-    let mut buf = Vec::with_capacity(4096);
-    let mut tmp = [0u8; 4096];
-    loop {
-        if let Some((pos, delimiter_len)) = find_head_end(&buf) {
-            let head_end = pos + delimiter_len;
-            return Ok(Some(HttpHead {
-                raw: buf[..head_end].to_vec(),
-                leftover: buf[head_end..].to_vec(),
-            }));
-        }
-        if buf.len() >= max_bytes {
-            return Err("HTTP header too large".into());
-        }
-        let n = stream.read(&mut tmp).await?;
-        if n == 0 {
-            if buf.is_empty() {
-                return Ok(None);
-            }
-            return Err("unexpected EOF while reading HTTP headers".into());
-        }
-        buf.extend_from_slice(&tmp[..n]);
-    }
-}
-
-fn parse_head(raw: &[u8]) -> Result<(String, Vec<(String, String)>), BoxError> {
-    let text = String::from_utf8_lossy(raw);
-    let mut lines = text.lines();
-    let request_line = lines.next().ok_or("missing request line")?.trim().to_string();
-    let mut headers = Vec::new();
-    for line in lines {
-        let line = line.trim_end_matches('\r');
-        if line.is_empty() {
-            continue;
-        }
-        if let Some((name, value)) = line.split_once(':') {
-            headers.push((name.trim().to_string(), value.trim().to_string()));
-        }
-    }
-    Ok((request_line, headers))
-}
-
-fn header_value<'a>(headers: &'a [(String, String)], name: &str) -> Option<&'a str> {
-    headers
-        .iter()
-        .find(|(key, _)| key.eq_ignore_ascii_case(name))
-        .map(|(_, value)| value.as_str())
-}
-
-fn split_host_port(target: &str, default_port: u16) -> Result<(String, u16), BoxError> {
-    if let Some(rest) = target.strip_prefix('[') {
-        let end = rest.find(']').ok_or("invalid IPv6 host")?;
-        let host = rest[..end].to_string();
-        let after = &rest[end + 1..];
-        let port = if let Some(port) = after.strip_prefix(':') {
-            port.parse()?
-        } else {
-            default_port
-        };
-        return Ok((host, port));
-    }
-    if let Some((host, port)) = target.rsplit_once(':') {
-        if let Ok(port) = port.parse::<u16>() {
-            return Ok((host.to_string(), port));
-        }
-    }
-    Ok((target.to_string(), default_port))
-}
-
-fn host_from_absolute_url(url: &str) -> Option<String> {
-    let after_scheme = url.split_once("://")?.1;
-    let authority = after_scheme
-        .split(['/', '?', '#'])
-        .next()
-        .unwrap_or(after_scheme);
-    let authority = authority
-        .rsplit_once('@')
-        .map(|(_, host)| host)
-        .unwrap_or(authority);
-    split_host_port(authority, 80)
-        .ok()
-        .map(|(host, _)| host)
-}
-
-fn parse_status_code(raw: &[u8]) -> Option<u16> {
-    let text = String::from_utf8_lossy(raw);
-    let line = text.lines().next()?;
-    line.split_whitespace().nth(1)?.parse().ok()
-}
-
 async fn handle_client(
     mut client: TcpStream,
     filter: Arc<Filter>,
-    upstream: Arc<Upstream>,
+    upstream: Option<Arc<upstream::Upstream>>,
+    ipv6: Option<Arc<ipv6::Ipv6State>>,
 ) -> Result<(), BoxError> {
-    let client_head = match read_head(&mut client, 64 * 1024).await? {
-        Some(head) => head,
-        None => return Ok(()),
-    };
-    let (request_line, headers) = parse_head(&client_head.raw)?;
-    let mut parts = request_line.split_whitespace();
-    let method = parts.next().ok_or("missing method")?;
-    let target = parts.next().ok_or("missing target")?;
-    let version = parts.next().unwrap_or("HTTP/1.1");
-
-    if method.eq_ignore_ascii_case("CONNECT") {
-        let (host, _port) = split_host_port(target, 443)?;
-        if filter.is_blocked(&host) {
-            eprintln!("blocked CONNECT {}", host);
-            client
-                .write_all(b"HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n")
-                .await?;
-            return Ok(());
-        }
-
-        let mut upstream_stream = match upstream.connect().await {
-            Ok(stream) => stream,
-            Err(error) => {
-                eprintln!("upstream connect failed: {}", error);
-                client
-                    .write_all(b"HTTP/1.1 502 Bad Gateway\r\nConnection: close\r\nContent-Length: 0\r\n\r\n")
-                    .await?;
-                return Ok(());
-            }
-        };
-
-        let proxy_auth = header_value(&headers, "proxy-authorization");
-        let mut request = format!("CONNECT {target} HTTP/1.1\r\nHost: {target}\r\n");
-        if let Some(auth) = proxy_auth {
-            request.push_str(&format!("Proxy-Authorization: {auth}\r\n"));
-        }
-        request.push_str("\r\n");
-        upstream_stream.write_all(request.as_bytes()).await?;
-        upstream_stream.flush().await?;
-
-        let upstream_head = match read_head(&mut upstream_stream, 64 * 1024).await? {
-            Some(head) => head,
-            None => {
-                client
-                    .write_all(b"HTTP/1.1 502 Bad Gateway\r\nConnection: close\r\n\r\n")
-                    .await?;
-                return Ok(());
-            }
-        };
-        let status = parse_status_code(&upstream_head.raw).unwrap_or(502);
-        if status != 200 {
-            client.write_all(&upstream_head.raw).await?;
-            if !upstream_head.leftover.is_empty() {
-                client.write_all(&upstream_head.leftover).await?;
-            }
-            let _ = tokio::io::copy(&mut upstream_stream, &mut client).await;
-            return Ok(());
-        }
-        client
-            .write_all(b"HTTP/1.1 200 Connection established\r\n\r\n")
-            .await?;
-        if !upstream_head.leftover.is_empty() {
-            client.write_all(&upstream_head.leftover).await?;
-        }
-        if !client_head.leftover.is_empty() {
-            upstream_stream.write_all(&client_head.leftover).await?;
-        }
-        tokio::io::copy_bidirectional(&mut client, &mut upstream_stream).await?;
+    let Some(request) = client::read_request(&mut client, 64 * 1024).await? else {
         return Ok(());
-    }
-
-    let host = if target.contains("://") {
-        host_from_absolute_url(target).ok_or("invalid absolute URL")?
-    } else {
-        let host_header = header_value(&headers, "host").ok_or("missing Host header")?;
-        split_host_port(host_header, 80)?.0
     };
+    let host = request.host()?;
     if filter.is_blocked(&host) {
-        eprintln!("blocked HTTP {}", host);
-        client
-            .write_all(b"HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n")
-            .await?;
+        let method = if request.is_connect() { "CONNECT" } else { "HTTP" };
+        eprintln!("blocked {} {}", method, host);
+        client::write_empty_response(&mut client, "403 Forbidden").await?;
         return Ok(());
     }
-
-    let mut upstream_stream = match upstream.connect().await {
-        Ok(stream) => stream,
-        Err(error) => {
-            eprintln!("upstream connect failed: {}", error);
-            client
-                .write_all(b"HTTP/1.1 502 Bad Gateway\r\nConnection: close\r\nContent-Length: 0\r\n\r\n")
-                .await?;
-            return Ok(());
-        }
-    };
-
-    let absolute_target = if target.contains("://") {
-        target.to_string()
-    } else {
-        let host_header = header_value(&headers, "host").ok_or("missing Host header")?;
-        format!("http://{host_header}{target}")
-    };
-    let mut request = format!("{method} {absolute_target} {version}\r\n");
-    for (name, value) in &headers {
-        if name.eq_ignore_ascii_case("connection")
-            || name.eq_ignore_ascii_case("proxy-connection")
-        {
-            continue;
-        }
-        request.push_str(&format!("{name}: {value}\r\n"));
+    if let Some(ipv6) = &ipv6 {
+        return ipv6::forward(&mut client, &request, ipv6).await;
     }
-    request.push_str("Connection: close\r\n\r\n");
-    upstream_stream.write_all(request.as_bytes()).await?;
-    if !client_head.leftover.is_empty() {
-        upstream_stream.write_all(&client_head.leftover).await?;
-    }
-    upstream_stream.flush().await?;
-    tokio::io::copy_bidirectional(&mut client, &mut upstream_stream).await?;
-    Ok(())
+    let upstream = upstream.ok_or("upstream is not configured")?;
+    upstream::forward(&mut client, &request, &upstream).await
 }
 
 struct Config {
     listen: SocketAddr,
     filters: Vec<PathBuf>,
     remote_filters: Vec<String>,
-    upstream_host: String,
-    upstream_port: u16,
+    upstream: Option<(String, u16)>,
+    ipv6: Option<(Vec<Ipv6Net>, String)>,
 }
 
 fn parse_args() -> Result<Config, BoxError> {
@@ -471,6 +142,8 @@ fn parse_args() -> Result<Config, BoxError> {
     let mut filters = Vec::new();
     let mut remote_filters = Vec::new();
     let mut upstream = None;
+    let mut ipv6_ranges: Vec<Ipv6Net> = Vec::new();
+    let mut ipv6_interface = None;
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -484,8 +157,15 @@ fn parse_args() -> Result<Config, BoxError> {
                 remote_filters.push(args.next().ok_or("missing value for --remote-filter")?);
             }
             "--upstream" => upstream = Some(args.next().ok_or("missing value for --upstream")?),
+            "--ipv6-range" => {
+                let value = args.next().ok_or("missing value for --ipv6-range")?;
+                ipv6_ranges.push(value.parse()?);
+            }
+            "--ipv6-interface" => {
+                ipv6_interface = Some(args.next().ok_or("missing value for --ipv6-interface")?)
+            }
             "--help" | "-h" => {
-                println!("Usage: adblock-proxy --listen <addr> --upstream <host:port> [--filter <file>]... [--remote-filter <https-url>]...");
+                println!("Usage: adblock-proxy --listen <addr> (--upstream <host:port> | --ipv6-range <cidr>... --ipv6-interface <iface>) [--filter <file>]... [--remote-filter <https-url>]...");
                 std::process::exit(0);
             }
             other => return Err(format!("unknown argument: {other}").into()),
@@ -495,22 +175,33 @@ fn parse_args() -> Result<Config, BoxError> {
         return Err("at least one --filter or --remote-filter is required".into());
     }
     let listen = listen.ok_or("--listen is required")?.parse()?;
-    let upstream = upstream.ok_or("--upstream is required")?;
-    let upstream = upstream
-        .strip_prefix("https://")
-        .or_else(|| upstream.strip_prefix("http://"))
-        .unwrap_or(&upstream)
-        .to_string();
-    let (upstream_host, upstream_port) = split_host_port(&upstream, 443)?;
-    if !upstream.contains(':') {
-        return Err("--upstream must include host:port".into());
-    }
+    let ipv6 = match (ipv6_ranges.is_empty(), ipv6_interface) {
+        (false, Some(interface)) => Some((ipv6_ranges, interface)),
+        (false, None) => return Err("--ipv6-interface is required with --ipv6-range".into()),
+        (true, Some(_)) => return Err("--ipv6-range is required with --ipv6-interface".into()),
+        (true, None) => None,
+    };
+    let upstream = if ipv6.is_some() {
+        None
+    } else {
+        let upstream = upstream.ok_or("--upstream is required unless --ipv6-range is set")?;
+        let upstream = upstream
+            .strip_prefix("https://")
+            .or_else(|| upstream.strip_prefix("http://"))
+            .unwrap_or(&upstream)
+            .to_string();
+        if !upstream.contains(':') {
+            return Err("--upstream must include host:port".into());
+        }
+        let (host, port) = client::split_host_port(&upstream, 443)?;
+        Some((host, port))
+    };
     Ok(Config {
         listen,
         filters,
         remote_filters,
-        upstream_host,
-        upstream_port,
+        upstream,
+        ipv6,
     })
 }
 
@@ -521,7 +212,7 @@ async fn main() -> Result<(), BoxError> {
     for remote_filter in &config.remote_filters {
         let mut loaded = None;
         for attempt in 0..3 {
-            match fetch_text(remote_filter).await {
+            match upstream::fetch_text(remote_filter).await {
                 Ok(text) => {
                     loaded = Some(text);
                     break;
@@ -553,21 +244,24 @@ async fn main() -> Result<(), BoxError> {
         config.filters.len(),
         config.remote_filters.len()
     );
-    let upstream = Arc::new(Upstream::new(
-        config.upstream_host.clone(),
-        config.upstream_port,
-    ));
+    let upstream = config.upstream.map(|(host, port)| {
+        eprintln!("upstream https://{}:{}", host, port);
+        Arc::new(upstream::Upstream::new(host, port))
+    });
+    let ipv6 = if let Some((ranges, interface)) = config.ipv6 {
+        Some(Arc::new(ipv6::Ipv6State::new(ranges, interface).await?))
+    } else {
+        None
+    };
     let listener = TcpListener::bind(config.listen).await?;
-    eprintln!(
-        "listening on {}, upstream https://{}:{}",
-        config.listen, config.upstream_host, config.upstream_port
-    );
+    eprintln!("listening on {}", config.listen);
     loop {
         let (client, _) = listener.accept().await?;
         let filter = Arc::clone(&filter);
-        let upstream = Arc::clone(&upstream);
+        let upstream = upstream.clone();
+        let ipv6 = ipv6.clone();
         tokio::spawn(async move {
-            if let Err(error) = handle_client(client, filter, upstream).await {
+            if let Err(error) = handle_client(client, filter, upstream, ipv6).await {
                 eprintln!("connection error: {error}");
             }
         });

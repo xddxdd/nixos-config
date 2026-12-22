@@ -5,6 +5,8 @@
 
     (inputs.secrets + "/dn42/bwg-lax.nix")
 
+    ../../nixos/optional-apps/adblock-proxy/v6.nix
+
     ./hardware-configuration.nix
   ];
 
@@ -26,4 +28,15 @@
   };
 
   lantian.firewall.wanARPSubnets = [ "64.64.228.0/22" ];
+
+  lantian.adblockProxyV6 = {
+    enable = true;
+    ranges = [
+      "2607:8700:5501:574f:1::/80"
+      "2607:8700:5501:574f:2::/80"
+      "2607:8700:5501:574f:3::/80"
+      "2607:8700:5501:574f:4::/80"
+    ];
+    interface = "henet";
+  };
 }

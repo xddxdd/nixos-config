@@ -14,6 +14,7 @@
     ../../nixos/common-apps/nginx
 
     ../../nixos/optional-apps/acme
+    ../../nixos/optional-apps/adblock-proxy/v6.nix
     ../../nixos/optional-apps/actual.nix
     ../../nixos/optional-apps/archiveteam.nix
     ../../nixos/optional-apps/attic.nix
@@ -74,4 +75,15 @@
   };
 
   lantian.firewall.wanARPSubnets = [ "23.94.65.216/30" ];
+
+  lantian.adblockProxyV6 = {
+    enable = true;
+    ranges = [
+      "2001:470:8c19:1::/64"
+      "2001:470:8c19:2::/64"
+      "2001:470:1f06:6fe:1::/80"
+      "2001:470:1f07:6fe:1::/80"
+    ];
+    interface = "henet";
+  };
 }

@@ -105,6 +105,7 @@ rec {
     FlapAlerted.BGP = 13179;
     FlareSolverr = 13191;
     AdblockProxy = 13192;
+    AdblockProxyV6 = 13193;
     OpenVPN.GameAccel = 13194;
     MQVPN = 13195;
     StayRTR.RPKI = 13230;
