@@ -218,9 +218,9 @@
   },
   {
     "pname": "ublacklist",
-    "version": "10.1.2",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5084901/ublacklist-10.1.2.xpi",
-    "hash": "sha256-CGrMv71oZip13XVMXxOgZzzV5iehCddi610zLSVdobI=",
+    "version": "10.1.3",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5436678/ublacklist-10.1.3.xpi",
+    "hash": "sha256-fkrqvyX+w6T1EQsibf6kEZJZg+divX3/vJuvB6pKVwc=",
     "addonId": "@ublacklist"
   },
   {

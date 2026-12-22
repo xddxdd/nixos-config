@@ -201,15 +201,15 @@
   };
   nvidia-patch = {
     pname = "nvidia-patch";
-    version = "5acfc6da2688ee42a46e25d2ffbc531166166fc1";
+    version = "e7ecf274935d67fbe3d7acbf507af23e2cb45a25";
     src = fetchFromGitHub {
       owner = "keylase";
       repo = "nvidia-patch";
-      rev = "5acfc6da2688ee42a46e25d2ffbc531166166fc1";
+      rev = "e7ecf274935d67fbe3d7acbf507af23e2cb45a25";
       fetchSubmodules = false;
-      sha256 = "sha256-n/CIbnc9paJNReWykOrnhAi5FXb2QziXeoRfrIe+KEg=";
+      sha256 = "sha256-GjBBEuQYq3yruAm0S+q4zel1bLLg7ubp32NFXUaBN0A=";
     };
-    date = "2026-12-17";
+    date = "2026-12-21";
   };
   openspeedtest = {
     pname = "openspeedtest";
@@ -251,15 +251,15 @@
   };
   tar1090-db = {
     pname = "tar1090-db";
-    version = "5e7dcd5d81db833e3df0ed1e514e0cfb6b0039c8";
+    version = "bb36c18e32b5094866a5ffad5b3aef7fae6c1835";
     src = fetchFromGitHub {
       owner = "wiedehopf";
       repo = "tar1090-db";
-      rev = "5e7dcd5d81db833e3df0ed1e514e0cfb6b0039c8";
+      rev = "bb36c18e32b5094866a5ffad5b3aef7fae6c1835";
       fetchSubmodules = false;
-      sha256 = "sha256-6+kmcm3e2BIxoC7k1pw0x1Vrn7JqKd32ZvsXAG4ULHI=";
+      sha256 = "sha256-JA5BwNdcxdBjtijks5PULqqG9Z21cTMCTOhw7j8W6CM=";
     };
-    date = "2026-12-14";
+    date = "2026-12-21";
   };
   um-react = {
     pname = "um-react";
