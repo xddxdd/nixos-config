@@ -41,6 +41,7 @@ in
   };
 
   lantian.localVhosts.pi = {
+    blockDotfiles = false;
     locations = {
       "/" = {
         proxyPass = "http://127.0.0.1:${LT.portStr.PiWeb}";
