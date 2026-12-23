@@ -4,6 +4,14 @@
   config,
   ...
 }:
+let
+  federationVersion = builtins.toJSON {
+    server = {
+      name = "Lan Tian";
+      version = "2.3.3";
+    };
+  };
+in
 {
   imports = [ ../postgresql.nix ];
 
@@ -270,6 +278,13 @@
         proxyPass = "http://unix:/run/matrix-synapse/federation.sock";
         proxyWebsockets = true;
         proxyNoTimeout = true;
+      };
+
+      "= /_matrix/federation/v1/version" = {
+        return = "200 '${federationVersion}'";
+        extraConfig = ''
+          default_type application/json;
+        '';
       };
     };
 
