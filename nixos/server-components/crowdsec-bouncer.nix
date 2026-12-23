@@ -38,8 +38,11 @@
 
         chain ${config.services.crowdsec-firewall-bouncer.settings.nftables.ipv4.chain} {
           type filter hook input priority filter; policy accept;
-          tcp dport { ${LT.portStr.Endlessh}, ${LT.portStr.SSH} } accept
-          ip saddr @crowdsec-blacklists drop
+          # Temporarily only apply bans to Asterisk/SIP traffic.
+          ip saddr @crowdsec-blacklists tcp dport { ${LT.portStr.Asterisk.SIP.Public}, ${LT.portStr.Asterisk.SIP.TLS} } drop
+          ip saddr @crowdsec-blacklists udp dport ${LT.portStr.Asterisk.SIP.Public} drop
+          ip saddr @crowdsec-blacklists udp dport ${LT.portStr.Asterisk.UDPTL.Start}-${LT.portStr.Asterisk.UDPTL.End} drop
+          ip saddr @crowdsec-blacklists udp dport ${LT.portStr.Asterisk.RTP.Start}-${LT.portStr.Asterisk.RTP.End} drop
         }
       '';
     };
@@ -53,8 +56,11 @@
 
         chain ${config.services.crowdsec-firewall-bouncer.settings.nftables.ipv6.chain} {
           type filter hook input priority filter; policy accept;
-          tcp dport { ${LT.portStr.Endlessh}, ${LT.portStr.SSH} } accept
-          ip6 saddr @crowdsec6-blacklists drop
+          # Temporarily only apply bans to Asterisk/SIP traffic.
+          ip6 saddr @crowdsec6-blacklists tcp dport { ${LT.portStr.Asterisk.SIP.Public}, ${LT.portStr.Asterisk.SIP.TLS} } drop
+          ip6 saddr @crowdsec6-blacklists udp dport ${LT.portStr.Asterisk.SIP.Public} drop
+          ip6 saddr @crowdsec6-blacklists udp dport ${LT.portStr.Asterisk.UDPTL.Start}-${LT.portStr.Asterisk.UDPTL.End} drop
+          ip6 saddr @crowdsec6-blacklists udp dport ${LT.portStr.Asterisk.RTP.Start}-${LT.portStr.Asterisk.RTP.End} drop
         }
       '';
     };
