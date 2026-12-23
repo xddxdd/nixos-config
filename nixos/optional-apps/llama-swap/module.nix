@@ -120,6 +120,11 @@ let
           default = false;
           description = "The model ships multi-token prediction draft heads (llama kind).";
         };
+        stop = lib.mkOption {
+          type = lib.types.listOf lib.types.str;
+          default = [ ];
+          description = "Stop strings enforced on requests to the model (llama kind).";
+        };
         batchSize = lib.mkOption {
           type = lib.types.nullOr lib.types.int;
           default = null;
@@ -346,6 +351,17 @@ let
       # the tier on this entry
       minVramGB = 24;
     };
+    "hemmingway-1.5" = {
+      name = "Hemmingway 1.5";
+      hfRepo = "bartowski/HemmingwayAI_Hemmingway-1.5-GGUF";
+      hfFile = "HemmingwayAI_Hemmingway-1.5-Q4_K_M.gguf";
+      kv = "q8_0";
+      mtp = true;
+      ctxSize = 32768;
+      maxTokens = 8192;
+      thinking = true;
+      minVramGB = 24;
+    };
     "jialinyyzz-humanizer" = {
       name = "Humanizer 12B";
       hfRepo = "jialinyyzz/humanizer";
@@ -467,6 +483,15 @@ let
       ctxSize = 4096;
       maxTokens = 2048;
       minVramGB = 24;
+    };
+    "smaug-humanizer" = {
+      name = "Smaug Humanizer 12B";
+      hfRepo = "abacusai/Smaug-Humanizer-GGUF";
+      hfFile = "Smaug-Humanizer-Q8_0.gguf";
+      ctxSize = 8192;
+      maxTokens = 8192;
+      stop = [ "<end_of_turn>" ];
+      minVramGB = 16;
     };
     # keep-sorted end
   };

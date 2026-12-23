@@ -103,6 +103,9 @@ let
       # answers only names that prefix it, so the request carries the family
       useModelName = m.strataFamily;
     }
+    // lib.optionalAttrs (m.stop != [ ]) {
+      filters.setParams.stop = m.stop;
+    }
   ) served;
 in
 {
