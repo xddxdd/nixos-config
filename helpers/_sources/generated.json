@@ -1,7 +1,7 @@
 {
     "anthropic-skills": {
         "cargoLock": null,
-        "date": "2026-12-04",
+        "date": "2026-12-22",
         "extract": null,
         "name": "anthropic-skills",
         "passthru": null,
@@ -11,13 +11,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "c82f95bc9d46711013adb11f692bcd915f559ce0",
-            "sha256": "sha256-nRGOpLtU+chTbXIm5j9nKTLWFhGz4I16NF3f0GAZibU=",
+            "rev": "719bc4d770751e89b8937629f83a2f87bcdef070",
+            "sha256": "sha256-xpSuQcB2C81rJ4PZmTVooP7ZImtxVAbYtRzOsiNC2/I=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/anthropics/skills.git"
         },
-        "version": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+        "version": "719bc4d770751e89b8937629f83a2f87bcdef070"
     },
     "anti-fooling-hot-line": {
         "cargoLock": null,
@@ -296,7 +296,7 @@
     },
     "noctalia-official-plugins": {
         "cargoLock": null,
-        "date": "2026-12-15",
+        "date": "2026-12-23",
         "extract": null,
         "name": "noctalia-official-plugins",
         "passthru": null,
@@ -306,13 +306,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "21e572e96396b032b1c493f3686e5c68672d4f83",
-            "sha256": "sha256-AQEHeqL1bsGZ/CZhgmmvIXBCsTBV6kz7/dUPZUHgMDI=",
+            "rev": "b18a8380655dff1eee8c3bb8807c5f5e2ffa7f5b",
+            "sha256": "sha256-lSek7v3EG4jBCY6vQkFaNt2BetQineURLpgJTBhgVl0=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/noctalia-dev/official-plugins.git"
         },
-        "version": "21e572e96396b032b1c493f3686e5c68672d4f83"
+        "version": "b18a8380655dff1eee8c3bb8807c5f5e2ffa7f5b"
     },
     "nvidia-patch": {
         "cargoLock": null,

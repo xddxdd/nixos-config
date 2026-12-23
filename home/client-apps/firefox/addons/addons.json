@@ -50,9 +50,9 @@
   },
   {
     "pname": "darkreader",
-    "version": "4.9.137",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5370005/darkreader-4.9.137.xpi",
-    "hash": "sha256-NwbaUG/96Mnx1Npr91tjZS0qJ0Wll2daWYouAcOX/j0=",
+    "version": "4.9.138",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5448875/darkreader-4.9.138.xpi",
+    "hash": "sha256-oNycZW494r3BqZNTv3wMQQi00a0r7mPYKzr4AejCQ5Q=",
     "addonId": "addon@darkreader.org"
   },
   {

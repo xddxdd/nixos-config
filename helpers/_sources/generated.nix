@@ -8,17 +8,17 @@
 {
   anthropic-skills = {
     pname = "anthropic-skills";
-    version = "c82f95bc9d46711013adb11f692bcd915f559ce0";
+    version = "719bc4d770751e89b8937629f83a2f87bcdef070";
     src = fetchgit {
       url = "https://github.com/anthropics/skills.git";
-      rev = "c82f95bc9d46711013adb11f692bcd915f559ce0";
+      rev = "719bc4d770751e89b8937629f83a2f87bcdef070";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-nRGOpLtU+chTbXIm5j9nKTLWFhGz4I16NF3f0GAZibU=";
+      sha256 = "sha256-xpSuQcB2C81rJ4PZmTVooP7ZImtxVAbYtRzOsiNC2/I=";
     };
-    date = "2026-12-04";
+    date = "2026-12-22";
   };
   anti-fooling-hot-line = {
     pname = "anti-fooling-hot-line";
@@ -187,17 +187,17 @@
   };
   noctalia-official-plugins = {
     pname = "noctalia-official-plugins";
-    version = "21e572e96396b032b1c493f3686e5c68672d4f83";
+    version = "b18a8380655dff1eee8c3bb8807c5f5e2ffa7f5b";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/official-plugins.git";
-      rev = "21e572e96396b032b1c493f3686e5c68672d4f83";
+      rev = "b18a8380655dff1eee8c3bb8807c5f5e2ffa7f5b";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-AQEHeqL1bsGZ/CZhgmmvIXBCsTBV6kz7/dUPZUHgMDI=";
+      sha256 = "sha256-lSek7v3EG4jBCY6vQkFaNt2BetQineURLpgJTBhgVl0=";
     };
-    date = "2026-12-15";
+    date = "2026-12-23";
   };
   nvidia-patch = {
     pname = "nvidia-patch";
