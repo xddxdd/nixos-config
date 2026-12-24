@@ -48,6 +48,34 @@ let
       };
     }
   ];
+
+  # PP-OCR weights for cpa-reductant's opt-in inline image masking, pinned to
+  # the revisions the plugin verifies them against (ppocr.PinnedFiles).
+  ocrDetBase = "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det_onnx/resolve/28fe5895c24fd108c19eb3e8479f4ab385fbfc62";
+  ocrRecBase = "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx/resolve/b8f84f0b80c529de40b4fbb3544b84fa7233a513";
+  cpa-reductant-ocr = pkgs.linkFarm "cpa-reductant-ocr" [
+    {
+      name = "det.onnx";
+      path = pkgs.fetchurl {
+        url = "${ocrDetBase}/inference.onnx";
+        hash = "sha256-1z4AWLeoCGu9V/PRC4vNT/lTY/Z+BuJ2K16BT+nJQQ4=";
+      };
+    }
+    {
+      name = "rec.onnx";
+      path = pkgs.fetchurl {
+        url = "${ocrRecBase}/inference.onnx";
+        hash = "sha256-VDX9dHyeDv4VqW0LN41b0VfpSS7Y/YDt8I8w0C+iRjQ=";
+      };
+    }
+    {
+      name = "rec.yml";
+      path = pkgs.fetchurl {
+        url = "${ocrRecBase}/inference.yml";
+        hash = "sha256-qweGcbtJ8GIo6tzNNPG7UB4Vf3oEcJX/uUO6gVEsd9E=";
+      };
+    }
+  ];
 in
 {
   systemd.services.cliproxyapi = {
@@ -74,6 +102,7 @@ in
     };
 
     environment.CPA_REDUCTANT_MODEL_DIR = "${cpa-reductant-model}";
+    environment.CPA_REDUCTANT_OCR_DIR = "${cpa-reductant-ocr}";
     confinement.packages = [
       pkgs.cliproxyapi-plugins
       pkgs.coreutils
