@@ -11,13 +11,11 @@ let
   # cannot share one registry entry when a provider's model name happens to
   # equal another provider's prefix plus model name.
   # doCheck is off because upstream tests assert that bare names stay registered.
-  # The second patch skips the control panel's confirmation gate for plugins
-  # outside the official registry. The third patch raises the default Codex
-  # template context window to 1M for models without their own metadata.
+  # The second patch raises the default Codex template context window to 1M for
+  # models without their own metadata.
   cli-proxy-api = pkgs.llm-agents.cli-proxy-api.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [
       ../../patches/cliproxyapi-prefix-only-models.patch
-      ../../patches/cliproxyapi-skip-plugin-install-gate.patch
       ../../patches/cliproxyapi-default-context-1m.patch
     ];
     doCheck = false;
@@ -115,6 +113,19 @@ in
           proxyOverrideHost = "localhost";
         };
         "= /".return = "302 /management.html";
+
+        # Installing a plugin is also how it gets updated, and plugins are
+        # deployed by Nix, so both management API versions reject the install
+        # route instead of letting a panel session overwrite plugin binaries.
+        "~ ^/v0/management/plugin-store/[^/]+/install$".return = "418";
+        "~ ^/v8/management/plugins/store/[^/]+/install$".return = "418";
+
+        # Uninstalling deletes the binary, which the next Nix deployment would
+        # only restore. These paths carry nothing but the DELETE route today,
+        # except the v8 store listing, which has the same /plugins/<id> shape
+        # and is excluded by lookahead so browsing the catalog keeps working.
+        "~ ^/v0/management/plugins/[^/]+$".return = "418";
+        "~ ^/v8/management/plugins/(?!store$)[^/]+$".return = "418";
       };
 
       accessibleBy = "private";
