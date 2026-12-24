@@ -187,15 +187,15 @@
   };
   noctalia-official-plugins = {
     pname = "noctalia-official-plugins";
-    version = "b18a8380655dff1eee8c3bb8807c5f5e2ffa7f5b";
+    version = "0f2a361af7d3e9fc3f7c23215ac7df2cfbcf9196";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/official-plugins.git";
-      rev = "b18a8380655dff1eee8c3bb8807c5f5e2ffa7f5b";
+      rev = "0f2a361af7d3e9fc3f7c23215ac7df2cfbcf9196";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-lSek7v3EG4jBCY6vQkFaNt2BetQineURLpgJTBhgVl0=";
+      sha256 = "sha256-YusIGAgoCIaLmRJ54q4bW4uJXnNrUALJ0D95wdgw9Hw=";
     };
     date = "2026-12-23";
   };
