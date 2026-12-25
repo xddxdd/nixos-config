@@ -1,8 +1,8 @@
+只在 b/terminal 中存在：__pycache__
 diff --git a/terminal/setup.py b/terminal/setup.py
-index 5d92b5d..51003d6 100644
 --- a/terminal/setup.py
 +++ b/terminal/setup.py
-@@ -117,6 +117,7 @@ HF_REVISIONS = {
+@@ -126,6 +126,7 @@
      "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",        # 2026-09-29
      "ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF": "99bb8f7f95c7aa7b24a36a7786a4f657b30f5d3d",   # 2026-10-07 (adds IQ3_S)
      "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF": "bba88856f8c3c0c9e40e45f82d05e228b814ac43",  # 2026-10-19 (the new expert-pruned shard 1)
@@ -10,7 +10,7 @@ index 5d92b5d..51003d6 100644
      "unsloth/Qwen3.8-Flash-Next-GGUF": "38bb39ee97821de2c9009abb7e93950eec396e66",                   # 2026-09-30
      "unsloth/Qwen3.6-35B-A3B-MTP-GGUF": "5bc3e238d916f48a861bac2f8a1990a0e9b7e98d",                  # 2026-10-12
      "agentionai/Qwen3.8-Flash-Next-Gyro-GGUF": "1ada08422e404aca51ab9df665f089f34c419c6b",           # 2026-10-13
-@@ -424,24 +425,22 @@ ISTA_FILES = {
+@@ -449,24 +450,22 @@
      "mmproj-Qwen3.8-Flash-Next-BF16.gguf":
          (907543008, "b1a82259702816a5330d7bd7607cd9676b11780e79ff7348c21103ff3ce49bd0"),
  }
@@ -44,7 +44,7 @@ index 5d92b5d..51003d6 100644
      "mmproj-Swift-Qwen3.8-Flash-Next-BF16.gguf":
          (907543520, "cd1140f4abba943ce8d9fa92fed8407e389954d26907efde7b72153c75bd8a60"),
  }
-@@ -583,36 +582,36 @@ UNSLOTH_SHARDS = {
+@@ -608,36 +607,36 @@
      "Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf":
          (10946624, "4448186216b3af4cc558bbce2c3213f01608f8f8b2e5267a9767971dd3ec8082"),
      "Qwen3.8-Flash-Next-UD-Q4_K_XL-00002-of-00004.gguf":
@@ -90,7 +90,7 @@ index 5d92b5d..51003d6 100644
      "Qwen3.8-Flash-Next-UD-Q6_K_XL-00001-of-00006.gguf":
          (10946624, "8bdc6bad55b6699f46f60708829932ff4018d7ac9bd309c388534fa31753bdb7"),
      "Qwen3.8-Flash-Next-UD-Q6_K_XL-00002-of-00006.gguf":
-@@ -620,11 +619,11 @@ UNSLOTH_BIG_SHARDS = {
+@@ -645,11 +644,11 @@
      "Qwen3.8-Flash-Next-UD-Q6_K_XL-00003-of-00006.gguf":
          (54400261312, "34efd79a80a1ce540a517a5d56171924b66ce1c38b04c904f17ad6d8ef17cf20"),
      "Qwen3.8-Flash-Next-UD-Q6_K_XL-00004-of-00006.gguf":
@@ -105,7 +105,7 @@ index 5d92b5d..51003d6 100644
      "Qwen3.8-Flash-Next-Q8_0-00001-of-00006.gguf":
          (10946624, "2dabcbb53ca537a7947bc7d20414fd464eeaf4d66d43021b5b2556cc87544ad2"),
      "Qwen3.8-Flash-Next-Q8_0-00002-of-00006.gguf":
-@@ -632,11 +631,11 @@ UNSLOTH_BIG_SHARDS = {
+@@ -657,11 +656,11 @@
      "Qwen3.8-Flash-Next-Q8_0-00003-of-00006.gguf":
          (54400261312, "34efd79a80a1ce540a517a5d56171924b66ce1c38b04c904f17ad6d8ef17cf20"),
      "Qwen3.8-Flash-Next-Q8_0-00004-of-00006.gguf":
@@ -120,7 +120,7 @@ index 5d92b5d..51003d6 100644
  }
  # Round 0214: the sets that are new at UNSLOTH_V31_REVISION (UD-IQ1_M, UD-Q2_0, UD-IQ2_XS, UD-Q2_K_XL, UD-IQ3_XXS, UD-Q3_K_XL and the v3.1 UD-IQ4_XS), name -> (bytes,
  # sha256): the Hub's LFS pointers (phaseA-tests/quants0211/unsloth-head-pins.json).  The last shard of each is the n-gram table.  No name is in UNSLOTH_SHARDS,
-@@ -729,9 +728,9 @@ FAMILIES = {
+@@ -754,9 +753,9 @@
               "mmproj": "mmproj-Qwen3.8-Flash-Next-BF16.gguf", "name": "qwen3.8-flash-next"},
      "swift": {"title": "Swift 1.5", "by": "UkisAI's fine-tune of Qwen3.8-Flash-Next",
                "about": "thinks much shorter (-63% thinking tokens, 1.8x sooner answers by its authors' numbers)",
@@ -132,7 +132,7 @@ index 5d92b5d..51003d6 100644
                "mmproj": "mmproj-Swift-Qwen3.8-Flash-Next-BF16.gguf", "name": "swift-1.5",
                "license": "Swift Open License 1.0: https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF"},
      # ISTA-DASLab's expert-pruned release: half of each layer's experts removed, chosen for code, agentic tool use and
-@@ -748,7 +747,7 @@ FAMILIES = {
+@@ -773,7 +772,7 @@
      "unsloth": {"title": "Qwen3.8-Flash-Next (Unsloth)", "by": "Unsloth's 1- to 8-bit quantizations",
                  "about": "UD-IQ1_M, UD-Q2_0, UD-IQ2_XS, UD-Q2_K_XL, UD-IQ3_XXS, UD-Q3_K_XL, UD-IQ4_XS, UD-IQ4_XS-v31, UD-Q4_K_XL, UD-Q5_K_XL, UD-Q6_K_XL or Q8_0 (68 to 188 GB downloads): every expert in "
                           "RAM from ~50 GB (UD-IQ1_M) to ~136 GB (Q8_0) of RAM, else part of them read from the SSD",
@@ -141,7 +141,7 @@ index 5d92b5d..51003d6 100644
                  "file": "Qwen3.8-Flash-Next-{q}-0000{i}-of-00004.gguf", "shards": 4, "tag": "unsloth-",
                  "mmproj_hf": hf("ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"),
                  "mmproj": "mmproj-Qwen3.8-Flash-Next-BF16.gguf", "name": "qwen3.8-flash-next-unsloth",
-@@ -816,7 +815,7 @@ PREVIEW_FAMILIES = OWN_PATH_FAMILIES             # the earlier name (tools and t
+@@ -1010,7 +1009,7 @@
  # download when the server's size is not the pinned one.  The files are fetched from the commits in HF_REVISIONS.
  REPO_PINS = {
      "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF": ISTA_FILES,
@@ -150,3 +150,95 @@ index 5d92b5d..51003d6 100644
      "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF": CODER_FILES,
      UNSLOTH_REPO: {**UNSLOTH_V31_SHARDS, **UNSLOTH_SHARDS, **UNSLOTH_IQ4_XS_SHARDS, **UNSLOTH_BIG_SHARDS},
      "unsloth/Qwen3.6-35B-A3B-MTP-GGUF": QWEN36_FILES,
+只在 b/terminal 中存在：setup.py.orig
+只在 b/terminal/strata_control 中存在：__pycache__
+diff --git a/terminal/strata_control/qwen4_family.py b/terminal/strata_control/qwen4_family.py
+--- a/terminal/strata_control/qwen4_family.py
++++ b/terminal/strata_control/qwen4_family.py
+@@ -1541,31 +1541,34 @@
+ GGUF_BUILD = "UD-Q4_K_XL"                                     # the default GGUF build (the old single name: every caller that names no quant means this one)
+ GGUF_TITLE = "UD-Q4_K_XL (Unsloth GGUF)"
+ ALL_BUILDS = BUILDS + GGUF_BUILDS
+-GGUF_REPO = "unsloth/Qwen4-35B-A3B-GGUF"                   # public Hugging Face, never re-hosted
+-GGUF_REVISION = "252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c"   # 2026-12-07 Unsloth MTP update (blk.40.* updated; blk.0..39, PLE shard 2, mmproj byte-identical to 85a51187); setup.py builds the file addresses from the repo, this revision and the path
++#: huihui-ai republished these GGUFs with abliterated weights: the same file names, sizes and
++#: two-shard split (shard 2, the PLE table, and the picture reader are byte-identical to
++#: Unsloth's), only shard 1's tensor data differs.  The quant folders sit under unsloth/.
++GGUF_REPO = "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF"   # public Hugging Face, never re-hosted
++GGUF_REVISION = "cd4a6a66a2fa23be677e1fca1a415361aa894ecb"   # 2026-12-13, the abliterated repack of the 252c8a4e Unsloth files
+ #: THE per-quant table (all six Unsloth rows at GGUF_REVISION 252c8a4e; earlier 2026-12-04 85a51187 shard 1 hashes are accepted in GGUF_FILES_EARLIER without re-downloading).  Only shard 1 differs per quant: (local name, bytes, sha256 = the HF LFS oid, checked after the download).  `trunk_view` is the
+ #: size of the prepared trunk view (qwen4_split_gguf) and `pack` the iq_pack output, `extra_gb` the disk the install writes beyond the download (trunk view + pack + the drafter runtime), `vram_min_gib` the
+ #: card that holds the trunk (below it the rest streams from RAM: a warning, never a block), `top1`/`kl` the golden probe against BF16.  trunk_view for UD-IQ4_XS is an ESTIMATE (not run); every other number was measured.
+ GGUF_QUANTS = {
+     "UD-Q4_K_XL": {"title": "UD-Q4_K_XL (Unsloth GGUF)", "hint": "the default Unsloth pick", "top1": 0.9769, "kl": 0.0153, "vram_min_gib": 22.0, "extra_gb": 27.0, "trunk_view": 24_125_226_112, "pack": 782_000_000,
+-                   "shard1": ("Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf", 24_719_106_144, "df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6")},
++                   "shard1": ("Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf", 24_719_106_144, "b0c91ab0199b50748a499ec539b38b30be6cdf03e14939d217406c8ce2d30c3c")},
+     "UD-IQ4_XS": {"title": "UD-IQ4_XS (Unsloth GGUF)", "hint": "faster, fits fully on a 24 GB card", "top1": 0.9705, "kl": 0.0207, "vram_min_gib": 20.0, "extra_gb": 23.0, "trunk_view": 20_000_000_000, "pack": 800_000_000,
+-                  "shard1": ("Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf", 20_516_282_464, "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832")},
++                  "shard1": ("Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf", 20_516_282_464, "4870d37aadc34474bbe00b3013c33a3b43cb5cfb61201227da5ba8a64060a0df")},
+     "UD-IQ3_XXS": {"title": "UD-IQ3_XXS (Unsloth GGUF)", "hint": "the smallest, for 12 to 16 GB cards", "top1": 0.9644, "kl": 0.0337, "vram_min_gib": 16.0, "extra_gb": 19.5, "trunk_view": 16_728_177_792, "pack": 819_744_211,
+-                   "shard1": ("Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf", 17_214_963_808, "baf836c679dd4613b4a91948a70e9aa7ca7ce4f5195083f9e46b60b6c0cd9f30")},
++                   "shard1": ("Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf", 17_214_963_808, "3a85f7f0f05de65cd2fded85d732eddeba26f4a8c5039ecc1ccc8911f3963834")},
+     # 0.2.27 (Q4-UD): the Q5 / Q6 / Q8 quants.  trunk_view and pack are the sizes the install wrote (5090 box, 2026-12-04); extra_gb = trunk view + pack + about 2 GB for the drafter runtime.  top1 / kl (None = not run yet), vram_min_gib: see the notes.  An MoE: the trunk that does not fit
+     # the card streams from RAM / SSD, so vram_min_gib is only the "everything on the card" floor (a hint, never a block).  `ple` names the PLE table shard of the quant (GGUF_PLE_SHARDS: it is NOT the same file in every quant).
+     "UD-Q5_K_XL": {"title": "UD-Q5_K_XL (Unsloth GGUF)", "hint": "higher quality", "top1": 0.9792, "kl": 0.0128, "vram_min_gib": 31.0, "extra_gb": 30.0, "trunk_view": 27_130_969_216, "pack": 819_744_320, "ple": "Q5_1",
+-                   "shard1": ("Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf", 27_838_636_640, "22db74d363c3e30d1c5d6aee2a73cecbf845cb4d072119bafe2b942cd26639a3")},
++                   "shard1": ("Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf", 27_838_636_640, "fbfbd25c06b8665bed31b2f61eaf7022c26cbfb6e0154da7b6311cb63fd11c82")},
+     "UD-Q6_K_XL": {"title": "UD-Q6_K_XL (Unsloth GGUF)", "hint": "near-lossless", "top1": 0.9783, "kl": 0.0122, "vram_min_gib": 48.0, "extra_gb": 32.5, "trunk_view": 29_535_837_312, "pack": 819_744_331, "ple": "Q8_0",
+-                   "shard1": ("Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf", 30_450_999_392, "106ea147064cf7844dd3c078c294542cdf71280bb71cd9fed33a3cfebbf41f33")},
++                   "shard1": ("Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf", 30_450_999_392, "4b6db01c89718638e0f15c9d29041f61df25b072405acd23d560cd092f6b2eef")},
+     "UD-Q8_K_XL": {"title": "UD-Q8_K_XL (Unsloth GGUF)", "hint": "the highest quality Unsloth publishes", "top1": 0.9797, "kl": 0.0120, "vram_min_gib": 60.0, "extra_gb": 44.5, "trunk_view": 38_811_802_752, "pack": 3_629_897_138, "ple": "Q8_0",
+-                   "shard1": ("Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf", 40_530_169_952, "30782cc438e6bf541166a1794252426276413fcb038ad1acd742ebc543011ee8")},
++                   "shard1": ("Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf", 40_530_169_952, "0f03c5db403d375393e761ce68f90690f10bf2ceb0316dc5102376ed261d7c5f")},
+     # UD-Q4_K_M (#7902): the same revision (252c8a4e; its 85a51187 shard 1 is in GGUF_FILES_EARLIER); shard 2 is the IQ4_NL table of the Q2-Q4 quants (the same LFS oid as UD-Q4_K_XL's).  Experts: gate/up Q4_K 24, Q5_K 9, IQ4_XS 8 layers, down Q5_K 33, Q6_K 8
+     # (tools/qwen4_intake.py: shape q4_lite, cuda / hip / sycl / metal ok).  trunk_view and pack are the sizes the install wrote (RTX 4070 12 GB, Control 0.1.78, 2026-12-08); extra_gb = trunk view + pack + about 2 GB for the drafter
+     # runtime; vram_min_gib scales UD-Q4_K_XL's by the trunk size (not measured: the card is 12 GB); top1 / kl not run.
+     "UD-Q4_K_M": {"title": "UD-Q4_K_M (Unsloth GGUF)", "hint": "a little smaller than UD-Q4_K_XL", "top1": None, "kl": None, "vram_min_gib": 21.0, "extra_gb": 26.0, "trunk_view": 23_070_448_768, "pack": 819_997_076,
+-                  "shard1": ("Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf", 23_664_328_800, "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433")},
++                  "shard1": ("Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf", 23_664_328_800, "b565fa2e0fab71d01e987948ac17048089072b2dbbf97dfa4d137088141997e0")},
+     # ISTA-DASLab's GSQ-RCO files (lane ISTA, 0.1.76; PR #8499's R9700 numbers: engine VRAM with all 10,240 experts 13.2 / 15.2 GiB without the drafter, +0.7 GiB with it).  Row keys the six UD rows do not have:
+     #   repo / revision / remote  where shard 1 is (ISTA's repo, the file in its root); shard 2, the picture reader stay Unsloth's (same bytes: the Q8_0 table, mmproj-BF16)
+     #   mtp_in_file               the draft layer is blk.40 of shard 1 (tools/qwen4_mtp_rt.py --experts native), no download; mtp_bytes is its runtime on the card (576 MiB)
+@@ -1685,9 +1688,9 @@
+ #: existing UD-Q4_K_XL install is complete); the Q5_1 table is the Q5_K_{S,M,XL} one and the Q8_0 table the Q6_K / Q6_K_XL / Q8_K_XL / Q8_0 one.  Byte-identical across the quants that share a type: one local name,
+ #: fetched from the first quant's folder.  The engine's PLE reader takes all three (engine/src/kernels/ngram.cpp kPleFormats); the fit rule counts the bigger table (qwen4_fit.gguf_ple_bytes).
+ GGUF_PLE_SHARDS = {
+-    "IQ4_NL": ("Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf", 11_520_258_240, "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4", "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf"),
+-    "Q5_1": ("Qwen4-35B-A3B-UD-Q5_K_XL-00002-of-00002.gguf", 15_360_344_256, "936673997e4764f046df6db5b59875c26b2b7cd0dfeb4e369458b02bb9c2f25e", "UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00002-of-00002.gguf"),
+-    "Q8_0": ("Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf", 21_760_487_616, "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e", "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf"),
++    "IQ4_NL": ("Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf", 11_520_258_240, "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4", "unsloth/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf"),
++    "Q5_1": ("Qwen4-35B-A3B-UD-Q5_K_XL-00002-of-00002.gguf", 15_360_344_256, "936673997e4764f046df6db5b59875c26b2b7cd0dfeb4e369458b02bb9c2f25e", "unsloth/UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00002-of-00002.gguf"),
++    "Q8_0": ("Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf", 21_760_487_616, "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e", "unsloth/UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf"),
+ }
+ GGUF_DEFAULT_PLE = "IQ4_NL"
+ 
+@@ -1821,17 +1824,12 @@
+ #: earlier published Unsloth GGUF hashes (2026-12-04, HF rev 85a51187 / mirror rev 0cf55b45) whose bytes changed under the SAME file name and size when Unsloth updated blk.40 on 2026-12-07 (rev 252c8a4e).
+ #: For Unsloth builds, qwen4_split_gguf.py drops blk.40.* and the drafter comes from HF_REVISION, so blk.0..39 is byte-identical and an earlier shard 1 is accepted without re-downloading 17-40 GB.
+ GGUF_FILES_EARLIER = {
+-    "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf": ("c70ce391c1a6bb464837e52c5c5648292cb48b7ab38fb01b2238ed0676b97cb8",),
+-    "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf": ("513d029c8c267ee07c9d6742dd9958629bb73d4046604524ce3a6734b813120c",),
+-    "Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf": ("5dd9d1b30830d9573649aa1d2d2e5a6533e2f6c8eba27bd6e042c6a2adb50ecb",),
+-    "Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf": ("763bd7a23d043d632ed6b98554fd29d9dfd9d2e89634c6bb805ddf1a3a4c954a",),
+-    "Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf": ("078773c03d4bbedf5461189204de507bb064c3b6e4cfab6b5b3a24a6d53e7b8d",),
+-    "Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf": ("fd55f4db710a8b485d1cbc9fdf251e3e66291c23b97c7215cd97f327687fa9c7",),
+-    "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf": ("e726deb276e49404c7f4c9f9b095755f658504fc7a2debd81c23f50be45f7d76",),
++    # the Unsloth shard 1 hashes (85a51187, and 252c8a4e for the rest) are deliberately gone:
++    # accepting one would run the weights that are not abliterated under the same file name
+     "mtp-Qwen4-35B-A3B-Q8_0.gguf": ("397b01d27efe1fc0f3f53bafb33f9d4f065cb1c22d7e4b5d042823e03b571f89",),
+ }
+ #: where a file is in the repo (the local name is the last part: every file lands beside the others).  Shard 2 is fetched from the UD-Q4_K_XL folder for every quant (identical bytes, one local name).
+-GGUF_REMOTE = {"shard1": GGUF_BUILD + "/" + GGUF_FILES["shard1"][0], "shard2": GGUF_BUILD + "/" + GGUF_FILES["shard2"][0], "mtp": "MTP/" + GGUF_FILES["mtp"][0], "mmproj": GGUF_FILES["mmproj"][0]}
++GGUF_REMOTE = {"shard1": "unsloth/" + GGUF_BUILD + "/" + GGUF_FILES["shard1"][0], "shard2": "unsloth/" + GGUF_BUILD + "/" + GGUF_FILES["shard2"][0], "mtp": "MTP/" + GGUF_FILES["mtp"][0], "mmproj": "unsloth/" + GGUF_FILES["mmproj"][0]}
+ #: extra disk the install needs beyond the download of the default build (see GGUF_QUANTS[...]["extra_gb"]): the trunk view 24.1 GB, the pack 0.78 GB and the MTP runtime
+ GGUF_INSTALL_EXTRA_GB = GGUF_QUANTS[GGUF_BUILD]["extra_gb"]
+ GGUF_TRUNK_VIEW = "trunk40.gguf"                             # written by tools/qwen4_split_gguf.py beside the shards
+@@ -2455,7 +2453,7 @@
+     """role -> the path of the file in the repo, for one quant (shard 2 is the same bytes in every folder of the same PLE type: one fetch)."""
+     q = _quant(build)
+     out = dict(GGUF_REMOTE)
+-    out["shard1"] = GGUF_QUANTS[q].get("remote") or q + "/" + gguf_files(q)["shard1"][0]          # a GSQ-RCO file is in the root of ISTA's repo, an Unsloth quant in its own folder
++    out["shard1"] = GGUF_QUANTS[q].get("remote") or "unsloth/" + q + "/" + gguf_files(q)["shard1"][0]          # a GSQ-RCO file is in the root of ISTA's repo, an Unsloth quant in unsloth/<quant>/
+     out["shard2"] = GGUF_PLE_SHARDS[gguf_ple_kind(q)][3]
+     for kind in gguf_ple_options(q):
+         out[GGUF_PLE_OPTIONS[kind]["role"]] = GGUF_PLE_EXTRA[kind][3]
