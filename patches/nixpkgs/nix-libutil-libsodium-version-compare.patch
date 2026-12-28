@@ -1,0 +1,14 @@
+--- a/pkgs/tools/package-management/nix/modular/src/libutil/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/libutil/package.nix
+@@ -29,7 +29,10 @@
+     libblake3
+   ]
+   ++ lib.optional (lib.versionAtLeast version "2.35pre") zstd
+-  ++ lib.optional (lib.versionOlder version "2.37pre20261220") libsodium
++  # The pinned pre-release snapshot versions as "2.37.0pre<date>_<rev>", which
++  # versionOlder orders after a bare "2.37pre<date>", dropping libsodium here
++  # even though libutil still requires it.
++  ++ lib.optional (lib.versionOlder version "2.37.0pre20261220") libsodium
+   ++ [
+     openssl
+   ]

@@ -98,7 +98,6 @@ in
         pwgen
         qrcp
         rar
-        sable-next
         steam-run
         synadm
         tigervnc
@@ -112,7 +111,6 @@ in
         xca
         xdg-ninja
         yubioath-flutter
-        z-library-desktop
         zoom-us
         # keep-sorted end
       ]

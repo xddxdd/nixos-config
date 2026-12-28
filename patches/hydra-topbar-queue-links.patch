@@ -1,6 +1,6 @@
-diff -ruN a/root/topbar.tt b/root/topbar.tt
---- a/root/topbar.tt	2026-10-25 00:17:41.324702238 -0700
-+++ b/root/topbar.tt	2026-10-25 00:17:41.339207461 -0700
+diff --git a/root/topbar.tt b/root/topbar.tt
+--- a/root/topbar.tt
++++ b/root/topbar.tt
 @@ -17,9 +17,12 @@
  
    [% WRAPPER makeSubMenu title="Status" %]

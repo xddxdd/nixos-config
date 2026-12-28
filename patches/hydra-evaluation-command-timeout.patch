@@ -1,3 +1,4 @@
+diff --git a/script/hydra-prepare-declarative-jobset b/script/hydra-prepare-declarative-jobset
 --- a/script/hydra-prepare-declarative-jobset
 +++ b/script/hydra-prepare-declarative-jobset
 @@ -42,7 +42,7 @@

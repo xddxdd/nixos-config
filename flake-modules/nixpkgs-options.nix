@@ -38,6 +38,7 @@ in
         ];
         overlays = [
           # keep-sorted start
+          inputs.chinese-fonts-overlay.overlays.default
           inputs.flat-flake.overlays.default
           inputs.llm-agents.overlays.shared-nixpkgs
           inputs.nix-alien.overlays.default

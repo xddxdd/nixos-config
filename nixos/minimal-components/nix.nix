@@ -16,6 +16,19 @@ let
   sshKeysForNixServe = import (inputs.secrets + "/ssh/nix-builder.nix");
 in
 {
+  imports = [ inputs.nix-tarmac.nixosModules.default ];
+
+  # nix-tarmac's dispatcher also bundles a plugin built from its own nix-git pin,
+  # which predates Nix's libgit2 2.0 support and does not compile against the
+  # libgit2 nixpkgs now gives nixComponents_git. Build it against this host's Nix.
+  nix-tarmac.package = lib.mkIf (LT.this.hasTag LT.tags.nix-builder) (
+    lib.mkForce (pkgs.callPackage "${inputs.nix-tarmac + "/packages.nix"}" { }).default
+  );
+
+  # The module above installs the loader unconditionally; only build hosts fetch
+  # tarballs through it.
+  nix.settings.plugin-files = lib.mkIf (!(LT.this.hasTag LT.tags.nix-builder)) (lib.mkForce [ ]);
+
   nix = {
     package = pkgs.nixVersions.latest;
 

@@ -1,5 +1,11 @@
-{ ... }:
+{ lib, pkgs, ... }:
 {
+
+  # The 580 driver branch (the last one supporting this host's Pascal cards) does
+  # not build against the 7.4 kernel's DRM API. 7.3 is the announced next LTS
+  # line, so stay on mainline 7.3 here until the LTS kernel lands.
+  lantian.kernel = lib.mkForce pkgs.linux_7_3;
+
   imports = [
     ../../nixos/common-apps/nginx
     ../../nixos/minimal.nix

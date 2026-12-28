@@ -1,6 +1,7 @@
+diff --git a/lib/Hydra/Controller/User.pm b/lib/Hydra/Controller/User.pm
 --- a/lib/Hydra/Controller/User.pm
 +++ b/lib/Hydra/Controller/User.pm
-@@ -305,12 +305,7 @@
+@@ -317,12 +317,7 @@
      my $token = $oidc->exchangeCodeForToken($authorization_code);
      my $claims = $oidc->validateToken($token);
  

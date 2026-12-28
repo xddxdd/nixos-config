@@ -1,6 +1,7 @@
+diff --git a/lib/Hydra/Base/Controller/ListBuilds.pm b/lib/Hydra/Base/Controller/ListBuilds.pm
 --- a/lib/Hydra/Base/Controller/ListBuilds.pm
 +++ b/lib/Hydra/Base/Controller/ListBuilds.pm
-@@ -32,7 +32,7 @@
+@@ -34,7 +34,7 @@
  }
  
  
@@ -9,6 +10,7 @@
      my ($self, $c) = @_;
  
      $c->stash->{channelName} = $c->stash->{channelBaseName} . "-latest";
+diff --git a/lib/Hydra/Base/Controller/NixChannel.pm b/lib/Hydra/Base/Controller/NixChannel.pm
 --- a/lib/Hydra/Base/Controller/NixChannel.pm
 +++ b/lib/Hydra/Base/Controller/NixChannel.pm
 @@ -59,7 +59,7 @@
@@ -56,9 +58,10 @@
      my ($self, $c) = @_;
      requireLocalStore($c);
      # Optimistically assume that none of the packages have been
+diff --git a/lib/Hydra/Controller/Build.pm b/lib/Hydra/Controller/Build.pm
 --- a/lib/Hydra/Controller/Build.pm
 +++ b/lib/Hydra/Controller/Build.pm
-@@ -250,7 +250,7 @@
+@@ -253,7 +253,7 @@
  }
  
  
@@ -67,7 +70,7 @@
      my ($self, $c, $productRef, @path) = @_;
  
      $productRef = 1 if !defined $productRef;
-@@ -289,7 +289,7 @@
+@@ -292,7 +292,7 @@
  }
  
  
@@ -76,7 +79,7 @@
      my ($self, $c, $outputName) = @_;
      my $build = $c->stash->{build};
  
-@@ -307,7 +307,7 @@
+@@ -310,7 +310,7 @@
  # Redirect to a download with the given type.  Useful when you want to
  # link to some build product of the latest build (i.e. in conjunction
  # with the .../latest redirect).
@@ -85,7 +88,7 @@
      my ($self, $c, $type, $subtype, @path) = @_;
  
      notFound($c, "You need to specify a type and a subtype in the URI.")
-@@ -322,7 +322,7 @@
+@@ -325,7 +325,7 @@
  }
  
  
@@ -94,7 +97,7 @@
      my ($self, $c, $productnr) = @_;
  
      my $product = $c->stash->{build}->buildproducts->find({productnr => $productnr});
-@@ -488,7 +488,7 @@
+@@ -501,7 +501,7 @@
  }
  
  
@@ -103,6 +106,7 @@
      my ($self, $c) = @_;
  
      my $build = $c->stash->{build};
+diff --git a/lib/Hydra/Controller/Channel.pm b/lib/Hydra/Controller/Channel.pm
 --- a/lib/Hydra/Controller/Channel.pm
 +++ b/lib/Hydra/Controller/Channel.pm
 @@ -55,7 +55,7 @@
@@ -123,9 +127,10 @@
      my ($self, $c) = @_;
      $c->stash->{'plain'} = { data => $c->uri_for('/') };
      $c->response->content_type('text/plain');
+diff --git a/lib/Hydra/Controller/JobsetEval.pm b/lib/Hydra/Controller/JobsetEval.pm
 --- a/lib/Hydra/Controller/JobsetEval.pm
 +++ b/lib/Hydra/Controller/JobsetEval.pm
-@@ -158,7 +158,7 @@
+@@ -166,7 +166,7 @@
  
  
  # Hydra::Base::Controller::NixChannel needs this.
@@ -134,7 +139,7 @@
      my ($self, $c) = @_;
      $c->stash->{channelName} = $c->stash->{project}->name . "-" . $c->stash->{jobset}->name . "-latest";
      $c->stash->{channelBuilds} = $c->stash->{eval}->builds
-@@ -184,7 +184,7 @@
+@@ -192,7 +192,7 @@
  
  # Return the store paths of all succeeded builds of type 'nix-build'
  # (i.e. regular packages). Used by the NixOS channel scripts.
@@ -143,9 +148,10 @@
      my ($self, $c) = @_;
  
      my @builds = $c->stash->{eval}->builds
+diff --git a/lib/Hydra/Controller/Root.pm b/lib/Hydra/Controller/Root.pm
 --- a/lib/Hydra/Controller/Root.pm
 +++ b/lib/Hydra/Controller/Root.pm
-@@ -360,7 +360,7 @@
+@@ -359,7 +359,7 @@
  sub serialize : ActionClass('Serialize') { }
  
  
@@ -154,7 +160,7 @@
      my ($self, $c, $path) = @_;
  
      die if $path =~ /\//;
-@@ -380,7 +380,7 @@
+@@ -379,7 +379,7 @@
  }
  
  
@@ -163,7 +169,7 @@
      my ($self, $c) = @_;
  
      if (!isLocalStore) {
-@@ -444,7 +444,7 @@
+@@ -443,7 +443,7 @@
  }
  
  
@@ -172,7 +178,7 @@
      my ($self, $c, $drvPath, $outputFile) = @_;
  
      if (!isLocalStore) {
-@@ -479,7 +479,7 @@
+@@ -478,7 +478,7 @@
  }
  
  
@@ -181,7 +187,7 @@
      my ($self, $c, $narinfo) = @_;
  
      if (!isLocalStore) {
-@@ -558,7 +558,7 @@
+@@ -557,7 +557,7 @@
  }
  
  

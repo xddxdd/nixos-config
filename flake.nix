@@ -153,10 +153,6 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    sable-next = {
-      url = "git+https://git.sable.moe/SableClient/Sable-next";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     secrets = {
       # url = "/home/lantian/Projects/nixos-secrets";
       url = "github:xddxdd/nixos-secrets";

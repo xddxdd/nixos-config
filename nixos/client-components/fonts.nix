@@ -5,7 +5,17 @@
   ...
 }:
 let
-  chineseFonts = inputs.chinese-fonts-overlay.packages.${pkgs.stdenv.hostPlatform.system};
+  # Attribute names come from the input's own package set; the packages themselves
+  # come from our pkgs through the globally applied chinese-fonts overlay.
+  fontNames =
+    builtins.attrNames
+      inputs.chinese-fonts-overlay.packages.${pkgs.stdenv.hostPlatform.system};
+  excludedFonts = [
+    "xiaomi-fonts"
+    "all-fonts"
+    "apple-fonts"
+    "ridi-fonts"
+  ];
 in
 {
   fonts.fontDir.enable = true;
@@ -46,14 +56,7 @@ in
         wqy_microhei
         wqy_zenhei
       ]
-      ++ builtins.attrValues (
-        lib.removeAttrs chineseFonts [
-          "xiaomi-fonts"
-          "all-fonts"
-          "apple-fonts"
-          "ridi-fonts"
-        ]
-      )
+      ++ builtins.map (n: pkgs.${n}) (builtins.filter (n: !builtins.elem n excludedFonts) fontNames)
       ++ builtins.filter (
         drv:
         !(builtins.elem drv.pname [
@@ -61,7 +64,7 @@ in
           "apple-sf-compact"
           "ridibatang"
         ])
-      ) (chineseFonts.apple-fonts.fontMembers ++ chineseFonts.ridi-fonts.fontMembers)
+      ) (pkgs.apple-fonts.fontMembers ++ pkgs.ridi-fonts.fontMembers)
     );
 
   # https://keqingrong.cn/blog/2019-10-01-how-to-display-all-chinese-characters-on-the-computer/

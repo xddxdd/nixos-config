@@ -1,6 +1,10 @@
+diff --git a/lib/Hydra/Plugin/InfluxDBNotification.pm b/lib/Hydra/Plugin/InfluxDBNotification.pm
 --- a/lib/Hydra/Plugin/InfluxDBNotification.pm
 +++ b/lib/Hydra/Plugin/InfluxDBNotification.pm
-@@ -70,8 +70,3 @@
+@@ -67,11 +67,6 @@
+     }
+ }
+ 
 -# Get the hostname. If we can't, we swallow the exception from hostname.
 -my $hostname = eval {
 -    hostname_long;

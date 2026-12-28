@@ -17,23 +17,6 @@ final: prev: {
   nix-tree-rs = inputs.nix-tree-rs.packages."${prev.stdenv.hostPlatform.system}".default;
   picoforge = inputs.picoforge.packages."${prev.stdenv.hostPlatform.system}".picoforge;
   port-audit = final.pkgsStatic.callPackage ../pkgs/port-audit { };
-  sable-next =
-    let
-      packages = inputs.sable-next.packages."${prev.stdenv.hostPlatform.system}";
-      sable-unwrapped = packages.sable-unwrapped.overrideAttrs (old: {
-        cargoDeps = prev.rustPlatform.fetchCargoVendor {
-          inherit (old) src;
-          hash = "sha256-YkSObFhU9b7uatvEGhNqqZfEgX8UL21RpObvK1kiniw=";
-        };
-        pnpmDeps = prev.fetchPnpmDeps {
-          inherit (old) pname version src;
-          pnpm = prev.pnpm_12;
-          fetcherVersion = 4;
-          hash = "sha256-CH30qgF0gS11BBmjGLD89QAhP13KYZD4/c7QvxSgkQU=";
-        };
-      });
-    in
-    packages.sable-desktop.override { inherit sable-unwrapped; };
   sakura-share = final.pkgsStatic.callPackage ../pkgs/sakura-share { };
   skip-silence = final.pkgsStatic.callPackage ../pkgs/skip-silence { };
   smfc = final.pkgsStatic.callPackage ../pkgs/smfc { };

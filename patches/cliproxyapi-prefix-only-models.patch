@@ -1,8 +1,7 @@
-diff --git a/sdk/cliproxy/service_models.go b/sdk/cliproxy/service_models.go
-index 7daa6ed..a977847 100644
---- a/sdk/cliproxy/service_models.go
-+++ b/sdk/cliproxy/service_models.go
-@@ -734,7 +734,7 @@ func applyModelPrefixes(models []*ModelInfo, prefix string, forceModelPrefix boo
+diff --git a/sdk/cliproxy/modelcatalog/publication/routes.go b/sdk/cliproxy/modelcatalog/publication/routes.go
+--- a/sdk/cliproxy/modelcatalog/publication/routes.go
++++ b/sdk/cliproxy/modelcatalog/publication/routes.go
+@@ -90,7 +90,7 @@
  		if baseID == "" {
  			continue
  		}
@@ -10,4 +9,4 @@ index 7daa6ed..a977847 100644
 +		if trimmedPrefix == baseID {
  			addModel(model)
  		}
- 		clone := cloneModelInfoForCatalogRoute(model)
+ 		prefixedID := trimmedPrefix + "/" + baseID

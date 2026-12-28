@@ -23,7 +23,6 @@ in
     [
       # keep-sorted start
       apache-directory-studio
-      freecad
       # keep-sorted end
     ]
   );

@@ -46,8 +46,9 @@ _: final: prev: {
   mimebase32 = prev.perl5.pkgs.MIMEBase32;
 
   # nixpkgs' Cargo hook forbids building system libraries internally, but
-  # zstd-sys needs pkg-config to find them
-  pve-rs = prev.pve-rs.overrideAttrs (old: {
+  # zstd-sys needs pkg-config to find them.  nettle-sys needs nettle 3.x's PGP
+  # headers and bindgen, which nettle 4.0 no longer ships.
+  pve-rs = (prev.pve-rs.override { nettle = final.nettle_3; }).overrideAttrs (old: {
     nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.pkg-config ];
     buildInputs = (old.buildInputs or [ ]) ++ [ final.zstd ];
   });

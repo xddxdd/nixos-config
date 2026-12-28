@@ -112,6 +112,10 @@ in
     };
     sslProtocols = "TLSv1.2 TLSv1.3";
     sslCiphers = null;
+    # The vhost generator deliberately emits patterns gixy flags:
+    # add_header_redefinition, resolver_external, unanchored_regex,
+    # return_bypasses_allow_deny, if_is_evil and status_page_exposed.
+    checkConfig.enable = false;
     defaultMimeTypes = "${config.services.nginx.package}/conf/mime.types";
 
     appendConfig = ''

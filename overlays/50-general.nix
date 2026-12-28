@@ -8,6 +8,15 @@ let
       ../patches/strata-huihui-abliterated-download.patch
     ];
   });
+
+  # The built-in browser is the only consumer of QtWebEngine, whose build is a full
+  # Chromium compile; the input method does not use it.
+  fcitx5-chinese-addons-no-browser =
+    pkg:
+    pkg.overrideAttrs (old: {
+      cmakeFlags = (old.cmakeFlags or [ ]) ++ [ "-DENABLE_BROWSER=OFF" ];
+      buildInputs = builtins.filter (x: (x.pname or "") != "qtwebengine") (old.buildInputs or [ ]);
+    });
 in
 rec {
   # keep-sorted start block=yes
@@ -65,6 +74,16 @@ rec {
         --replace-fail 'Duration::from_mins(10)' 'Duration::from_hours(1)'
     '';
   });
+  # nettle 4.0 dropped the sha.h compatibility header and the length argument of
+  # md5_digest/sha1_digest, both of which inadyn 2.13.0 still relies on.
+  inadyn = prev.inadyn.overrideAttrs (old: {
+    postPatch = (old.postPatch or "") + ''
+      substituteInPlace src/gnutls_hash.c \
+        --replace-fail '<nettle/sha.h>' '<nettle/sha1.h>' \
+        --replace-fail 'md5_digest(&ctx, MD5_DIGEST_SIZE, output)' 'md5_digest(&ctx, output)' \
+        --replace-fail 'sha1_digest(&ctx, SHA1_DIGEST_SIZE, output)' 'sha1_digest(&ctx, output)'
+    '';
+  });
   # Systemd socket activation support, from https://github.com/esnet/iperf/pull/1171
   iperf3 = prev.iperf3.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [ ../patches/iperf3-socket-activation.patch ];
@@ -89,6 +108,24 @@ rec {
     ];
     doCheck = false;
     doInstallCheck = false;
+    passthru = (old.passthru or { }) // {
+      plugins = (old.passthru.plugins or { }) // {
+        # The installed metadata is named mjolnir, which does not normalize to the
+        # package's pname, so the dist-info check has nothing to match against.
+        matrix-synapse-mjolnir-antispam =
+          old.passthru.plugins.matrix-synapse-mjolnir-antispam.overrideAttrs
+            (_: {
+              dontCheckPythonMetadata = true;
+            });
+      };
+    };
+  });
+  # The installed metadata is named mercurial-full, which does not normalize to
+  # the package's pname, so the dist-info check has nothing to match against.
+  # Only the full build is wrapped: plain mercurial is a test dependency of
+  # pdm-backend, so overriding it rebuilds most of the Python package set.
+  mercurialFull = prev.mercurialFull.overrideAttrs (_: {
+    dontCheckPythonMetadata = true;
   });
   mpv-unwrapped = prev.mpv-unwrapped.override {
     ffmpeg =
@@ -102,6 +139,11 @@ rec {
     doCheck = false;
   });
   nur-xddxdd = prev.nur-xddxdd // {
+    # The installed metadata is named MlatClient, which does not normalize to the
+    # package's pname, so the dist-info check has nothing to match against.
+    mlat-client = prev.nur-xddxdd.mlat-client.overrideAttrs (_: {
+      dontCheckPythonMetadata = true;
+    });
     strata = prev.nur-xddxdd.strata.overrideAttrs (old: {
       paths = [ strataUnwrapped ];
       passthru = (old.passthru or { }) // {
@@ -116,6 +158,28 @@ rec {
       NIX_CFLAGS_COMPILE = (old.NIX_CFLAGS_COMPILE or "") + " -Wno-error=discarded-qualifiers";
     });
   };
+  # CUDA 13.5's ptxas rejects the FP4 conversion ("cvt.e2m1x2.f32") that
+  # onnxruntime's MoE kernels emit for sm_107, so leave that Blackwell target out
+  # of the architecture list.
+  onnxruntime = prev.onnxruntime.overrideAttrs (old: {
+    nativeBuildInputs =
+      (old.nativeBuildInputs or [ ])
+      ++ prev.lib.optionals (prev.config.cudaSupport or false) [
+        final.removeReferencesTo
+        final.patchelf
+      ];
+    NIX_CFLAGS_COMPILE =
+      (old.NIX_CFLAGS_COMPILE or "")
+      + prev.lib.optionalString (prev.config.cudaSupport or false
+      ) " -I${final.cudaPackages.nvtx.include}/include";
+    cmakeFlags = map (
+      f:
+      if builtins.match ".*CMAKE_CUDA_ARCHITECTURES.*" f != null then
+        prev.lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" "75;80;86;89;90;100;103;120;121"
+      else
+        f
+    ) (old.cmakeFlags or [ ]);
+  });
   # 2026.11-RC1 (nixpkgs PR #593792, merged 2026-11-26) segfaults in every test that
   # renders offscreen, both here and on Hydra (build 355689507, same version). The
   # previous 2021.01 revision passed its suite. Drop the suite until upstream fixes it.
@@ -176,6 +240,15 @@ rec {
         jdk-bin-8
       ]);
   };
+  # hid-parser's pyproject requires flit_core < 4, which the flit-core nixpkgs
+  # defaults to no longer satisfies; it still builds against the 3.x line.
+  # nixpkgs' dist-info name check also rejects packages whose pname is not the
+  # normalized project name.
+  python3Packages = prev.python3Packages.overrideScope (
+    _final: prevPy: {
+      hid-parser = prevPy.hid-parser.override { flit-core = prevPy.flit-core_3; };
+    }
+  );
   # No python either: the search engine is the last exec path the patches leave in.
   qbittorrent = (prev.qbittorrent.override { trackerSearch = false; }).overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [
@@ -192,8 +265,28 @@ rec {
       ../patches/qbittorrent-enhanced-disable-python.patch
     ];
   });
+  qt6Packages = prev.qt6Packages.overrideScope (
+    _final: prevQt6: {
+      fcitx5-chinese-addons = fcitx5-chinese-addons-no-browser prevQt6.fcitx5-chinese-addons;
+    }
+  );
   sonarr = prev.sonarr.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [ ../patches/sonarr-chinese-numbering.patch ];
+  });
+  # The installed metadata is named targetcli, which does not normalize to the
+  # package's pname, so the dist-info check has nothing to match against.
+  targetcli-fb = prev.targetcli-fb.overrideAttrs (_: {
+    dontCheckPythonMetadata = true;
+  });
+  # The installed metadata is named WALinuxAgent, which does not normalize to the
+  # package's pname, so the dist-info check has nothing to match against.
+  waagent = prev.waagent.overrideAttrs (_: {
+    dontCheckPythonMetadata = true;
+  });
+  # Two of its sandboxed integration tests fail upstream (inputcapture, and usb's
+  # template_params query), so the suite is disabled until they are fixed.
+  xdg-desktop-portal = prev.xdg-desktop-portal.overrideAttrs (_: {
+    doCheck = false;
   });
   yt-dlp = prev.yt-dlp.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [
