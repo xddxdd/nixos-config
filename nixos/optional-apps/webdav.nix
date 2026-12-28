@@ -12,9 +12,9 @@
     settings = {
       address = "unix:/run/webdav/webdav.sock";
       directory = "/mnt/storage";
-      behindProxy = true;
+      behind_proxy = true;
       permissions = "CRUD";
-      noPassword = true;
+      no_password = true;
       users = [
         {
           username = "lantian";
