@@ -9,6 +9,7 @@ final: prev: {
   crychic = inputs.crychic.packages."${prev.stdenv.hostPlatform.system}".crychic;
   dn42-peerfinder = final.pkgsStatic.callPackage ../pkgs/dn42-peerfinder { };
   fastpit = final.pkgsStatic.callPackage ../pkgs/fastpit { };
+  firefox-runtime-patch = final.callPackage ../pkgs/firefox-runtime-patch { };
   hp-keyboard-backlight = final.pkgsStatic.callPackage ../pkgs/hp-keyboard-backlight { };
   lantian-secrets = final.callPackage ../pkgs/lantian-secrets { };
   markdown-apa7th-docx =
