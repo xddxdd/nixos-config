@@ -14,6 +14,12 @@ let
     }
     {
       recordType = "CNAME";
+      name = "cal-api";
+      target = "colocrossing";
+      ttl = "1h";
+    }
+    {
+      recordType = "CNAME";
       name = "lab";
       target = "lab.lantian.pub.";
       ttl = "1h";

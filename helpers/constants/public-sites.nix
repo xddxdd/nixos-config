@@ -35,6 +35,7 @@
   "at.lantian.pub"
   "attic.xuyh0120.win" # currently showing compromised warning
   "cache.lantian.pub"
+  "cal-api.xuyh0120.win"
   "comments.lantian.pub"
   "git.lantian.pub"
   "hydra.lantian.pub"
