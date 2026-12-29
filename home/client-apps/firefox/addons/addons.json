@@ -8,16 +8,16 @@
   },
   {
     "pname": "all-api-hub",
-    "version": "4.16.0",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5461063/all_api_hub-4.16.0.xpi",
-    "hash": "sha256-S3YBfSnTuVs+2MK59nuEI9aKkhVjYVRDihBD2bxwOGM=",
+    "version": "4.17.0",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5488431/all_api_hub-4.17.0.xpi",
+    "hash": "sha256-C+Knyqw95CrHqXA+9w7uYDl9wdGjSH81ke1iQLoJ9Rg=",
     "addonId": "{bc73541a-133d-4b50-b261-36ea20df0d24}"
   },
   {
     "pname": "awardwallet",
-    "version": "3.8.28",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5363296/awardwallet-3.8.28.xpi",
-    "hash": "sha256-ZatEHUUp1w2611r1qrwVD8s7llsSFNluL4dH+3saukU=",
+    "version": "3.8.36",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5484581/awardwallet-3.8.36.xpi",
+    "hash": "sha256-dBCLog40B6tQiV+XNnI2K+XzfXcCDrI7n1ZtkoqyB20=",
     "addonId": "6200cc7406cd11e1a68a12313d1adcbe@jetpack"
   },
   {
