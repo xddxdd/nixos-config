@@ -12,6 +12,7 @@ let
   defaultDownloadPath = "/mnt/storage/downloads";
   qBitTorrentPTSonarrDownloadPath = "/mnt/storage/.downloads-qb-pt";
   qBitTorrentSonarrDownloadPath = "/mnt/storage/.downloads-qb";
+  qBitTorrentHmsmrPath = "/mnt/hmsmr/qbittorrent";
   radarrMediaPath = "/mnt/storage/media-radarr";
   sonarrMediaPath = "/mnt/storage/media-sonarr";
   calibreLibraryPath = "/mnt/storage/syncthing/Calibre Library";
@@ -51,6 +52,11 @@ in
         group = "users";
       };
       "${qBitTorrentSonarrDownloadPath}".d = {
+        mode = "755";
+        user = "lantian";
+        group = "users";
+      };
+      "${qBitTorrentHmsmrPath}".d = {
         mode = "755";
         user = "lantian";
         group = "users";
@@ -157,8 +163,14 @@ in
   lantian.harden.bazarr.enable = true;
 
   systemd.services.qbittorrent = netns.bind {
-    after = [ "mnt-storage.mount" ];
-    requires = [ "mnt-storage.mount" ];
+    after = [
+      "mnt-storage.mount"
+      "mnt-hmsmr.mount"
+    ];
+    requires = [
+      "mnt-storage.mount"
+      "mnt-hmsmr.mount"
+    ];
     environment.XDG_CACHE_HOME = "/var/lib/qbittorrent/qBittorrent/cache";
     environment.XDG_CONFIG_HOME = "/var/lib/qbittorrent/qBittorrent/config";
     environment.XDG_DATA_HOME = "/var/lib/qbittorrent/qBittorrent/data";
@@ -167,6 +179,7 @@ in
       BindPaths = [
         defaultDownloadPath
         qBitTorrentSonarrDownloadPath
+        qBitTorrentHmsmrPath
       ];
     };
   };
