@@ -525,11 +525,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798595932,
-        "narHash": "sha256-u33ugilX6ONs7kXDPVObv3BRUENsDZQu4enYR1O98Kc=",
+        "lastModified": 1798601326,
+        "narHash": "sha256-bW19Kb1nUWGNtwV0VrjRSVBZh3+/tYThknbZ2q2K6vM=",
         "owner": "xddxdd",
         "repo": "niets",
-        "rev": "f04d4ab18e2a38820f046d4892293dbb612a87ac",
+        "rev": "ae9fbcf2c7bdf7399e36cf6915c44a11dfaf4c57",
         "type": "github"
       },
       "original": {
