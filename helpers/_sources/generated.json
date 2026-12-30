@@ -276,7 +276,7 @@
     },
     "noctalia-community-plugins": {
         "cargoLock": null,
-        "date": "2026-12-16",
+        "date": "2026-12-29",
         "extract": null,
         "name": "noctalia-community-plugins",
         "passthru": null,
@@ -286,17 +286,17 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "2aa247e8fcfee57e520048e02eca3e33dfebfe67",
-            "sha256": "sha256-cJDeFpjLFszUTJ5JPPT2T3RWjtG10Vxiuc1Yy/8shgM=",
+            "rev": "2e07b412a45537a3ba87f0a87d469562536081eb",
+            "sha256": "sha256-uI0cAGWwpvwM8GShhSW+SRMlgElbs+Cs0+CT5D3I1y0=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/noctalia-dev/community-plugins.git"
         },
-        "version": "2aa247e8fcfee57e520048e02eca3e33dfebfe67"
+        "version": "2e07b412a45537a3ba87f0a87d469562536081eb"
     },
     "noctalia-official-plugins": {
         "cargoLock": null,
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "extract": null,
         "name": "noctalia-official-plugins",
         "passthru": null,
@@ -306,13 +306,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "d970c00ad135fa53a81576964180883dc93db920",
-            "sha256": "sha256-GyZkDuklJnHnSgdqtuKFBdY5MaYyI9sPnY5NoExIKdU=",
+            "rev": "67999b93042f13db9406cb18daf1bdb73da425b1",
+            "sha256": "sha256-Gx9Y3K7llq0EKdPswtdgsbTVsmRndgHAh2KSlPA/+tQ=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/noctalia-dev/official-plugins.git"
         },
-        "version": "d970c00ad135fa53a81576964180883dc93db920"
+        "version": "67999b93042f13db9406cb18daf1bdb73da425b1"
     },
     "nvidia-patch": {
         "cargoLock": null,

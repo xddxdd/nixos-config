@@ -173,31 +173,31 @@
   };
   noctalia-community-plugins = {
     pname = "noctalia-community-plugins";
-    version = "2aa247e8fcfee57e520048e02eca3e33dfebfe67";
+    version = "2e07b412a45537a3ba87f0a87d469562536081eb";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/community-plugins.git";
-      rev = "2aa247e8fcfee57e520048e02eca3e33dfebfe67";
+      rev = "2e07b412a45537a3ba87f0a87d469562536081eb";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-cJDeFpjLFszUTJ5JPPT2T3RWjtG10Vxiuc1Yy/8shgM=";
+      sha256 = "sha256-uI0cAGWwpvwM8GShhSW+SRMlgElbs+Cs0+CT5D3I1y0=";
     };
-    date = "2026-12-16";
+    date = "2026-12-29";
   };
   noctalia-official-plugins = {
     pname = "noctalia-official-plugins";
-    version = "d970c00ad135fa53a81576964180883dc93db920";
+    version = "67999b93042f13db9406cb18daf1bdb73da425b1";
     src = fetchgit {
       url = "https://github.com/noctalia-dev/official-plugins.git";
-      rev = "d970c00ad135fa53a81576964180883dc93db920";
+      rev = "67999b93042f13db9406cb18daf1bdb73da425b1";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-GyZkDuklJnHnSgdqtuKFBdY5MaYyI9sPnY5NoExIKdU=";
+      sha256 = "sha256-Gx9Y3K7llq0EKdPswtdgsbTVsmRndgHAh2KSlPA/+tQ=";
     };
-    date = "2026-12-28";
+    date = "2026-12-29";
   };
   nvidia-patch = {
     pname = "nvidia-patch";
