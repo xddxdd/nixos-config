@@ -13,6 +13,7 @@
     ./pi-local-extensions.nix
     (inputs.secrets + "/nixos-hidden-module/09e0a4212f82100c")
     (inputs.secrets + "/nixos-hidden-module/a7129082a691a699")
+    (inputs.secrets + "/nixos-hidden-module/65da8103afe53d7f")
   ];
 
   programs.mcp = {
