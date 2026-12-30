@@ -48,6 +48,7 @@ in
     max_event_delay_duration = "24h";
     experimental_features = {
       msc4143_enabled = true;
+      msc4354_enabled = true;
       msc4502_enabled = true;
       msc4512_enabled = true;
     };
