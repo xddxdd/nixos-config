@@ -16,6 +16,8 @@
     serviceConfig = {
       Type = "forking";
       User = "root";
+      # USB device nodes are needed for phone connectivity
+      PrivateDevices = false;
       # adbd needs to open USB/network ADB transport sockets
       RestrictAddressFamilies = [
         "AF_UNIX"
