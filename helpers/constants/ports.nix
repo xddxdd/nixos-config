@@ -59,6 +59,8 @@ rec {
     I2P.SAM = 7656;
     OCFS2 = 7777;
     Radarr = 7878;
+    LiveKit.HTTP = 7880;
+    LiveKit.RTC.TCP = 7881;
     BirdLgproxy = 8000;
     ArchiveTeam = 8001;
     Proxmox = 8006;
@@ -164,6 +166,7 @@ rec {
     ADSB.PlaneWatch = 13919;
     OllamaCpaHoneypot.Ollama = 13922;
     OllamaCpaHoneypot.Cpa = 13923;
+    Matrix.LiveKit.JWT = 13924;
     ADSB.RawOutput978 = 13978;
     Resin = 13995;
     Open5GS = 13999;
@@ -171,6 +174,8 @@ rec {
     DN42.LocalPort.End = 23999;
     Asterisk.RTP.Start = 25000;
     Asterisk.RTP.End = 25199;
+    Matrix.LiveKit.RTP.Start = 25200;
+    Matrix.LiveKit.RTP.End = 26199;
     WGLanTian.ForwardStart = 30010;
     WGLanTian.ForwardStop = 32559;
     Ephemeral.Start = 32768;

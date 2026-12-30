@@ -18,6 +18,7 @@
   "lantian.neo"
   "lantian.pub"
   "ltn.pw"
+  "matrix-livekit.lantian.pub"
   "openpgpkey.lantian.pub"
   "posts.lantian.pub"
   "sip.lantian.pub"

@@ -15,6 +15,11 @@ let
     show_labs_settings = true;
     default_federate = true;
     default_theme = "dark";
+    element_call = {
+      brand = "Element Call";
+      disable = false;
+      use_exclusively = true;
+    };
     room_directory.servers = [
       "matrix.org"
       "nixos.org"

@@ -97,6 +97,14 @@ let
         ];
       }
       {
+        id = "matrix";
+        name = "Matrix";
+        secret = {
+          _secret = config.sops.secrets.dex-matrix-secret.path;
+        };
+        redirectURIs = [ "https://matrix.lantian.pub/_synapse/client/oidc/callback" ];
+      }
+      {
         id = "nextcloud";
         name = "nextcloud";
         secret = {
@@ -205,5 +213,6 @@ in
     accessibleBy = "private";
     sslCertificate = "lets-encrypt-lantian.pub";
     noIndex.enable = true;
+    disableLiveCompression = true;
   };
 }

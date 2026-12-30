@@ -154,6 +154,12 @@ let
       ttl = "1h";
     }
     {
+      recordType = "CNAME";
+      name = "matrix-livekit";
+      target = "colocrossing";
+      ttl = "1h";
+    }
+    {
       recordType = "SRV";
       name = "_matrix._tcp";
       priority = 10;
