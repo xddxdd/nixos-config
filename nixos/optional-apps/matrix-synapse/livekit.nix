@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   LT,
   ...
 }:
@@ -105,6 +106,8 @@ in
       after = [ "sops-install-secrets.service" ];
       requires = [ "sops-install-secrets.service" ];
       serviceConfig.EnvironmentFile = config.sops.templates.livekit-jwt-env.path;
+      # nixpkgs hardcodes ":${port}" (all interfaces); Synapse only needs loopback.
+      environment.LIVEKIT_JWT_BIND = lib.mkForce "127.0.0.1:${LT.portStr.Matrix.LiveKit.JWT}";
     };
   };
 
@@ -118,8 +121,6 @@ in
     WAN.udpPorts."${LT.portStr.Matrix.LiveKit.RTP.Start}-${LT.portStr.Matrix.LiveKit.RTP.End}".type =
       "local";
   };
-
-  lantian.port-audit.knownViolations = [ LT.port.Matrix.LiveKit.JWT ];
 
   lantian.nginxVhosts.${livekitHost} = {
     locations."/" = {
