@@ -525,15 +525,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1798526724,
-        "narHash": "sha256-E4gmDVOVpoURUDhjueazKCK4qw9oJuSrW51oIRuZkvk=",
+        "lastModified": 1798535886,
+        "narHash": "sha256-XoD94g8ZIAmxozjN7BzSY0+1gukVzVL8vOrqAOFfI8Y=",
         "owner": "xddxdd",
         "repo": "niets",
-        "rev": "06fa1d413d767534c93d0dbf47bfae2cd28f2dbb",
+        "rev": "a79604b874e1636101f81b37c1087c108fc802e0",
         "type": "github"
       },
       "original": {
         "owner": "xddxdd",
+        "ref": "instantiate-drvs-on-eval",
         "repo": "niets",
         "type": "github"
       }

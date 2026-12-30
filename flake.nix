@@ -72,7 +72,7 @@
       inputs.flake-parts.follows = "flake-parts";
     };
     niets = {
-      url = "github:xddxdd/niets";
+      url = "github:xddxdd/niets/instantiate-drvs-on-eval";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-alien = {
