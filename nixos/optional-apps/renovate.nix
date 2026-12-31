@@ -1,15 +1,24 @@
 {
   config,
   LT,
+  pkgs,
   ...
 }:
 {
   sops.secrets.renovate-key.sopsFile = LT.secret "renovate.yaml";
+  sops.secrets.renovate-github-key.sopsFile = LT.secret "renovate.yaml";
 
   services.renovate = {
     enable = true;
     schedule = "hourly";
-    credentials.RENOVATE_TOKEN = config.sops.secrets.renovate-key.path;
+    # Renovate runs `npm`/`pnpm` itself when binarySource = "global".
+    runtimePackages = [ pkgs.nodejs ];
+    # GITHUB_COM_TOKEN is turned into a hostRule for api.github.com, which is
+    # how a non-GitHub platform gets GitHub datasource authentication.
+    credentials = {
+      RENOVATE_TOKEN = config.sops.secrets.renovate-key.path;
+      GITHUB_COM_TOKEN = config.sops.secrets.renovate-github-key.path;
+    };
     settings = {
       platform = "gitea";
       endpoint = "https://git.lantian.pub/";
@@ -22,6 +31,10 @@
       allowScripts = false;
       allowPlugins = false;
       allowedCommands = [ ];
+      minimumReleaseAge = "3 days";
+      # The default timestamp-required would withhold updates from datasources
+      # that carry no release timestamp, leaving them stuck indefinitely.
+      minimumReleaseAgeBehaviour = "timestamp-optional";
     };
   };
 
