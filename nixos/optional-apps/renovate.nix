@@ -11,8 +11,11 @@
   services.renovate = {
     enable = true;
     schedule = "hourly";
-    # Renovate runs `npm`/`pnpm` itself when binarySource = "global".
-    runtimePackages = [ pkgs.nodejs ];
+    # Renovate shells out to these when binarySource = "global".
+    runtimePackages = [
+      pkgs.cargo
+      pkgs.nodejs
+    ];
     # GITHUB_COM_TOKEN is turned into a hostRule for api.github.com, which is
     # how a non-GitHub platform gets GitHub datasource authentication.
     credentials = {
