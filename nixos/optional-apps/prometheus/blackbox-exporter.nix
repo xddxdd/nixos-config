@@ -12,10 +12,12 @@ let
     # Doesn't include main blog as that's monitored by UptimeRobot
 
     # 3rd party backup hostings for main blog
-    "https://github-pages.lantian.pub"
-    "https://netlify.lantian.pub"
-    "https://render.lantian.pub"
-    "https://vercel.lantian.pub"
+    # These have limited bandwidth quotas; probe a tiny static file (64B) instead of the
+    # 57KB home page, which would burn ~80GB/month per host at the 1m scrape interval.
+    "https://github-pages.lantian.pub/robots.txt"
+    "https://netlify.lantian.pub/robots.txt"
+    "https://render.lantian.pub/robots.txt"
+    "https://vercel.lantian.pub/robots.txt"
 
     # Services under lantian.pub
     "https://cache.lantian.pub"
