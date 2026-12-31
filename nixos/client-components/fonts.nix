@@ -5,17 +5,23 @@
   ...
 }:
 let
-  # Attribute names come from the input's own package set; the packages themselves
-  # come from our pkgs through the globally applied chinese-fonts overlay.
-  fontNames =
-    builtins.attrNames
-      inputs.chinese-fonts-overlay.packages.${pkgs.stdenv.hostPlatform.system};
-  excludedFonts = [
-    "xiaomi-fonts"
+  flakePackages = inputs.chinese-fonts-overlay.packages.${pkgs.stdenv.hostPlatform.system};
+  # Every `*-fonts` collection the flake ships; `all-fonts` is only a linkFarm that
+  # links those collections together, so it is not installed as well.
+  collections = builtins.removeAttrs flakePackages [
     "all-fonts"
     "apple-fonts"
-    "ridi-fonts"
   ];
+  # SF Pro and SF Compact come out of Apple's .dmg downloads, whose contents no
+  # longer match the hashes the overlay pins (specified sha256-CtitFy…, got
+  # sha256-W5FliCV8…), so the rest of the Apple set is installed member by member.
+  appleFonts = builtins.filter (
+    drv:
+    !(builtins.elem drv.pname [
+      "apple-sf-pro"
+      "apple-sf-compact"
+    ])
+  ) pkgs.apple-fonts.fontMembers;
 in
 {
   fonts.fontDir.enable = true;
@@ -56,15 +62,8 @@ in
         wqy_microhei
         wqy_zenhei
       ]
-      ++ builtins.map (n: pkgs.${n}) (builtins.filter (n: !builtins.elem n excludedFonts) fontNames)
-      ++ builtins.filter (
-        drv:
-        !(builtins.elem drv.pname [
-          "apple-sf-pro"
-          "apple-sf-compact"
-          "ridibatang"
-        ])
-      ) (pkgs.apple-fonts.fontMembers ++ pkgs.ridi-fonts.fontMembers)
+      ++ builtins.attrValues collections
+      ++ appleFonts
     );
 
   # https://keqingrong.cn/blog/2019-10-01-how-to-display-all-chinese-characters-on-the-computer/
