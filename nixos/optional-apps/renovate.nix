@@ -38,6 +38,10 @@
       # The default timestamp-required would withhold updates from datasources
       # that carry no release timestamp, leaving them stuck indefinitely.
       minimumReleaseAgeBehaviour = "timestamp-optional";
+      # The hourly and concurrent limits are per run across all repos
+      # (defaults 2 and 10), which leaves most updates queued as rate-limited.
+      prConcurrentLimit = 0;
+      prHourlyLimit = 0;
     };
   };
 
