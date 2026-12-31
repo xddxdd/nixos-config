@@ -74,16 +74,6 @@ rec {
         --replace-fail 'Duration::from_mins(10)' 'Duration::from_hours(1)'
     '';
   });
-  # nettle 4.0 dropped the sha.h compatibility header and the length argument of
-  # md5_digest/sha1_digest, both of which inadyn 2.13.0 still relies on.
-  inadyn = prev.inadyn.overrideAttrs (old: {
-    postPatch = (old.postPatch or "") + ''
-      substituteInPlace src/gnutls_hash.c \
-        --replace-fail '<nettle/sha.h>' '<nettle/sha1.h>' \
-        --replace-fail 'md5_digest(&ctx, MD5_DIGEST_SIZE, output)' 'md5_digest(&ctx, output)' \
-        --replace-fail 'sha1_digest(&ctx, SHA1_DIGEST_SIZE, output)' 'sha1_digest(&ctx, output)'
-    '';
-  });
   # Systemd socket activation support, from https://github.com/esnet/iperf/pull/1171
   iperf3 = prev.iperf3.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [ ../patches/iperf3-socket-activation.patch ];
