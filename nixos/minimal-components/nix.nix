@@ -42,10 +42,12 @@ in
       protocol = "ssh-ng";
     };
 
-    # Only build hosts serve Nix to other machines (nix.sshServe, Hydra).
-    # Everywhere else root builds against the local store directly and the
-    # socket plus its per-connection daemon processes are pure overhead.
-    daemon.enable = LT.this.hasTag LT.tags.nix-builder;
+    # Build hosts serve Nix to other machines (nix.sshServe, Hydra). Client
+    # hosts also need it: Home Manager activates as the non-root user and can
+    # only write to the multi-user store through the daemon. Everywhere else
+    # root builds against the local store directly and the socket plus its
+    # per-connection daemon processes are pure overhead.
+    daemon.enable = LT.this.hasTag LT.tags.nix-builder || LT.this.hasTag LT.tags.client;
 
     daemonCPUSchedPolicy = "idle";
     daemonIOSchedClass = "idle";
