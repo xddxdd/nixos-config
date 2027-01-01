@@ -36,7 +36,7 @@ in
     DXVK_LOG_PATH = "none";
     DXVK_STATE_CACHE_PATH = "/tmp";
     NIXPKGS_ALLOW_INSECURE = "1";
-    NIX_REMOTE = "daemon";
+    NIX_REMOTE = if LT.this.hasTag LT.tags.nix-builder then "daemon" else "local";
     SYSTEMD_PAGER = "";
     # keep-sorted end
   };

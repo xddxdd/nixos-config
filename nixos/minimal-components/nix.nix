@@ -42,6 +42,11 @@ in
       protocol = "ssh-ng";
     };
 
+    # Only build hosts serve Nix to other machines (nix.sshServe, Hydra).
+    # Everywhere else root builds against the local store directly and the
+    # socket plus its per-connection daemon processes are pure overhead.
+    daemon.enable = LT.this.hasTag LT.tags.nix-builder;
+
     daemonCPUSchedPolicy = "idle";
     daemonIOSchedClass = "idle";
     daemonIOSchedPriority = 7;
@@ -103,7 +108,10 @@ in
     };
   };
 
-  systemd.services.nix-daemon = {
+  # The unit itself comes from the nix package's systemd units, added only when
+  # nix.daemon.enable is set. Defining serviceConfig alone would leave a unit
+  # with no ExecStart on hosts without the daemon.
+  systemd.services.nix-daemon = lib.mkIf (LT.this.hasTag LT.tags.nix-builder) {
     serviceConfig = {
       CacheDirectory = "nix";
       Nice = 19;
