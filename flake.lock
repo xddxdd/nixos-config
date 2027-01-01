@@ -188,11 +188,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798653244,
-        "narHash": "sha256-bl7XYufCVsvqnmYgc0sEINIAvbjGwhsUnYJB9QrvYGY=",
+        "lastModified": 1798776056,
+        "narHash": "sha256-Iq0w4YZ4KCJ3XVxa6ZAqH5cvL2W3tFpjBhtzOqNvK0I=",
         "owner": "crychic-dev",
         "repo": "crychic",
-        "rev": "ffb674c9563832d3ee5ada50f6cd467bcb7c3ce2",
+        "rev": "db7cc55620b8db76a63f726f896a777ca071f006",
         "type": "github"
       },
       "original": {
@@ -459,11 +459,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798679952,
-        "narHash": "sha256-O2VZZE6rLhCEV3zq4XE05rw4VYOo8jJ1pwSi5+u1oTw=",
+        "lastModified": 1798776479,
+        "narHash": "sha256-qKOyDoqucYpvGhkhqCt+8hLWJ2Sg57N/vMsw/uImSEA=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "18820985cc933b74206f92dd6ab37dd4a9e8102d",
+        "rev": "6a43a22317000925178c543f678a2734a5d10cd9",
         "type": "github"
       },
       "original": {
