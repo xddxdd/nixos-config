@@ -1,0 +1,27 @@
+--- a/lib/session-tree.ts
++++ b/lib/session-tree.ts
+@@ -561,19 +561,13 @@
+   (uiState.projectOrder ?? []).forEach((key, index) => {
+     if (!rank.has(key)) rank.set(key, index);
+   });
++  // The stored `projectOrder` places nothing any more: pinned projects go by
++  // pin time, every other group by its own latest activity, so a drag or Move
++  // up/down does not hold. `rank` still says which keys have a place.
+   const recordable = (project: SidebarProject) => project.pinned || savedKeys.has(project.key);
+-  // Projects without a place come first, in the fallback order, the ones that
+-  // are not saved on their own (transient only, the empty current project)
+-  // before the others: saving those then changes nothing on screen.
+   type Indexed = { project: SidebarProject; index: number };
+-  const orderBand = (band: Indexed[], fallback: (a: Indexed, b: Indexed) => number): SidebarProject[] => [
+-    ...band
+-      .filter(({ project }) => !rank.has(project.key))
+-      .sort((a, b) => Number(recordable(a.project)) - Number(recordable(b.project)) || fallback(a, b)),
+-    ...band
+-      .filter(({ project }) => rank.has(project.key))
+-      .sort((a, b) => (rank.get(a.project.key) ?? 0) - (rank.get(b.project.key) ?? 0)),
+-  ].map(({ project }) => project);
++  const orderBand = (band: Indexed[], fallback: (a: Indexed, b: Indexed) => number): SidebarProject[] =>
++    band.sort(fallback).map(({ project }) => project);
+   const activityOf = (project: SidebarProject) => projectActivity.get(project.key)
+     ?? (project.current ? Infinity : -Infinity);
+   const projectPinnedAt = (project: SidebarProject) => finiteNumber(uiState.projects[project.key]?.pinnedAt) ?? 0;

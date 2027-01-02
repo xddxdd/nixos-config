@@ -11,6 +11,7 @@ let
       ../../patches/pi-web-raw-model-id.patch
       ../../patches/pi-web-disabled-packages.patch
       ../../patches/pi-web-disable-service-worker.patch
+      ../../patches/pi-web-project-order-by-activity.patch
     ];
   });
 in
