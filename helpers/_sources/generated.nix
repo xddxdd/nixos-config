@@ -271,13 +271,13 @@
   };
   vscode-vibrancy-continued = {
     pname = "vscode-vibrancy-continued";
-    version = "v1.7.1";
+    version = "v1.7.2";
     src = fetchFromGitHub {
       owner = "illixion";
       repo = "vscode-vibrancy-continued";
-      rev = "v1.7.1";
+      rev = "v1.7.2";
       fetchSubmodules = false;
-      sha256 = "sha256-nZK6xjdsz8YokDG4VQUQdgYBL36pm4HHJ+/Omcq9f3g=";
+      sha256 = "sha256-/hNydE/kUzSLwC+nJHaiUE0gNx7gV4tIIRpy9FTQ4uU=";
     };
   };
   wordpress-theme-twentyeleven = {

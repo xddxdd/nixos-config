@@ -155,9 +155,9 @@
   },
   {
     "pname": "read-frog-open-ai-translator",
-    "version": "1.72.2",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5501466/read_frog_open_ai_translator-1.72.2.xpi",
-    "hash": "sha256-CisPEf+k/6o4Htpg1qbkQkwYYQCwd03Py2ME1kMIf80=",
+    "version": "1.72.3",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5502617/read_frog_open_ai_translator-1.72.3.xpi",
+    "hash": "sha256-rWqVw5p4TWzFVo5zLEsjFc6pYGNoOpOCOC8dtgb1oVU=",
     "addonId": "{bd311a81-4530-4fcc-9178-74006155461b}"
   },
   {
